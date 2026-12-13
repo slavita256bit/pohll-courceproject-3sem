@@ -11,7 +11,7 @@ void undo_record(const Product& record, const Product& previous, bool had_previo
         category_products.add(previous);
 }
 
-// Отмена отзыва: по ID — восстановление прежней записи или удаление добавленной
+// Отмена отзыва: по ID -- восстановление прежней записи или удаление добавленной
 void undo_record(const Review& record, const Review& previous, bool had_previous, int, UndoContext& context)
 {
     const int id = record.get_id();
@@ -25,7 +25,7 @@ void undo_record(const Review& record, const Review& previous, bool had_previous
         context.reviews.erase(it);
 }
 
-// Отмена аккаунта: по ID — восстановление прежней записи или удаление добавленной
+// Отмена аккаунта: по ID -- восстановление прежней записи или удаление добавленной
 void undo_record(const User& record, const User& previous, bool had_previous, int, UndoContext& context)
 {
     const int id = record.get_id();

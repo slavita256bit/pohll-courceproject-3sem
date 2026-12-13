@@ -5,5 +5,5 @@
 #include <vector>
 
 // Модальный вход: приложение не используется без успешного входа.
-// false — пользователь закрыл диалог входа.
+// false -- пользователь закрыл диалог входа.
 bool authenticate(std::vector<User>& users, User& current, QWidget* parent);

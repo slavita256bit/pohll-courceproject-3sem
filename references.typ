@@ -1,5 +1,5 @@
 // Источник списка: #source[текст] <key>; ссылка в тексте: @key -> [n].
-// Порядок — по первому упоминанию в тексте.
+// Порядок -- по первому упоминанию в тексте.
 #let source(body) = figure(kind: "source", supplement: none, numbering: "1", outlined: false, body)
 
 #heading(numbering: none, outlined: true)[СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ]

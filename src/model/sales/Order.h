@@ -32,7 +32,7 @@ public:
     void read_binary(std::istream& stream);                  // Чтение бинарной записи одной строкой полей
     void write_binary(std::ostream& stream) const;           // Запись бинарной записи одной строкой полей
 
-    bool operator<(const OrderItem& other) const;            // Порядок позиций — по товару
+    bool operator<(const OrderItem& other) const;            // Порядок позиций -- по товару
 };
 
 class Order
@@ -61,7 +61,7 @@ public:
     void read_binary(std::istream& stream);                  // Чтение бинарной записи одной строкой полей
     void write_binary(std::ostream& stream) const;           // Запись бинарной записи одной строкой полей
 
-    // Файлы orders/<buyer_id>.bin и операции со списком заказов (определения — в Order.cpp)
+    // Файлы orders/<buyer_id>.bin и операции со списком заказов (определения -- в Order.cpp)
     friend void load_orders(const String& directory, std::vector<Order>& orders);  // Загрузка всех orders/*.bin
     friend void save_orders(const String& directory, const std::vector<Order>& orders);  // Сохранение по покупателям
     friend int next_order_id(const std::vector<Order>& orders);      // Свободный идентификатор заказа

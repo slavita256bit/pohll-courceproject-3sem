@@ -72,7 +72,7 @@ private:
     std::vector<PropertyDefinition> leaf_properties;         // Свойства текущей конечной категории
     std::vector<FilterControl> filter_controls;             // Динамические фильтры
     int filters_category = -1;                               // Категория, под которую собраны фильтры
-    bool catalog_dirty = true;                               // Каталог изменился — перестроить характеристики и фильтры
+    bool catalog_dirty = true;                               // Каталог изменился -- перестроить характеристики и фильтры
     std::vector<ProductCard*> cards;
     CartDialog* cart_dialog = nullptr;
     OrdersDialog* orders_dialog = nullptr;

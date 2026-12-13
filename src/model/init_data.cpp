@@ -1,7 +1,7 @@
 #include "init_data.h"
 #include "accounts/User.h"
 #include "catalog/Catalog.h"
-#include "catalog/SampleCatalog.h"
+#include "SampleCatalog.h"
 #include "sales/Cart.h"
 #include "sales/Review.h"
 #include "../storage/File.h"

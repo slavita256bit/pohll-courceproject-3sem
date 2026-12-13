@@ -76,7 +76,7 @@ public:
 class PropertyOperand
 {
 private:
-    PropertyValue* value = nullptr;                          // Владеемое значение (копия — через clone)
+    PropertyValue* value = nullptr;                          // Владеемое значение (копия -- через clone)
 
 public:
     PropertyOperand();                                       // Пустое текстовое значение

@@ -27,7 +27,7 @@ void Review::set_reply(const String& text)
     this->replied = text.get_length() > 0;
 }
 
-// Загрузка отзывов из replies.bin в список (отсутствующий файл — пустой список)
+// Загрузка отзывов из replies.bin в список (отсутствующий файл -- пустой список)
 void load_reviews(const String& directory, std::vector<Review>& reviews)
 {
     try
@@ -42,7 +42,7 @@ void load_reviews(const String& directory, std::vector<Review>& reviews)
     }
 }
 
-// Средняя оценка товара; без оценок — 0
+// Средняя оценка товара; без оценок -- 0
 double average_rating(const std::vector<Review>& reviews, int product_id)
 {
     int sum = 0;
@@ -76,12 +76,16 @@ std::vector<const Review*> reviews_of_product(const std::vector<Review>& reviews
 void Review::read_binary(std::istream& stream) { input::read_fields(stream, id, product_id, buyer_id, rating, text, replied, reply); }
 // Запись бинарной записи
 void Review::write_binary(std::ostream& stream) const { input::write_fields(stream, id, product_id, buyer_id, rating, text, replied, reply); }
+
 // Сохранение отзывов в replies.bin
 void save_reviews(const String& directory, const std::vector<Review>& reviews) { BinaryFile<Review>(directory + "/replies.bin").save(reviews); }
+
 int Review::get_id() const { return id; }
 int Review::get_product_id() const { return product_id; }
 int Review::get_buyer_id() const { return buyer_id; }
+
 int Review::get_rating() const { return rating; }
 const String& Review::get_text() const { return text; }
+
 bool Review::has_reply() const { return replied; }
 const String& Review::get_reply() const { return reply; }

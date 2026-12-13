@@ -4,12 +4,12 @@
 
 namespace Ui { class UserDialog; }
 
-// Форма добавления и редактирования аккаунта (пароль пустой при редактировании — не менять)
+// Форма добавления и редактирования аккаунта (пароль пустой при редактировании -- не менять)
 class UserDialog : public QDialog
 {
     Q_OBJECT
 public:
-    // user == nullptr — создание нового аккаунта, иначе редактирование
+    // user == nullptr -- создание нового аккаунта, иначе редактирование
     UserDialog(const User* user, int new_id, QWidget* parent = nullptr);
     ~UserDialog() override;
 

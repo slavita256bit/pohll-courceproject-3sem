@@ -74,7 +74,7 @@ void ProductWindow::fill_content(double rating)
     ui->stockLabel->setText(stock);
 
     const auto* value = this->product.get_property_value(this->warranty.get_id());
-    if (value)
+    if (value && value->get_type() == PropertyType::Integer)
         ui->warrantyLabel->setText(tr("Гарантия: %1 мес.")
             .arg(static_cast<const IntegerPropertyValue&>(*value).get_value()));
     else

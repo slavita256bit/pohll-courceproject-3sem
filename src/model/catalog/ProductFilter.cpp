@@ -25,7 +25,7 @@ IntegerFilterCondition::IntegerFilterCondition(const PropertyDefinition& definit
     : FilterCondition(definition), minimum(minimum), maximum(maximum)
 {
     check_condition_type(definition, PropertyType::Integer);
-    if (!(this->minimum <= this->maximum))
+    if (this->minimum > this->maximum)
         throw InputError(ErrorCode::ValueOutOfRange, "Минимум больше максимума", definition.get_name());
 }
 
@@ -33,7 +33,7 @@ RealFilterCondition::RealFilterCondition(const PropertyDefinition& definition, d
     : FilterCondition(definition), minimum(minimum), maximum(maximum)
 {
     check_condition_type(definition, PropertyType::Real);
-    if (!(this->minimum <= this->maximum))
+    if (this->minimum > this->maximum)
         throw InputError(ErrorCode::ValueOutOfRange, "Минимум больше максимума", definition.get_name());
 }
 
@@ -130,9 +130,26 @@ bool ProductFilter::matches(const Product& product) const
 
 FilterCondition* TextFilterCondition::clone() const { return new TextFilterCondition(*this); }
 bool TextFilterCondition::matches(const PropertyValue& value) const { return value == expected; }
+
 FilterCondition* IntegerFilterCondition::clone() const { return new IntegerFilterCondition(*this); }
-bool IntegerFilterCondition::matches(const PropertyValue& value) const { return minimum <= value && value <= maximum; }
+bool IntegerFilterCondition::matches(const PropertyValue& value) const
+{
+    if (value.get_type() != PropertyType::Integer)
+        return false;
+    // Тип проверен, поэтому приведение безопасно
+    const int number = static_cast<const IntegerPropertyValue&>(value).get_value();
+    return minimum <= number && number <= maximum;
+}
+
 FilterCondition* RealFilterCondition::clone() const { return new RealFilterCondition(*this); }
-bool RealFilterCondition::matches(const PropertyValue& value) const { return minimum <= value && value <= maximum; }
+bool RealFilterCondition::matches(const PropertyValue& value) const
+{
+    if (value.get_type() != PropertyType::Real)
+        return false;
+    // Тип проверен, поэтому приведение безопасно
+    const double number = static_cast<const RealPropertyValue&>(value).get_value();
+    return minimum <= number && number <= maximum;
+}
+
 FilterCondition* BooleanFilterCondition::clone() const { return new BooleanFilterCondition(*this); }
 bool BooleanFilterCondition::matches(const PropertyValue& value) const { return value == expected; }

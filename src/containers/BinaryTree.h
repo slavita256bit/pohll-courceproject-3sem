@@ -4,7 +4,7 @@
 
 Адаптация для курсового проекта: кроме operator< дерево принимает
 настраиваемый компаратор (временное дерево сортировки каталога).
-Обход — генератором iterate (лабораторная 5, итераторы).
+Обход -- генератором iterate (лабораторная 5, итераторы).
 */
 #include <functional>
 #include <utility>
@@ -20,7 +20,7 @@ public:
     using Compare = std::function<bool(const T&, const T&)>;  // Правило порядка ключей
 
 private:
-    Compare compare;                                         // Компаратор ключей (пустой — operator<)
+    Compare compare;                                         // Компаратор ключей (пустой -- operator<)
     T* value = nullptr;                                      // Объект, принадлежащий дереву
     BinaryTree* left = nullptr;                              // Левое поддерево
     BinaryTree* right = nullptr;                             // Правое поддерево

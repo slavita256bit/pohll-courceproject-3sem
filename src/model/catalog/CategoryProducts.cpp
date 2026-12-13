@@ -1,4 +1,5 @@
 #include "CategoryProducts.h"
+#include "../../errors/InputError.h"
 
 // Получение всех товаров категории
 std::vector<const Product*> CategoryProducts::get_all_products() const
@@ -45,8 +46,14 @@ std::generator<const Product&> CategoryProducts::filter(ProductFilter filter,
     }
 }
 
-// Добавление копии товара в дерево категории
-void CategoryProducts::add(const Product& product) { this->products.add(product); }
+// Добавление копии товара в дерево категории; дубликат ID отклоняется
+void CategoryProducts::add(const Product& product)
+{
+    if (find_product(product.get_id()))
+        throw InputError(ErrorCode::ValueOutOfRange, "Идентификатор товара уже занят", "товар");
+
+    this->products.add(product);
+}
 const Product& FilteredProduct::get_product() const { return *product; }
 double FilteredProduct::get_rating() const { return rating; }
 bool FilteredProduct::operator<(const FilteredProduct& other) const { return *product < *other.product; }

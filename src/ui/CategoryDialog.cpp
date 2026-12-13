@@ -56,12 +56,24 @@ CategoryDialog::CategoryDialog(const Catalog& catalog, const Category* category,
             const String name = to_model(ui->propertyNameEdit->text().trimmed());
             validation::check_text(name, String("название характеристики"));
 
+            // Новый ID выше всех характеристик цепочки: собственных и наследуемых от выбранного родителя
             int max_id = 0;
             for (const auto& property : this->properties)
                 max_id = std::max(max_id, property.get_id());
+            const int parent_id = ui->parentCombo->currentData().toInt();
+            for (const auto& item : this->catalog.get_categories())
+            {
+                if (item.get_id() != parent_id)
+                    continue;
+
+                std::vector<PropertyDefinition> inherited;
+                item.collect_properties(this->catalog.get_categories(), inherited);
+                for (const auto& property : inherited)
+                    max_id = std::max(max_id, property.get_id());
+            }
 
             const auto type = static_cast<PropertyType>(ui->propertyTypeCombo->currentData().toInt());
-            // Новое свойство существующей категории — только необязательное
+            // Новое свойство существующей категории -- только необязательное
             const bool required = ui->propertyRequiredCheck->isEnabled() && ui->propertyRequiredCheck->isChecked();
             this->properties.emplace_back(max_id + 1, name, type, required);
             ui->propertyNameEdit->clear();

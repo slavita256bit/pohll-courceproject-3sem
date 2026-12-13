@@ -11,7 +11,7 @@ class CategoryDialog : public QDialog
 {
     Q_OBJECT
 public:
-    // category == nullptr — создание новой категории, иначе редактирование
+    // category == nullptr -- создание новой категории, иначе редактирование
     CategoryDialog(const Catalog& catalog, const Category* category, QWidget* parent = nullptr);
     ~CategoryDialog() override;
 

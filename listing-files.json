@@ -44,8 +44,6 @@
     "src/model/catalog/PropertyDefinition.h",
     "src/model/catalog/PropertyValue.cpp",
     "src/model/catalog/PropertyValue.h",
-    "src/model/catalog/SampleCatalog.cpp",
-    "src/model/catalog/SampleCatalog.h",
     "src/model/init_data.cpp",
     "src/model/init_data.h",
     "src/model/sales/Cart.cpp",

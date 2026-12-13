@@ -20,8 +20,10 @@ ProductDialog::ProductDialog(const Catalog& catalog, const Product* product, QWi
 
     if (product)
     {
+        // Редактирование: работаем с копией товара, форма меняет только свои поля;
+        // image_path, активность и остальные характеристики сохраняются
+        this->edited = *product;
         // Товар не перемещается в другую категорию
-        this->product_id = product->get_id();
         ui->categoryCombo->setCurrentIndex(ui->categoryCombo->findData(product->get_category_id()));
         ui->categoryCombo->setEnabled(false);
         ui->nameEdit->setText(to_qt(product->get_name()));
@@ -29,11 +31,11 @@ ProductDialog::ProductDialog(const Catalog& catalog, const Product* product, QWi
         ui->priceSpin->setValue(product->get_price() / 100.0);
         ui->quantitySpin->setValue(product->get_quantity());
         ui->descriptionEdit->setPlainText(to_qt(product->get_description()));
-        if (const auto* warranty = product->get_property_value(1))
+        if (const auto* warranty = product->get_property_value(1);
+            warranty && warranty->get_type() == PropertyType::Integer)
             ui->warrantySpin->setValue(static_cast<const IntegerPropertyValue&>(*warranty).get_value());
     }
-    else
-        this->product_id = this->catalog.next_product_id();
+    // Для нового товара ID 0: его назначает модель после загрузки данных под блокировкой
 
     connect(ui->okButton, &QPushButton::clicked, this, [this]
     {
@@ -69,17 +71,20 @@ void ProductDialog::fill_categories()
     }
 }
 
-// Товар из полей формы с гарантией — наследуемым свойством категории (ID 1)
+// Товар из полей формы: копия существующего с изменёнными полями формы;
+// для нового товара ID остаётся 0 -- его назначает модель при добавлении
 Product ProductDialog::product() const
 {
     const int category_id = ui->categoryCombo->currentData().toInt();
-    Product product(this->product_id, category_id,
-                    to_model(ui->nameEdit->text().trimmed()),
-                    to_model(ui->descriptionEdit->toPlainText().trimmed()),
-                    static_cast<int>(ui->priceSpin->value() * 100 + 0.5),
-                    ui->quantitySpin->value(),
-                    to_model(ui->brandEdit->text().trimmed()));
+    Product product = this->edited;
+    product.set_category_id(category_id);
+    product.set_name(to_model(ui->nameEdit->text().trimmed()));
+    product.set_description(to_model(ui->descriptionEdit->toPlainText().trimmed()));
+    product.set_price(static_cast<int>(ui->priceSpin->value() * 100 + 0.5));
+    product.set_quantity(ui->quantitySpin->value());
+    product.set_brand(to_model(ui->brandEdit->text().trimmed()));
 
+    // Гарантия -- редактируемая характеристика категории (ID 1)
     for (const auto& category : this->catalog.get_categories())
     {
         if (category.get_id() != category_id)

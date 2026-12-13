@@ -41,7 +41,7 @@
 #appendix[Диаграмма классов] <app-class-diagram>
 
 #course-drawing(1, paper: "a3", flipped: true, title: [Диаграмма классов])[
-  #align(center, diagram(scale: 48%))
+  #place(top + center, diagram(scale: 58%))
 ]
 
 #appendix[Схема алгоритма оформления заказа `Buyer::place_order()`] <app-order-flow>
@@ -57,18 +57,12 @@
 ]
 
 #[
-  #set page(
-    binding: right,
-    margin: (inside: 30mm, outside: 15mm, top: 20mm, bottom: 20mm + 18pt),
-    footer: context {
-      let first = query(<app-listing>).first().location().page()
-      let side = if calc.even(here().page() - first) { right } else { left }
-      align(side, counter(page).display())
-    },
-  )
+  // Фиксированные поля как в тексте записки: при зеркальных полях код
+  // листинга смещался на чётных и нечётных страницах.
+  #set page(margin: (left: 30mm, right: 15mm, top: 20mm, bottom: 20mm + 18pt))
   #appendix[Листинг программы] <app-listing>
 
-  В листинге приведены исходные файлы контейнеров, модели, файлового хранения и точки входа.
+  В приложении приведены исходные файлы контейнеров, модели, файлового хранения и точки входа. Заголовочный файл контейнера BinaryTree приведен в @lst-binary-tree[листинге].
   #if "src/ui/*" in application-sources [
     В конце приведены исходные файлы окон и элементов интерфейса.
   ]
@@ -78,7 +72,7 @@
 
 #appendix[#box[Ведомость документов]] <app-documents>
 
-#let register-code(suffix) = text(size: 9pt)[БДУІР КР 6-05-0611-05 305 #suffix]
+#let register-code(suffix) = [#text(size: 10pt)[БДУІР КР 6-05-0611-05 305 #suffix]]
 
 #vedomost(
   lang: "ru",
@@ -93,12 +87,16 @@
     vedomost-section[Графические документы],
     (register-code[ПД1], [Диаграмма классов], [А3]),
     (register-code[ПД2], [Схема алгоритма оформления заказа], [А3]),
-    ([], [`Buyer::place_order()`], []),
+    ([], [Buyer::place_order()], []),
     (register-code[ПД3], [Схема алгоритма фильтрации товаров], [А3]),
-    ([], [`CategoryProducts::filter()`], []),
+    ([], [CategoryProducts::filter()], []),
     ([], [], []),
     vedomost-section[Текстовые документы],
     (register-code[ПЗ], [Пояснительная записка],
-      context [#(counter(page).at(query(<app-documents>).first().location()).first() - 1) с.]),
+      context {
+        // Лист задания исключён из счётчика, три листа А3 учтены выше отдельными строками.
+        let preceding = counter(page).at(query(<app-documents>).first().location()).first() - 1
+        [#(preceding - 3) с.]
+      }),
   ),
 )

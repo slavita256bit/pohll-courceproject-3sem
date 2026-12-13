@@ -35,9 +35,9 @@ public:
     void read_binary(std::istream& stream);                  // Чтение бинарной записи
     void write_binary(std::ostream& stream) const;           // Запись бинарной записи
 
-    // Файл replies.bin и операции со списком отзывов (определения — в Review.cpp)
+    // Файл replies.bin и операции со списком отзывов (определения -- в Review.cpp)
     friend void load_reviews(const String& directory, std::vector<Review>& reviews);  // Загрузка из replies.bin
     friend void save_reviews(const String& directory, const std::vector<Review>& reviews);  // Сохранение в replies.bin
-    friend double average_rating(const std::vector<Review>& reviews, int product_id);  // Средняя оценка товара (0 — нет оценок)
+    friend double average_rating(const std::vector<Review>& reviews, int product_id);  // Средняя оценка товара (0 -- нет оценок)
     friend std::vector<const Review*> reviews_of_product(const std::vector<Review>& reviews, int product_id);  // Отзывы товара
 };

@@ -6,7 +6,7 @@
 #include <filesystem>
 #include <map>
 
-// Загрузка всех файлов заказов orders/*.bin в список (отсутствующий каталог — пустой список)
+// Загрузка всех файлов заказов orders/*.bin в список (отсутствующий каталог -- пустой список)
 void load_orders(const String& directory, std::vector<Order>& orders)
 {
     orders.clear();
@@ -35,7 +35,7 @@ void load_orders(const String& directory, std::vector<Order>& orders)
     }
 }
 
-// Сохранение: заказы каждого покупателя — в свой файл orders/<buyer_id>.bin
+// Сохранение: заказы каждого покупателя -- в свой файл orders/<buyer_id>.bin
 void save_orders(const String& directory, const std::vector<Order>& orders)
 {
     const String orders_dir = directory + "/orders";
@@ -116,19 +116,25 @@ bool has_ordered(const std::vector<Order>& orders, int buyer_id, int product_id)
 
 // Подтверждение заказа переводит его в отправленный
 void Order::confirm() { this->status = OrderStatus::Sent; }
-// Порядок позиций заказа — по ID товара
+
+// Порядок позиций заказа -- по ID товара
 bool OrderItem::operator<(const OrderItem& other) const { return product_id < other.product_id; }
+
 int OrderItem::get_product_id() const { return product_id; }
 int OrderItem::get_quantity() const { return quantity; }
 int OrderItem::get_unit_price() const { return unit_price; }
+
 void OrderItem::read_binary(std::istream& stream) { input::read_fields(stream, product_id, quantity, unit_price); }
 void OrderItem::write_binary(std::ostream& stream) const { input::write_fields(stream, product_id, quantity, unit_price); }
+
 int Order::get_id() const { return id; }
 int Order::get_buyer_id() const { return buyer_id; }
 const String& Order::get_delivery_address() const { return delivery_address; }
 OrderStatus Order::get_status() const { return status; }
 const std::set<OrderItem>& Order::get_items() const { return items; }
+
 void Order::set_delivery_address(const String& address) { delivery_address = address; }
 void Order::add_item(const OrderItem& item) { items.insert(item); }
+
 void Order::read_binary(std::istream& stream) { input::read_fields(stream, id, buyer_id, delivery_address, status, items); }
 void Order::write_binary(std::ostream& stream) const { input::write_fields(stream, id, buyer_id, delivery_address, status, items); }

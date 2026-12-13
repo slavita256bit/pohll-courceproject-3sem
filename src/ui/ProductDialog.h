@@ -11,7 +11,7 @@ class ProductDialog : public QDialog
 {
     Q_OBJECT
 public:
-    // product == nullptr — создание нового товара, иначе редактирование
+    // product == nullptr -- создание нового товара, иначе редактирование
     ProductDialog(const Catalog& catalog, const Product* product, QWidget* parent = nullptr);
     ~ProductDialog() override;
 
@@ -20,7 +20,7 @@ public:
 private:
     Ui::ProductDialog* ui = nullptr;
     const Catalog& catalog;
-    int product_id = 0;
+    Product edited;                                          // Копия редактируемого товара; для нового -- пустой (ID 0)
 
     void fill_categories();
 };

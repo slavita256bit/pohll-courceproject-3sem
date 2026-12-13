@@ -1,6 +1,6 @@
 // Демонстрация алгоритмов раздела 3. Первая часть проверяет настоящий каталог модели
-// (CategoryProducts::filter, ProductFilter, временное дерево сортировки — как в MainWindow).
-// Вторая часть — отдельный учебный сценарий оформления заказа, к приложению отношения не имеет.
+// (CategoryProducts::filter, ProductFilter, временное дерево сортировки -- как в MainWindow).
+// Вторая часть -- отдельный учебный сценарий оформления заказа, к приложению отношения не имеет.
 // Сборка из корня проекта:
 // c++ -std=c++23 -Isrc examples/algorithms.cpp src/containers/String.cpp \
 //     src/errors/Error.cpp src/errors/InputError.cpp src/errors/ContainerError.cpp \
@@ -31,7 +31,7 @@ namespace
 {
 enum class CatalogSort { PriceAscending, PriceDescending, RatingDescending, RatingAscending };
 
-// Сортировка отобранных товаров временным деревом — тот же маршрут, что в MainWindow::update_catalog.
+// Сортировка отобранных товаров временным деревом -- тот же маршрут, что в MainWindow::update_catalog.
 // Возвращаемые указатели действительны, пока живо дерево категории.
 std::vector<const Product*> sort_products(const std::vector<const Product*>& selected,
                                           CatalogSort sort_order,
@@ -48,13 +48,13 @@ std::vector<const Product*> sort_products(const std::vector<const Product*>& sel
                     ? first.get_price() < second.get_price()
                     : first.get_price() > second.get_price();
         }
-        else if (a.get_rating() != b.get_rating())           // Рейтинг хранится рядом со ссылкой; без оценок — 0
+        else if (a.get_rating() != b.get_rating())           // Рейтинг хранится рядом со ссылкой; без оценок -- 0
         {
             return sort_order == CatalogSort::RatingDescending
                 ? a.get_rating() > b.get_rating()
                 : a.get_rating() < b.get_rating();
         }
-        return a < b;                                       // Равные ключи — по ID товара
+        return a < b;                                       // Равные ключи -- по ID товара
     });
     for (const auto* product : selected)
     {
@@ -80,7 +80,7 @@ std::vector<const Product*> collect(std::generator<const Product&> selected)
 
 int main()
 {
-    // Характеристики и категории — настоящие классы модели
+    // Характеристики и категории -- настоящие классы модели
     const PropertyDefinition memory(7, String("объём"), PropertyType::Integer);
     const PropertyDefinition color(8, String("цвет"), PropertyType::Text);
     const PropertyDefinition bluetooth(9, String("Bluetooth"), PropertyType::Boolean);
@@ -95,7 +95,7 @@ int main()
     smartphones.collect_properties(categories, properties);
     assert(properties.size() == 2 && properties[0].get_id() == 7 && properties[1].get_id() == 8);
 
-    // Товары категории — в настоящем дереве CategoryProducts (свойства задаём до вставки)
+    // Товары категории -- в настоящем дереве CategoryProducts (свойства задаём до вставки)
     CategoryProducts catalog;
     Product first(1, 11, String("Первый"), String("описание"), 3200, 5, String("BrandA"));
     Product second(2, 11, String("Второй"), String("описание"), 2700, 2, String("BrandB"));
@@ -156,7 +156,7 @@ int main()
     memory_filter.add_condition(new IntegerFilterCondition(memory, 8, 16));
     assert(collect(catalog.filter(memory_filter)).size() == (INCLUDE_PRODUCTS_WITH_MISSING_PROPERTY ? 3 : 2));
 
-    // Сортировка по цене и рейтингу, при равных ключах — по ID
+    // Сортировка по цене и рейтингу, при равных ключах -- по ID
     const std::map<int, double> rating_of{{1, 4.5}, {2, 0.0}, {3, 0.0}, {4, 0.0}};
     const auto all = collect(catalog.filter(ProductFilter{}));
     assert(all.size() == 3);                                // Неактивный товар не отобран

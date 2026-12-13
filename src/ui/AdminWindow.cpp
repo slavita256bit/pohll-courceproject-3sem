@@ -57,7 +57,7 @@ AdminWindow::AdminWindow(const User& current_user, Catalog& catalog, std::vector
     }
     ui->ordersTable->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Stretch);
 
-    // Действия панели — именованные операции ниже
+    // Действия панели -- именованные операции ниже
     connect(ui->addButton, &QPushButton::clicked, this, &AdminWindow::add_product);
     connect(ui->editButton, &QPushButton::clicked, this, &AdminWindow::edit_product);
     connect(ui->deleteButton, &QPushButton::clicked, this, &AdminWindow::remove_product);
@@ -82,9 +82,11 @@ void AdminWindow::add_product()
         return;
     try
     {
-        this->run_locked([this, product = dialog.product()]()
+        this->run_locked([this, product = dialog.product()]() mutable
         {
             this->catalog.load(this->data_dir);
+            // Новый ID выдаётся после загрузки под блокировкой, а не из открытой формы
+            product.set_id(this->catalog.next_product_id());
             Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).add_product(product);
             this->catalog.save(this->data_dir);
         });
@@ -336,7 +338,7 @@ void AdminWindow::remove_user()
     catch (const Error& error) { show_error(error); }
 }
 
-// ID выбранной строки таблицы (0 — ничего не выбрано)
+// ID выбранной строки таблицы (0 -- ничего не выбрано)
 int AdminWindow::selected_id(QTableWidget* table) const
 {
     const auto items = table->selectedItems();
@@ -378,9 +380,9 @@ void AdminWindow::refresh_products_table()
                 continue;
 
             const auto* warranty = product->get_property_value(1);
-            const QString warranty_text = warranty
+            const QString warranty_text = warranty && warranty->get_type() == PropertyType::Integer
                 ? QString::number(static_cast<const IntegerPropertyValue&>(*warranty).get_value()) + " мес."
-                : QStringLiteral("—");
+                : QStringLiteral("--");
             insert_row(ui->productsTable, row, product->get_id(),
                        {name, brand, format_price(product->get_price()),
                         QString::number(product->get_quantity()), warranty_text});

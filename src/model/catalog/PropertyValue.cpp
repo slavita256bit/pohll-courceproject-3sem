@@ -114,18 +114,22 @@ void PropertyOperand::write_binary(std::ostream& stream) const
 }
 
 bool PropertyValue::operator==(const PropertyValue& other) const { return (*this <=> other) == 0; }
+
 PropertyType TextPropertyValue::get_type() const { return PropertyType::Text; }
 PropertyValue* TextPropertyValue::clone() const { return new TextPropertyValue(*this); }
 void TextPropertyValue::write_binary(std::ostream& stream) const { input::write_binary(stream, value); }
 const String& TextPropertyValue::get_value() const { return value; }
+
 PropertyType IntegerPropertyValue::get_type() const { return PropertyType::Integer; }
 PropertyValue* IntegerPropertyValue::clone() const { return new IntegerPropertyValue(*this); }
 void IntegerPropertyValue::write_binary(std::ostream& stream) const { input::write_number(stream, value); }
 int IntegerPropertyValue::get_value() const { return value; }
+
 PropertyType RealPropertyValue::get_type() const { return PropertyType::Real; }
 PropertyValue* RealPropertyValue::clone() const { return new RealPropertyValue(*this); }
 void RealPropertyValue::write_binary(std::ostream& stream) const { input::write_number(stream, value); }
 double RealPropertyValue::get_value() const { return value; }
+
 PropertyType BooleanPropertyValue::get_type() const { return PropertyType::Boolean; }
 PropertyValue* BooleanPropertyValue::clone() const { return new BooleanPropertyValue(*this); }
 void BooleanPropertyValue::write_binary(std::ostream& stream) const { input::write_number(stream, value ? 1 : 0); }

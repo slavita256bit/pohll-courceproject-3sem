@@ -23,7 +23,7 @@ int main(int argc, char* argv[])
         File::create_directories(directory);
         std::vector<User> users;
         {
-            // Создание файлов данных при первом запуске и чтение users.txt — под блокировкой (несколько экземпляров)
+            // Создание файлов данных при первом запуске и чтение users.txt -- под блокировкой (несколько экземпляров)
             FileLock lock(directory + "/.lock");
             initialize_data(directory);
             load_users(directory, users);

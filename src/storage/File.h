@@ -9,7 +9,7 @@ private:
     String path;                                             // Путь к файлу
 
 protected:
-    std::fstream open(const String& target, std::ios::openmode access) const;  // Открытие файла; ошибка — ErrorFile
+    std::fstream open(const String& target, std::ios::openmode access) const;  // Открытие файла; ошибка -- ErrorFile
 
 public:
     explicit File(const String& path) : path(path) {}

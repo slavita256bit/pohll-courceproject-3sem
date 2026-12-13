@@ -30,18 +30,18 @@ public:
     virtual void undo(UndoContext& context) const = 0;    // Применение отмены
 };
 
-// Затронутая коллекция для типа записи (перегрузки; определения — в History.cpp)
+// Затронутая коллекция для типа записи (перегрузки; определения -- в History.cpp)
 Change::Target target_of(const Product& record);
 Change::Target target_of(const Review& record);
 Change::Target target_of(const User& record);
 
-// Применение отмены записи конкретного типа (перегрузки; определения — в History.cpp)
+// Применение отмены записи конкретного типа (перегрузки; определения -- в History.cpp)
 void undo_record(const Product& record, const Product& previous, bool had_previous, int category_id, UndoContext& context);
 void undo_record(const Review& record, const Review& previous, bool had_previous, int category_id, UndoContext& context);
 void undo_record(const User& record, const User& previous, bool had_previous, int category_id, UndoContext& context);
 
 // Правка одной записи (товар/отзыв/аккаунт): запись после и до действия.
-// had_previous=false — добавление (отмена удаляет запись), true — изменение или удаление (отмена восстанавливает previous)
+// had_previous=false -- добавление (отмена удаляет запись), true -- изменение или удаление (отмена восстанавливает previous)
 template<typename T>
 class RecordChange : public Change
 {
@@ -73,7 +73,7 @@ public:
 class History
 {
 private:
-    std::stack<Change*> stack;                               // Последние правки, последняя — наверху
+    std::stack<Change*> stack;                               // Последние правки, последняя -- наверху
 
 public:
     History() = default;
@@ -82,7 +82,7 @@ public:
     History& operator=(const History&) = delete;
 
     void push(Change* change);                               // Запись правки (владение переходит стеку)
-    Change* pop();                                           // Снятие последней правки (владение — вызывающему)
+    Change* pop();                                           // Снятие последней правки (владение -- вызывающему)
     bool empty() const;                                      // Стек пуст
     void clear();                                            // Очистка стека
 };

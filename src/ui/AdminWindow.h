@@ -47,7 +47,7 @@ private:
     String data_dir;                                         // Каталог данных приложения
     LockedAction run_locked;                                 // Выполнение операции под блокировкой данных
 
-    int selected_id(QTableWidget* table) const;              // ID выбранной строки таблицы (0 — нет выбора)
+    int selected_id(QTableWidget* table) const;              // ID выбранной строки таблицы (0 -- нет выбора)
     void show_error(const QString& message) const;           // Сообщение в статусную строку
     void show_error(const Error& error) const;               // Ошибка модели в статусную строку
 

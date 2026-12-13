@@ -6,7 +6,7 @@
 #define MIN_RATING 1
 #define MAX_RATING 5
 
-// Централизованная проверка полей модели. Ошибки — InputError для верхнего обработчика Qt.
+// Централизованная проверка полей модели. Ошибки -- InputError для верхнего обработчика Qt.
 namespace validation
 {
     void check_text(const String& value, const String& field);         // Непустой текст до 80 символов

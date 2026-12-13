@@ -26,20 +26,32 @@ public:
         : id(id), category_id(category_id), name(name), description(description),
           price(price), quantity(quantity), brand(brand), image_path(image_path) {}
 
-    void set_active(bool value);                          // Активность (неактивные скрыты, но хранятся)
     int get_id() const;
+    void set_id(int value);                               // Идентификатор (новый назначается моделью при добавлении)
     int get_category_id() const;
+    void set_category_id(int value);                      // Категория товара
+
     const String& get_name() const;
-    const String& get_description() const;
-    int get_price() const;
-    int get_quantity() const;
+    void set_name(const String& value);                   // Название
     const String& get_brand() const;
+    void set_brand(const String& value);                  // Марка
+
+    const String& get_description() const;
+    void set_description(const String& value);            // Описание
     const String& get_image_path() const;
-    bool is_active() const;
-    void set_property_value(const PropertyDefinition& definition, PropertyOperand value);
-    const PropertyValue* get_property_value(int property_id) const;
-    void decrease_quantity(int amount);
+
+    int get_price() const;
+    void set_price(int value);                            // Цена в копейках
+    int get_quantity() const;
     void set_quantity(int value);
+    void decrease_quantity(int amount);
+
+    bool is_active() const;
+    void set_active(bool value);                          // Активность (неактивные скрыты, но хранятся)
+
+    const PropertyValue* get_property_value(int property_id) const;
+    void set_property_value(const PropertyDefinition& definition, PropertyOperand value);
+
     bool operator<(const Product& other) const;
     bool operator==(const Product& other) const;
 

@@ -9,6 +9,7 @@
 #include "../../errors/ContainerError.h"
 #include "../../errors/InputError.h"
 #include <algorithm>
+#include <vector>
 
 Administrator::Administrator(const User& user, Catalog& catalog, std::vector<User>& users,
                              std::vector<Order>& orders, std::vector<Review>& reviews, History& history)
@@ -47,7 +48,7 @@ void Administrator::reply_to_review(int review_id, const String& text)
     throw ContainerError(ErrorCode::ObjectNotFound, "Отзыв не найден", review_id);
 }
 
-// Новое свойство категории; при редактировании существующей категории — только необязательное
+// Новое свойство категории; при редактировании существующей категории -- только необязательное
 void Administrator::add_property(int category_id, const PropertyDefinition& property)
 {
     for (auto& category : this->catalog->get_categories())
@@ -58,8 +59,11 @@ void Administrator::add_property(int category_id, const PropertyDefinition& prop
         if (property.is_required())
             throw InputError(ErrorCode::InvalidField, "Новое свойство может быть только необязательным", property.get_name());
 
+        // Новый ID выше всех характеристик цепочки: собственных и наследуемых
+        std::vector<PropertyDefinition> chain;
+        category.collect_properties(this->catalog->get_categories(), chain);
         int max_id = 0;
-        for (const auto& existing : category.get_properties())
+        for (const auto& existing : chain)
             max_id = std::max(max_id, existing.get_id());
 
         Category updated = category;

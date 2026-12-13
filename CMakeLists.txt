@@ -15,8 +15,6 @@ set(MODEL_SOURCES
     src/model/catalog/Category.h
     src/model/catalog/Catalog.cpp
     src/model/catalog/Catalog.h
-    src/model/catalog/SampleCatalog.cpp
-    src/model/catalog/SampleCatalog.h
     src/model/catalog/CategoryProducts.cpp
     src/model/catalog/CategoryProducts.h
     src/model/catalog/FilteredProduct.h
@@ -31,8 +29,6 @@ set(MODEL_SOURCES
     src/model/catalog/PropertyValue.h
     src/model/History.cpp
     src/model/History.h
-    src/model/init_data.cpp
-    src/model/init_data.h
     src/model/accounts/Account.cpp
     src/model/accounts/Account.h
     src/model/accounts/User.cpp
@@ -74,7 +70,14 @@ set(MODEL_SOURCES
     src/storage/BinaryFile.tpp
 )
 
+set(SAMPLE_CATALOG_SOURCES
+    examples/catalog/SampleCatalog.cpp
+    examples/catalog/SampleCatalog.h
+)
+
 qt_add_executable(marketplace WIN32
+    src/model/init_data.cpp
+    src/model/init_data.h
     src/main.cpp
     src/ui/MainWindow.cpp
     src/ui/MainWindow.h
@@ -111,12 +114,14 @@ qt_add_executable(marketplace WIN32
     src/ui/UserDialog.h
     src/ui/UserDialog.ui
     ${MODEL_SOURCES}
+    ${SAMPLE_CATALOG_SOURCES}
 )
 
+target_include_directories(marketplace PRIVATE src examples/catalog)
 target_link_libraries(marketplace PRIVATE Qt6::Widgets)
 
-# Консольная утилита: перегенерация демонстрационного каталога — sample-catalog [каталог данных]
-add_executable(sample-catalog examples/sample_catalog.cpp ${MODEL_SOURCES})
+# Консольная утилита: перегенерация демонстрационного каталога -- sample-catalog [каталог данных]
+add_executable(sample-catalog examples/catalog/sample_catalog.cpp ${MODEL_SOURCES} ${SAMPLE_CATALOG_SOURCES})
 target_include_directories(sample-catalog PRIVATE src)
 
 qt_add_resources(marketplace "catalog_theme"

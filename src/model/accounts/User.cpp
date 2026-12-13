@@ -32,7 +32,7 @@ std::ostream& operator<<(std::ostream& stream, const User& user)
     return stream;
 }
 
-// Загрузка аккаунтов из users.txt в список (отсутствующий файл — пустой список)
+// Загрузка аккаунтов из users.txt в список (отсутствующий файл -- пустой список)
 void load_users(const String& directory, std::vector<User>& users)
 {
     users.clear();

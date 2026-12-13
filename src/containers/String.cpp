@@ -179,7 +179,7 @@ bool operator<(const String& a, const String& b)
 }
 
 // Ввод текстовой колонки фиксированной ширины: пропуск одного разделителя-пробела,
-// затем ровно MAX_LENGTH байт; пробелы справа отбрасываются (пустое поле — одни пробелы)
+// затем ровно MAX_LENGTH байт; пробелы справа отбрасываются (пустое поле -- одни пробелы)
 std::istream& operator>>(std::istream& stream, String& s)
 {
     stream.ignore(1);                                    // разделитель перед полем
@@ -202,7 +202,7 @@ std::istream& operator>>(std::istream& stream, String& s)
 }
 
 // Вывод текстовой колонки фиксированной ширины MAX_LENGTH байт (как в лабе табличка:
-// колонка дополняется пробелами, длиннее — усекается; разделитель полей — один пробел)
+// колонка дополняется пробелами, длиннее -- усекается; разделитель полей -- один пробел)
 std::ostream& operator<<(std::ostream& stream, const String& s)
 {
     const int length = std::min(s.byte_length, MAX_LENGTH);
@@ -217,29 +217,38 @@ std::ostream& operator<<(std::ostream& stream, const String& s)
 int String::get_length() const { return this->byte_length; }
 // То же, что length()
 int String::size() const { return length(); }
+
 // Начало строки
 char* String::begin() { return this->data; }
 // Конец строки
 char* String::end() { return this->data + this->byte_length; }
+
 // Начало строки для чтения
 const char* String::begin() const { return this->data; }
 // Конец строки для чтения
 const char* String::end() const { return this->data + this->byte_length; }
+
 // Получение символа по индексу
 char& String::operator[](int i) { return this->data[i]; }
 // Чтение символа по индексу
 const char& String::operator[](int i) const { return this->data[i]; }
+
 // Равенство строк
 bool operator==(const String& a, const String& b) { return a.byte_length == b.byte_length && (a.byte_length == 0 || std::equal(a.begin(), a.end(), b.begin())); }
 // Неравенство строк
 bool operator!=(const String& a, const String& b) { return !(a == b); }
+
 // Форматирование строки
 std::format_context::iterator std::formatter<String>::format(const String& value, std::format_context& ctx) const { return std::formatter<std::string_view>::format(std::string_view(value.data ? value.data : ""), ctx); }
+
 bool String::is_a(char c) { return c == 'a'; }
 bool String::is_z(char c) { return c == 'z'; }
+
 String operator+(const String& a, const char* b) { return a + String(b); }
 String operator+(const char* a, const String& b) { return String(a) + b; }
+
 bool operator>(const String& a, const String& b) { return b < a; }
 bool operator<=(const String& a, const String& b) { return !(a > b); }
 bool operator>=(const String& a, const String& b) { return !(a < b); }
+
 String::~String() { delete[] this->data; }

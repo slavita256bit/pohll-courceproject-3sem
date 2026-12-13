@@ -39,8 +39,8 @@ public:
 
     int quantity_of(int product_id) const;                   // Количество товара в корзине
     int total_quantity() const;                              // Общее число товаров
-    void add_product(int product_id, int quantity);          // Добавить количество (не больше остатка — проверяет вызывающий)
-    void change_quantity(int product_id, int quantity);      // Установить количество; 0 — удалить позицию
+    void add_product(int product_id, int quantity);          // Добавить количество (не больше остатка -- проверяет вызывающий)
+    void change_quantity(int product_id, int quantity);      // Установить количество; 0 -- удалить позицию
     void remove_product(int product_id);
     void clear();
 };

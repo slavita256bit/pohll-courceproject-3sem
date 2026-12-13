@@ -69,9 +69,11 @@ void Cart::remove_product(int product_id)
 std::istream& operator>>(std::istream& stream, CartItem& item) { return stream >> item.buyer_id >> item.product_id >> item.quantity; }
 // Запись текстовой записи позиции корзины
 std::ostream& operator<<(std::ostream& stream, const CartItem& item) { return stream << item.buyer_id << ' ' << item.product_id << ' ' << item.quantity; }
+
 int CartItem::get_buyer_id() const { return buyer_id; }
 int CartItem::get_product_id() const { return product_id; }
 int CartItem::get_quantity() const { return quantity; }
+
 int Cart::get_buyer_id() const { return buyer_id; }
 const std::vector<CartItem>& Cart::get_items() const { return items; }
 void Cart::clear() { items.clear(); }

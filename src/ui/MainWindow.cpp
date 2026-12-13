@@ -9,7 +9,7 @@
 #include "qt_convert.h"
 #include "../model/accounts/Buyer.h"
 #include "../model/catalog/ProductFilter.h"
-#include "../model/catalog/SampleCatalog.h"
+#include "SampleCatalog.h"
 #include "../model/sales/Cart.h"
 #include "../model/validation.h"
 #include "../errors/InputError.h"
@@ -96,7 +96,7 @@ MainWindow::MainWindow(const User& user, std::vector<User>& users, QWidget* pare
     ui->adminButton->setVisible(this->current_user.get_role() == Role::Administrator);
     connect(ui->authButton, &QPushButton::clicked, this, [this]
     {
-        // Повторный вход — смена аккаунта; отмена оставляет прежнюю сессию
+        // Повторный вход -- смена аккаунта; отмена оставляет прежнюю сессию
         if (authenticate(this->users, this->current_user, this))
         {
             this->cart = Cart(this->current_user.get_id());
@@ -188,7 +188,7 @@ void MainWindow::load_all()
     }
 }
 
-// Чтение каталога, отзывов и заказов с диска (вызывается под lock; аккаунты — in-memory, их правит Administrator)
+// Чтение каталога, отзывов и заказов с диска (вызывается под lock; аккаунты -- in-memory, их правит Administrator)
 void MainWindow::reload_data()
 {
     load_catalog();
@@ -244,7 +244,7 @@ void MainWindow::ensure_data_images()
         QFile::copy(source + QLatin1Char('/') + file, target + QLatin1Char('/') + file);
 }
 
-// Загрузка каталога из файлов; если данных нет — демонстрационный каталог и сохранение
+// Загрузка каталога из файлов; если данных нет -- демонстрационный каталог и сохранение
 void MainWindow::load_catalog()
 {
     try
@@ -340,7 +340,7 @@ void MainWindow::load_cart()
     }
 }
 
-// Сохранение корзины в файл (корзины других покупателей сохраняются); ошибка записи — вызывающему
+// Сохранение корзины в файл (корзины других покупателей сохраняются); ошибка записи -- вызывающему
 void MainWindow::save_cart()
 {
     std::vector<CartItem> records;
@@ -835,7 +835,7 @@ void FilterControl::reset()
     }
 }
 
-// Условие контрола в фильтр по типу характеристики (для числовых — только если не «Любое»)
+// Условие контрола в фильтр по типу характеристики (для числовых -- только если не «Любое»)
 void FilterControl::add_condition(ProductFilter& filter) const
 {
     switch (this->definition.get_type())
@@ -933,7 +933,7 @@ void MainWindow::update_catalog()
         return;
     }
 
-    // Отбор выполняет модель: активность, фильтр и текстовый поиск — до вставки в дерево сортировки;
+    // Отбор выполняет модель: активность, фильтр и текстовый поиск -- до вставки в дерево сортировки;
     // рейтинг считаем один раз на товар и храним рядом со ссылкой
     const auto sort_order = static_cast<CatalogSort>(ui->sort->currentData().toInt());
     const QString query = ui->search->text().trimmed();
@@ -997,7 +997,7 @@ void MainWindow::arrange_cards()
     for (auto* card : this->cards)
         ui->cardGrid->removeWidget(card);
 
-    // Сброс stretch только у существующих столбцов — иначе создастся лишний
+    // Сброс stretch только у существующих столбцов -- иначе создастся лишний
     for (int i = 0; i < this->column_count; i++)
         ui->cardGrid->setColumnStretch(i, 0);
     this->column_count = columns_for_width(ui->scroll->viewport()->width());

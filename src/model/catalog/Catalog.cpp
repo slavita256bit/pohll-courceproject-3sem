@@ -127,9 +127,12 @@ void Catalog::edit_category(const Category& category)
     *it = category;
 }
 
-// Добавление товара с возможностью отмены
+// Добавление товара с возможностью отмены; дубликат ID отклоняется во всех категориях
 void Catalog::add_product(const Product& product)
 {
+    if (find_product(product.get_id()))
+        throw InputError(ErrorCode::ValueOutOfRange, "Идентификатор товара уже занят", "товар");
+
     products_of(product.get_category_id()).add(product);
     push_undo(new RecordChange<Product>(product, Product(), false, product.get_category_id()));
 }
@@ -207,7 +210,8 @@ void Catalog::load(const String& directory)
                 throw ErrorFile(ErrorCode::FileRead, "Цикл в иерархии категорий");
         }
 
-        // Товары хранятся в отдельных файлах конечных категорий
+        // Товары хранятся в отдельных файлах конечных категорий; ID уникальны по всему каталогу
+        std::set<int> product_ids;
         for (const auto& category : loaded_categories)
         {
             const bool has_children = std::any_of(loaded_categories.begin(), loaded_categories.end(),
@@ -220,13 +224,17 @@ void Catalog::load(const String& directory)
             {
                 BinaryFile<Product> products_file(file_path);
                 for (const auto& product : products_file.load())
+                {
+                    if (!product_ids.insert(product.get_id()).second)
+                        throw ErrorFile(ErrorCode::FileRead, "Повторяющийся идентификатор товара");
                     loaded_products[category.get_id()].add(product);
+                }
             }
             catch (const ErrorFile& error)
             {
                 if (error.get_code() != static_cast<int>(ErrorCode::FileOpen))
                     throw;
-                // Файла категории нет — она пустая
+                // Файла категории нет -- она пустая
             }
         }
     }

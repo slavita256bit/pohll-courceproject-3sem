@@ -464,6 +464,12 @@
 	"HEADERS" : 
 	[
 		[
+			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog/SampleCatalog.h",
+			"MU",
+			"Q4KHSSFZB3/moc_SampleCatalog.cpp",
+			null
+		],
+		[
 			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/containers/BinaryTree.h",
 			"MU",
 			"GQNV2DBCE5/moc_BinaryTree.cpp",
@@ -587,12 +593,6 @@
 			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/catalog/PropertyValue.h",
 			"MU",
 			"RLEDEEILNH/moc_PropertyValue.cpp",
-			null
-		],
-		[
-			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/catalog/SampleCatalog.h",
-			"MU",
-			"RLEDEEILNH/moc_SampleCatalog.cpp",
 			null
 		],
 		[
@@ -741,6 +741,8 @@
 	],
 	"MOC_INCLUDES" : 
 	[
+		"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src",
+		"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog",
 		"/usr/include/qt6/QtCore",
 		"/usr/include/qt6",
 		"/usr/lib64/qt6/mkspecs/linux-g++",
@@ -789,6 +791,11 @@
 	"SETTINGS_FILE" : "/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/CMakeFiles/marketplace_autogen.dir/AutogenUsed.txt",
 	"SOURCES" : 
 	[
+		[
+			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog/SampleCatalog.cpp",
+			"MU",
+			null
+		],
 		[
 			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/containers/String.cpp",
 			"MU",
@@ -871,11 +878,6 @@
 		],
 		[
 			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/catalog/PropertyValue.cpp",
-			"MU",
-			null
-		],
-		[
-			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/catalog/SampleCatalog.cpp",
 			"MU",
 			null
 		],

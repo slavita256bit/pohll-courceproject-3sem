@@ -12,13 +12,13 @@ class Catalog
 private:
     std::vector<Category> categories;                        // Все категории
     std::map<int, CategoryProducts> products;                // Товары по ID конечной категории
-    History* history = nullptr;                              // Единый стек отмены (nullptr — без записи отмен)
+    History* history = nullptr;                              // Единый стек отмены (nullptr -- без записи отмен)
 
     void push_undo(Change* change);                          // Запись правки в стек отмены (владение переходит)
     void validate_category(const Category& category, bool is_new) const;  // Проверка категории
 
 public:
-    void set_history(History* stack);                        // Единый стек отмены (nullptr — без записи)
+    void set_history(History* stack);                        // Единый стек отмены (nullptr -- без записи)
 
     const std::vector<Category>& get_categories() const;    // Все категории
     const std::map<int, CategoryProducts>& get_products() const;  // Товары по ID конечной категории

@@ -464,6 +464,12 @@
 	"HEADERS" : 
 	[
 		[
+			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog/SampleCatalog.h",
+			"MU",
+			"Q4KHSSFZB3/moc_SampleCatalog.cpp",
+			null
+		],
+		[
 			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/containers/BinaryTree.h",
 			"MU",
 			"GQNV2DBCE5/moc_BinaryTree.cpp",
@@ -590,18 +596,6 @@
 			null
 		],
 		[
-			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/catalog/SampleCatalog.h",
-			"MU",
-			"RLEDEEILNH/moc_SampleCatalog.cpp",
-			null
-		],
-		[
-			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/init_data.h",
-			"MU",
-			"VNQA4LF4BW/moc_init_data.cpp",
-			null
-		],
-		[
 			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/sales/Cart.h",
 			"MU",
 			"JITV4Z7NDW/moc_Cart.cpp",
@@ -725,7 +719,12 @@
 	"SOURCES" : 
 	[
 		[
-			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/sample_catalog.cpp",
+			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog/SampleCatalog.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog/sample_catalog.cpp",
 			"MU",
 			null
 		],
@@ -806,16 +805,6 @@
 		],
 		[
 			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/catalog/PropertyValue.cpp",
-			"MU",
-			null
-		],
-		[
-			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/catalog/SampleCatalog.cpp",
-			"MU",
-			null
-		],
-		[
-			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/init_data.cpp",
 			"MU",
 			null
 		],

@@ -36,8 +36,8 @@ public:
 class IntegerFilterCondition : public FilterCondition
 {
 private:
-    IntegerPropertyValue minimum;                            // Нижняя граница
-    IntegerPropertyValue maximum;                            // Верхняя граница
+    int minimum = 0;                                         // Нижняя граница
+    int maximum = 0;                                         // Верхняя граница
 
 public:
     IntegerFilterCondition(const PropertyDefinition& definition, int minimum, int maximum);
@@ -49,8 +49,8 @@ public:
 class RealFilterCondition : public FilterCondition
 {
 private:
-    RealPropertyValue minimum;                               // Нижняя граница
-    RealPropertyValue maximum;                               // Верхняя граница
+    double minimum = 0;                                      // Нижняя граница
+    double maximum = 0;                                      // Верхняя граница
 
 public:
     RealFilterCondition(const PropertyDefinition& definition, double minimum, double maximum);
@@ -70,7 +70,7 @@ public:
     bool matches(const PropertyValue& value) const override;
 };
 
-// Фильтр товаров: одно условие на характеристику (ключ — ID характеристики).
+// Фильтр товаров: одно условие на характеристику (ключ -- ID характеристики).
 // Товар подходит, если выполнены все условия; отсутствующее необязательное свойство
 // не исключает товар (INCLUDE_PRODUCTS_WITH_MISSING_PROPERTY)
 class ProductFilter
@@ -86,7 +86,7 @@ public:
     ProductFilter(ProductFilter&& other) noexcept;
     ProductFilter& operator=(ProductFilter&& other) noexcept;
 
-    void add_condition(FilterCondition* condition);          // Владение переходит; по тому же ID — замена
+    void add_condition(FilterCondition* condition);          // Владение переходит; по тому же ID -- замена
     bool remove_condition(int property_id);                  // Убрать условие по ID характеристики
     bool matches(const Product& product) const;              // Подходит ли товар под все условия
 };

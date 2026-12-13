@@ -19,7 +19,7 @@ const PropertyValue* Product::get_property_value(int property_id) const
     return it == property_values.end() ? nullptr : &it->second.as_value();
 }
 
-// Уменьшение остатка; отрицательный остаток — ошибка
+// Уменьшение остатка; отрицательный остаток -- ошибка
 void Product::decrease_quantity(int amount)
 {
     if (amount < 0)
@@ -49,17 +49,33 @@ void Product::read_binary(std::istream& stream)
     validation::check_quantity(quantity);
 }
 
-// Запись бинарной записи: все поля одной строкой
-void Product::write_binary(std::ostream& stream) const { input::write_fields(stream, id, category_id, name, description, price, quantity, brand, image_path, active, property_values); }
+// Запись полей товара
+void Product::write_binary(std::ostream& stream) const
+{
+    input::write_fields(stream, id, category_id, name, description, price, quantity,
+                        brand, image_path, active, property_values);
+}
+
 int Product::get_id() const { return id; }
+void Product::set_id(int value) { id = value; }
 int Product::get_category_id() const { return category_id; }
+void Product::set_category_id(int value) { category_id = value; }
+
 const String& Product::get_name() const { return name; }
-const String& Product::get_description() const { return description; }
-int Product::get_price() const { return price; }
-int Product::get_quantity() const { return quantity; }
+void Product::set_name(const String& value) { name = value; }
 const String& Product::get_brand() const { return brand; }
+void Product::set_brand(const String& value) { brand = value; }
+
+const String& Product::get_description() const { return description; }
+void Product::set_description(const String& value) { description = value; }
 const String& Product::get_image_path() const { return image_path; }
+
+int Product::get_price() const { return price; }
+void Product::set_price(int value) { price = value; }
+int Product::get_quantity() const { return quantity; }
+
 bool Product::is_active() const { return active; }
+void Product::set_active(bool value) { active = value; }
+
 bool Product::operator<(const Product& other) const { return id < other.id; }
 bool Product::operator==(const Product& other) const { return id == other.id; }
-void Product::set_active(bool value) { active = value; }

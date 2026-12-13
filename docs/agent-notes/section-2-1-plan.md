@@ -46,6 +46,12 @@ The student chose binary files named using the category or buyer ID, for example
 - Changes to categories and properties, and deletion of properties or accounts with existing references, including changes to type or required status. Decide how product IDs are resolved across category files for carts, orders, and reviews, and how related files are updated by concurrent instances.
 - Undo scope and persistence, custom container and iterator choices, STL usage, and a substantive C++ class hierarchy. A dynamic array, undo stack, and STL for temporary results were early proposals.
 
+## Account IDs: запрет повторной выдачи после удаления (предложение, без миграции данных)
+
+Сейчас `next_user_id()` -- это max ID среди текущих записей `users.txt` + 1, поэтому после удаления аккаунта с максимальным ID его номер будет выдан повторно (а на ID завязаны `orders/<buyer_id>.bin` и корзина). Товары от этого защищены: удалённый товар остаётся в файле неактивным, и `next_product_id()` учитывает все записи.
+
+Минимальный вариант без миграции данных: отдельный файл-счётчик `users.next` (одно целое) рядом с `users.txt`. Если файла нет, при первой записи под `FileLock` он создаётся со значением max ID + 1 по текущему `users.txt`; далее `add_user`/регистрация берут ID из счётчика и увеличивают его до сохранения. Старые `users.txt` читаются без изменений, никакого преобразования существующих данных нет; при потере `users.next` fallback -- прежнее поведение (max + 1). Альтернатива «не удалять запись, а помечать» отклонена: запись-заглушка попадала бы в таблицу пользователей и меняла бы поведение выборки, а отдельный признак в записи потребовал бы разбора старых файлов.
+
 ## Laboratory classes
 
 The student chose `BinaryTree` and `String` from `/home/slavita/CLionProjects/sem2lab3`. Copies are in `src/` as a starting point for the diagram and later application code. The student explicitly permits partially rewriting these classes for the application. The lab `BinaryTree` is an owning binary search tree ordered by the object's comparison operator. Its `iterate` function uses `std::generator`; it is not a general category hierarchy. The student chose a separate tree of products for each category. Its console table-output methods are lab-specific. The assignment requires a custom iterator, so determine how to provide one alongside the existing generator.

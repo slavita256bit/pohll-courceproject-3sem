@@ -21,7 +21,7 @@ public:
     friend std::istream& operator>>(std::istream& stream, User& user);        // Чтение текстовой записи с полями профиля
     friend std::ostream& operator<<(std::ostream& stream, const User& user);  // Запись текстовой записи с полями профиля
 
-    // Файл users.txt и операции со списком аккаунтов (определения — в User.cpp)
+    // Файл users.txt и операции со списком аккаунтов (определения -- в User.cpp)
     friend void load_users(const String& directory, std::vector<User>& users);  // Загрузка (проверка ролей, миграция паролей)
     friend void save_users(const String& directory, const std::vector<User>& users);  // Сохранение в users.txt
     friend User* find_user_by_login(std::vector<User>& users, const String& login);  // Поиск по логину

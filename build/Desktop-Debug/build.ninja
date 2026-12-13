@@ -53,15 +53,23 @@ build CMakeFiles/marketplace.dir/marketplace_autogen/mocs_compilation.cpp.o: CXX
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/marketplace_autogen/mocs_compilation.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/marketplace_autogen
+
+build CMakeFiles/marketplace.dir/src/model/init_data.cpp.o: CXX_COMPILER__marketplace_unscanned_Debug /home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/init_data.cpp || cmake_object_order_depends_target_marketplace
+  DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
+  DEP_FILE = CMakeFiles/marketplace.dir/src/model/init_data.cpp.o.d
+  FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  OBJECT_DIR = CMakeFiles/marketplace.dir
+  OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/model
 
 build CMakeFiles/marketplace.dir/src/main.cpp.o: CXX_COMPILER__marketplace_unscanned_Debug /home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/main.cpp || cmake_object_order_depends_target_marketplace
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/main.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src
 
@@ -69,7 +77,7 @@ build CMakeFiles/marketplace.dir/src/ui/MainWindow.cpp.o: CXX_COMPILER__marketpl
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/ui/MainWindow.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/ui
 
@@ -77,7 +85,7 @@ build CMakeFiles/marketplace.dir/src/ui/auth.cpp.o: CXX_COMPILER__marketplace_un
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/ui/auth.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/ui
 
@@ -85,7 +93,7 @@ build CMakeFiles/marketplace.dir/src/ui/qt_convert.cpp.o: CXX_COMPILER__marketpl
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/ui/qt_convert.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/ui
 
@@ -93,7 +101,7 @@ build CMakeFiles/marketplace.dir/src/ui/ProductCard.cpp.o: CXX_COMPILER__marketp
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/ui/ProductCard.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/ui
 
@@ -101,7 +109,7 @@ build CMakeFiles/marketplace.dir/src/ui/LoginDialog.cpp.o: CXX_COMPILER__marketp
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/ui/LoginDialog.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/ui
 
@@ -109,7 +117,7 @@ build CMakeFiles/marketplace.dir/src/ui/AdminWindow.cpp.o: CXX_COMPILER__marketp
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/ui/AdminWindow.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/ui
 
@@ -117,7 +125,7 @@ build CMakeFiles/marketplace.dir/src/ui/CartDialog.cpp.o: CXX_COMPILER__marketpl
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/ui/CartDialog.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/ui
 
@@ -125,7 +133,7 @@ build CMakeFiles/marketplace.dir/src/ui/CategoryDialog.cpp.o: CXX_COMPILER__mark
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/ui/CategoryDialog.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/ui
 
@@ -133,7 +141,7 @@ build CMakeFiles/marketplace.dir/src/ui/ProductDialog.cpp.o: CXX_COMPILER__marke
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/ui/ProductDialog.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/ui
 
@@ -141,7 +149,7 @@ build CMakeFiles/marketplace.dir/src/ui/ProductWindow.cpp.o: CXX_COMPILER__marke
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/ui/ProductWindow.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/ui
 
@@ -149,7 +157,7 @@ build CMakeFiles/marketplace.dir/src/ui/OrdersDialog.cpp.o: CXX_COMPILER__market
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/ui/OrdersDialog.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/ui
 
@@ -157,7 +165,7 @@ build CMakeFiles/marketplace.dir/src/ui/UserDialog.cpp.o: CXX_COMPILER__marketpl
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/ui/UserDialog.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/ui
 
@@ -165,7 +173,7 @@ build CMakeFiles/marketplace.dir/src/model/catalog/Category.cpp.o: CXX_COMPILER_
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/model/catalog/Category.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/model/catalog
 
@@ -173,15 +181,7 @@ build CMakeFiles/marketplace.dir/src/model/catalog/Catalog.cpp.o: CXX_COMPILER__
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/model/catalog/Catalog.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
-  OBJECT_DIR = CMakeFiles/marketplace.dir
-  OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/model/catalog
-
-build CMakeFiles/marketplace.dir/src/model/catalog/SampleCatalog.cpp.o: CXX_COMPILER__marketplace_unscanned_Debug /home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/catalog/SampleCatalog.cpp || cmake_object_order_depends_target_marketplace
-  DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
-  DEP_FILE = CMakeFiles/marketplace.dir/src/model/catalog/SampleCatalog.cpp.o.d
-  FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/model/catalog
 
@@ -189,7 +189,7 @@ build CMakeFiles/marketplace.dir/src/model/catalog/CategoryProducts.cpp.o: CXX_C
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/model/catalog/CategoryProducts.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/model/catalog
 
@@ -197,7 +197,7 @@ build CMakeFiles/marketplace.dir/src/model/catalog/Product.cpp.o: CXX_COMPILER__
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/model/catalog/Product.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/model/catalog
 
@@ -205,7 +205,7 @@ build CMakeFiles/marketplace.dir/src/model/catalog/ProductFilter.cpp.o: CXX_COMP
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/model/catalog/ProductFilter.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/model/catalog
 
@@ -213,7 +213,7 @@ build CMakeFiles/marketplace.dir/src/model/catalog/PropertyDefinition.cpp.o: CXX
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/model/catalog/PropertyDefinition.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/model/catalog
 
@@ -221,7 +221,7 @@ build CMakeFiles/marketplace.dir/src/model/catalog/PropertyValue.cpp.o: CXX_COMP
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/model/catalog/PropertyValue.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/model/catalog
 
@@ -229,15 +229,7 @@ build CMakeFiles/marketplace.dir/src/model/History.cpp.o: CXX_COMPILER__marketpl
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/model/History.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
-  OBJECT_DIR = CMakeFiles/marketplace.dir
-  OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/model
-
-build CMakeFiles/marketplace.dir/src/model/init_data.cpp.o: CXX_COMPILER__marketplace_unscanned_Debug /home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/init_data.cpp || cmake_object_order_depends_target_marketplace
-  DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
-  DEP_FILE = CMakeFiles/marketplace.dir/src/model/init_data.cpp.o.d
-  FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/model
 
@@ -245,7 +237,7 @@ build CMakeFiles/marketplace.dir/src/model/accounts/Account.cpp.o: CXX_COMPILER_
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/model/accounts/Account.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/model/accounts
 
@@ -253,7 +245,7 @@ build CMakeFiles/marketplace.dir/src/model/accounts/User.cpp.o: CXX_COMPILER__ma
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/model/accounts/User.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/model/accounts
 
@@ -261,7 +253,7 @@ build CMakeFiles/marketplace.dir/src/model/accounts/Buyer.cpp.o: CXX_COMPILER__m
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/model/accounts/Buyer.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/model/accounts
 
@@ -269,7 +261,7 @@ build CMakeFiles/marketplace.dir/src/model/accounts/Administrator.cpp.o: CXX_COM
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/model/accounts/Administrator.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/model/accounts
 
@@ -277,7 +269,7 @@ build CMakeFiles/marketplace.dir/src/model/sales/Cart.cpp.o: CXX_COMPILER__marke
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/model/sales/Cart.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/model/sales
 
@@ -285,7 +277,7 @@ build CMakeFiles/marketplace.dir/src/model/sales/Order.cpp.o: CXX_COMPILER__mark
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/model/sales/Order.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/model/sales
 
@@ -293,7 +285,7 @@ build CMakeFiles/marketplace.dir/src/model/sales/Review.cpp.o: CXX_COMPILER__mar
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/model/sales/Review.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/model/sales
 
@@ -301,7 +293,7 @@ build CMakeFiles/marketplace.dir/src/model/validation.cpp.o: CXX_COMPILER__marke
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/model/validation.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/model
 
@@ -309,7 +301,7 @@ build CMakeFiles/marketplace.dir/src/containers/String.cpp.o: CXX_COMPILER__mark
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/containers/String.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/containers
 
@@ -317,7 +309,7 @@ build CMakeFiles/marketplace.dir/src/errors/Error.cpp.o: CXX_COMPILER__marketpla
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/errors/Error.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/errors
 
@@ -325,7 +317,7 @@ build CMakeFiles/marketplace.dir/src/errors/InputError.cpp.o: CXX_COMPILER__mark
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/errors/InputError.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/errors
 
@@ -333,7 +325,7 @@ build CMakeFiles/marketplace.dir/src/errors/ContainerError.cpp.o: CXX_COMPILER__
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/errors/ContainerError.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/errors
 
@@ -341,7 +333,7 @@ build CMakeFiles/marketplace.dir/src/storage/File.cpp.o: CXX_COMPILER__marketpla
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/storage/File.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/storage
 
@@ -349,7 +341,7 @@ build CMakeFiles/marketplace.dir/src/storage/FileLock.cpp.o: CXX_COMPILER__marke
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/storage/FileLock.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/storage
 
@@ -357,15 +349,23 @@ build CMakeFiles/marketplace.dir/src/storage/input.cpp.o: CXX_COMPILER__marketpl
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/src/storage/input.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/src/storage
+
+build CMakeFiles/marketplace.dir/examples/catalog/SampleCatalog.cpp.o: CXX_COMPILER__marketplace_unscanned_Debug /home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog/SampleCatalog.cpp || cmake_object_order_depends_target_marketplace
+  DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
+  DEP_FILE = CMakeFiles/marketplace.dir/examples/catalog/SampleCatalog.cpp.o.d
+  FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  OBJECT_DIR = CMakeFiles/marketplace.dir
+  OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/examples/catalog
 
 build CMakeFiles/marketplace.dir/build/Desktop-Debug/.qt/rcc/qrc_catalog_theme.cpp.o: CXX_COMPILER__marketplace_unscanned_Debug /home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/.qt/rcc/qrc_catalog_theme.cpp || cmake_object_order_depends_target_marketplace
   DEFINES = -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/marketplace.dir/build/Desktop-Debug/.qt/rcc/qrc_catalog_theme.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always -Wall -Wextra -Wpedantic
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog -isystem /usr/include/qt6/QtCore -isystem /usr/include/qt6 -isystem /usr/lib64/qt6/mkspecs/linux-g++ -isystem /usr/include/qt6/QtWidgets -isystem /usr/include/qt6/QtGui
   OBJECT_DIR = CMakeFiles/marketplace.dir
   OBJECT_FILE_DIR = CMakeFiles/marketplace.dir/build/Desktop-Debug/.qt/rcc
 
@@ -377,7 +377,7 @@ build CMakeFiles/marketplace.dir/build/Desktop-Debug/.qt/rcc/qrc_catalog_theme.c
 #############################################
 # Link the executable marketplace
 
-build marketplace: CXX_EXECUTABLE_LINKER__marketplace_Debug CMakeFiles/marketplace.dir/marketplace_autogen/mocs_compilation.cpp.o CMakeFiles/marketplace.dir/src/main.cpp.o CMakeFiles/marketplace.dir/src/ui/MainWindow.cpp.o CMakeFiles/marketplace.dir/src/ui/auth.cpp.o CMakeFiles/marketplace.dir/src/ui/qt_convert.cpp.o CMakeFiles/marketplace.dir/src/ui/ProductCard.cpp.o CMakeFiles/marketplace.dir/src/ui/LoginDialog.cpp.o CMakeFiles/marketplace.dir/src/ui/AdminWindow.cpp.o CMakeFiles/marketplace.dir/src/ui/CartDialog.cpp.o CMakeFiles/marketplace.dir/src/ui/CategoryDialog.cpp.o CMakeFiles/marketplace.dir/src/ui/ProductDialog.cpp.o CMakeFiles/marketplace.dir/src/ui/ProductWindow.cpp.o CMakeFiles/marketplace.dir/src/ui/OrdersDialog.cpp.o CMakeFiles/marketplace.dir/src/ui/UserDialog.cpp.o CMakeFiles/marketplace.dir/src/model/catalog/Category.cpp.o CMakeFiles/marketplace.dir/src/model/catalog/Catalog.cpp.o CMakeFiles/marketplace.dir/src/model/catalog/SampleCatalog.cpp.o CMakeFiles/marketplace.dir/src/model/catalog/CategoryProducts.cpp.o CMakeFiles/marketplace.dir/src/model/catalog/Product.cpp.o CMakeFiles/marketplace.dir/src/model/catalog/ProductFilter.cpp.o CMakeFiles/marketplace.dir/src/model/catalog/PropertyDefinition.cpp.o CMakeFiles/marketplace.dir/src/model/catalog/PropertyValue.cpp.o CMakeFiles/marketplace.dir/src/model/History.cpp.o CMakeFiles/marketplace.dir/src/model/init_data.cpp.o CMakeFiles/marketplace.dir/src/model/accounts/Account.cpp.o CMakeFiles/marketplace.dir/src/model/accounts/User.cpp.o CMakeFiles/marketplace.dir/src/model/accounts/Buyer.cpp.o CMakeFiles/marketplace.dir/src/model/accounts/Administrator.cpp.o CMakeFiles/marketplace.dir/src/model/sales/Cart.cpp.o CMakeFiles/marketplace.dir/src/model/sales/Order.cpp.o CMakeFiles/marketplace.dir/src/model/sales/Review.cpp.o CMakeFiles/marketplace.dir/src/model/validation.cpp.o CMakeFiles/marketplace.dir/src/containers/String.cpp.o CMakeFiles/marketplace.dir/src/errors/Error.cpp.o CMakeFiles/marketplace.dir/src/errors/InputError.cpp.o CMakeFiles/marketplace.dir/src/errors/ContainerError.cpp.o CMakeFiles/marketplace.dir/src/storage/File.cpp.o CMakeFiles/marketplace.dir/src/storage/FileLock.cpp.o CMakeFiles/marketplace.dir/src/storage/input.cpp.o CMakeFiles/marketplace.dir/build/Desktop-Debug/.qt/rcc/qrc_catalog_theme.cpp.o | /usr/lib64/libQt6Widgets.so.6.10.3 /usr/lib64/libQt6Gui.so.6.10.3 /usr/lib64/libGLX.so /usr/lib64/libOpenGL.so /usr/lib64/libQt6Core.so.6.10.3 || marketplace_assets marketplace_autogen marketplace_autogen_timestamp_deps
+build marketplace: CXX_EXECUTABLE_LINKER__marketplace_Debug CMakeFiles/marketplace.dir/marketplace_autogen/mocs_compilation.cpp.o CMakeFiles/marketplace.dir/src/model/init_data.cpp.o CMakeFiles/marketplace.dir/src/main.cpp.o CMakeFiles/marketplace.dir/src/ui/MainWindow.cpp.o CMakeFiles/marketplace.dir/src/ui/auth.cpp.o CMakeFiles/marketplace.dir/src/ui/qt_convert.cpp.o CMakeFiles/marketplace.dir/src/ui/ProductCard.cpp.o CMakeFiles/marketplace.dir/src/ui/LoginDialog.cpp.o CMakeFiles/marketplace.dir/src/ui/AdminWindow.cpp.o CMakeFiles/marketplace.dir/src/ui/CartDialog.cpp.o CMakeFiles/marketplace.dir/src/ui/CategoryDialog.cpp.o CMakeFiles/marketplace.dir/src/ui/ProductDialog.cpp.o CMakeFiles/marketplace.dir/src/ui/ProductWindow.cpp.o CMakeFiles/marketplace.dir/src/ui/OrdersDialog.cpp.o CMakeFiles/marketplace.dir/src/ui/UserDialog.cpp.o CMakeFiles/marketplace.dir/src/model/catalog/Category.cpp.o CMakeFiles/marketplace.dir/src/model/catalog/Catalog.cpp.o CMakeFiles/marketplace.dir/src/model/catalog/CategoryProducts.cpp.o CMakeFiles/marketplace.dir/src/model/catalog/Product.cpp.o CMakeFiles/marketplace.dir/src/model/catalog/ProductFilter.cpp.o CMakeFiles/marketplace.dir/src/model/catalog/PropertyDefinition.cpp.o CMakeFiles/marketplace.dir/src/model/catalog/PropertyValue.cpp.o CMakeFiles/marketplace.dir/src/model/History.cpp.o CMakeFiles/marketplace.dir/src/model/accounts/Account.cpp.o CMakeFiles/marketplace.dir/src/model/accounts/User.cpp.o CMakeFiles/marketplace.dir/src/model/accounts/Buyer.cpp.o CMakeFiles/marketplace.dir/src/model/accounts/Administrator.cpp.o CMakeFiles/marketplace.dir/src/model/sales/Cart.cpp.o CMakeFiles/marketplace.dir/src/model/sales/Order.cpp.o CMakeFiles/marketplace.dir/src/model/sales/Review.cpp.o CMakeFiles/marketplace.dir/src/model/validation.cpp.o CMakeFiles/marketplace.dir/src/containers/String.cpp.o CMakeFiles/marketplace.dir/src/errors/Error.cpp.o CMakeFiles/marketplace.dir/src/errors/InputError.cpp.o CMakeFiles/marketplace.dir/src/errors/ContainerError.cpp.o CMakeFiles/marketplace.dir/src/storage/File.cpp.o CMakeFiles/marketplace.dir/src/storage/FileLock.cpp.o CMakeFiles/marketplace.dir/src/storage/input.cpp.o CMakeFiles/marketplace.dir/examples/catalog/SampleCatalog.cpp.o CMakeFiles/marketplace.dir/build/Desktop-Debug/.qt/rcc/qrc_catalog_theme.cpp.o | /usr/lib64/libQt6Widgets.so.6.10.3 /usr/lib64/libQt6Gui.so.6.10.3 /usr/lib64/libGLX.so /usr/lib64/libOpenGL.so /usr/lib64/libQt6Core.so.6.10.3 || marketplace_assets marketplace_autogen marketplace_autogen_timestamp_deps
   DEP_FILE = CMakeFiles/marketplace.dir/link.d
   FLAGS = -DQT_QML_DEBUG -g
   LINK_FLAGS = -Wl,--dependency-file=CMakeFiles/marketplace.dir/link.d
@@ -404,12 +404,12 @@ build CMakeFiles/sample-catalog.dir/sample-catalog_autogen/mocs_compilation.cpp.
   OBJECT_DIR = CMakeFiles/sample-catalog.dir
   OBJECT_FILE_DIR = CMakeFiles/sample-catalog.dir/sample-catalog_autogen
 
-build CMakeFiles/sample-catalog.dir/examples/sample_catalog.cpp.o: CXX_COMPILER__sample-catalog_unscanned_Debug /home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/sample_catalog.cpp || cmake_object_order_depends_target_sample-catalog
-  DEP_FILE = CMakeFiles/sample-catalog.dir/examples/sample_catalog.cpp.o.d
+build CMakeFiles/sample-catalog.dir/examples/catalog/sample_catalog.cpp.o: CXX_COMPILER__sample-catalog_unscanned_Debug /home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog/sample_catalog.cpp || cmake_object_order_depends_target_sample-catalog
+  DEP_FILE = CMakeFiles/sample-catalog.dir/examples/catalog/sample_catalog.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always
   INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/sample-catalog_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src
   OBJECT_DIR = CMakeFiles/sample-catalog.dir
-  OBJECT_FILE_DIR = CMakeFiles/sample-catalog.dir/examples
+  OBJECT_FILE_DIR = CMakeFiles/sample-catalog.dir/examples/catalog
 
 build CMakeFiles/sample-catalog.dir/src/model/catalog/Category.cpp.o: CXX_COMPILER__sample-catalog_unscanned_Debug /home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/catalog/Category.cpp || cmake_object_order_depends_target_sample-catalog
   DEP_FILE = CMakeFiles/sample-catalog.dir/src/model/catalog/Category.cpp.o.d
@@ -420,13 +420,6 @@ build CMakeFiles/sample-catalog.dir/src/model/catalog/Category.cpp.o: CXX_COMPIL
 
 build CMakeFiles/sample-catalog.dir/src/model/catalog/Catalog.cpp.o: CXX_COMPILER__sample-catalog_unscanned_Debug /home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/catalog/Catalog.cpp || cmake_object_order_depends_target_sample-catalog
   DEP_FILE = CMakeFiles/sample-catalog.dir/src/model/catalog/Catalog.cpp.o.d
-  FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/sample-catalog_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src
-  OBJECT_DIR = CMakeFiles/sample-catalog.dir
-  OBJECT_FILE_DIR = CMakeFiles/sample-catalog.dir/src/model/catalog
-
-build CMakeFiles/sample-catalog.dir/src/model/catalog/SampleCatalog.cpp.o: CXX_COMPILER__sample-catalog_unscanned_Debug /home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/catalog/SampleCatalog.cpp || cmake_object_order_depends_target_sample-catalog
-  DEP_FILE = CMakeFiles/sample-catalog.dir/src/model/catalog/SampleCatalog.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always
   INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/sample-catalog_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src
   OBJECT_DIR = CMakeFiles/sample-catalog.dir
@@ -469,13 +462,6 @@ build CMakeFiles/sample-catalog.dir/src/model/catalog/PropertyValue.cpp.o: CXX_C
 
 build CMakeFiles/sample-catalog.dir/src/model/History.cpp.o: CXX_COMPILER__sample-catalog_unscanned_Debug /home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/History.cpp || cmake_object_order_depends_target_sample-catalog
   DEP_FILE = CMakeFiles/sample-catalog.dir/src/model/History.cpp.o.d
-  FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always
-  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/sample-catalog_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src
-  OBJECT_DIR = CMakeFiles/sample-catalog.dir
-  OBJECT_FILE_DIR = CMakeFiles/sample-catalog.dir/src/model
-
-build CMakeFiles/sample-catalog.dir/src/model/init_data.cpp.o: CXX_COMPILER__sample-catalog_unscanned_Debug /home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/init_data.cpp || cmake_object_order_depends_target_sample-catalog
-  DEP_FILE = CMakeFiles/sample-catalog.dir/src/model/init_data.cpp.o.d
   FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always
   INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/sample-catalog_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src
   OBJECT_DIR = CMakeFiles/sample-catalog.dir
@@ -586,6 +572,13 @@ build CMakeFiles/sample-catalog.dir/src/storage/input.cpp.o: CXX_COMPILER__sampl
   OBJECT_DIR = CMakeFiles/sample-catalog.dir
   OBJECT_FILE_DIR = CMakeFiles/sample-catalog.dir/src/storage
 
+build CMakeFiles/sample-catalog.dir/examples/catalog/SampleCatalog.cpp.o: CXX_COMPILER__sample-catalog_unscanned_Debug /home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog/SampleCatalog.cpp || cmake_object_order_depends_target_sample-catalog
+  DEP_FILE = CMakeFiles/sample-catalog.dir/examples/catalog/SampleCatalog.cpp.o.d
+  FLAGS = -DQT_QML_DEBUG -g -std=c++23 -fdiagnostics-color=always
+  INCLUDES = -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/sample-catalog_autogen/include -I/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src
+  OBJECT_DIR = CMakeFiles/sample-catalog.dir
+  OBJECT_FILE_DIR = CMakeFiles/sample-catalog.dir/examples/catalog
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target sample-catalog
@@ -594,7 +587,7 @@ build CMakeFiles/sample-catalog.dir/src/storage/input.cpp.o: CXX_COMPILER__sampl
 #############################################
 # Link the executable sample-catalog
 
-build sample-catalog: CXX_EXECUTABLE_LINKER__sample-catalog_Debug CMakeFiles/sample-catalog.dir/sample-catalog_autogen/mocs_compilation.cpp.o CMakeFiles/sample-catalog.dir/examples/sample_catalog.cpp.o CMakeFiles/sample-catalog.dir/src/model/catalog/Category.cpp.o CMakeFiles/sample-catalog.dir/src/model/catalog/Catalog.cpp.o CMakeFiles/sample-catalog.dir/src/model/catalog/SampleCatalog.cpp.o CMakeFiles/sample-catalog.dir/src/model/catalog/CategoryProducts.cpp.o CMakeFiles/sample-catalog.dir/src/model/catalog/Product.cpp.o CMakeFiles/sample-catalog.dir/src/model/catalog/ProductFilter.cpp.o CMakeFiles/sample-catalog.dir/src/model/catalog/PropertyDefinition.cpp.o CMakeFiles/sample-catalog.dir/src/model/catalog/PropertyValue.cpp.o CMakeFiles/sample-catalog.dir/src/model/History.cpp.o CMakeFiles/sample-catalog.dir/src/model/init_data.cpp.o CMakeFiles/sample-catalog.dir/src/model/accounts/Account.cpp.o CMakeFiles/sample-catalog.dir/src/model/accounts/User.cpp.o CMakeFiles/sample-catalog.dir/src/model/accounts/Buyer.cpp.o CMakeFiles/sample-catalog.dir/src/model/accounts/Administrator.cpp.o CMakeFiles/sample-catalog.dir/src/model/sales/Cart.cpp.o CMakeFiles/sample-catalog.dir/src/model/sales/Order.cpp.o CMakeFiles/sample-catalog.dir/src/model/sales/Review.cpp.o CMakeFiles/sample-catalog.dir/src/model/validation.cpp.o CMakeFiles/sample-catalog.dir/src/containers/String.cpp.o CMakeFiles/sample-catalog.dir/src/errors/Error.cpp.o CMakeFiles/sample-catalog.dir/src/errors/InputError.cpp.o CMakeFiles/sample-catalog.dir/src/errors/ContainerError.cpp.o CMakeFiles/sample-catalog.dir/src/storage/File.cpp.o CMakeFiles/sample-catalog.dir/src/storage/FileLock.cpp.o CMakeFiles/sample-catalog.dir/src/storage/input.cpp.o || sample-catalog_autogen sample-catalog_autogen_timestamp_deps
+build sample-catalog: CXX_EXECUTABLE_LINKER__sample-catalog_Debug CMakeFiles/sample-catalog.dir/sample-catalog_autogen/mocs_compilation.cpp.o CMakeFiles/sample-catalog.dir/examples/catalog/sample_catalog.cpp.o CMakeFiles/sample-catalog.dir/src/model/catalog/Category.cpp.o CMakeFiles/sample-catalog.dir/src/model/catalog/Catalog.cpp.o CMakeFiles/sample-catalog.dir/src/model/catalog/CategoryProducts.cpp.o CMakeFiles/sample-catalog.dir/src/model/catalog/Product.cpp.o CMakeFiles/sample-catalog.dir/src/model/catalog/ProductFilter.cpp.o CMakeFiles/sample-catalog.dir/src/model/catalog/PropertyDefinition.cpp.o CMakeFiles/sample-catalog.dir/src/model/catalog/PropertyValue.cpp.o CMakeFiles/sample-catalog.dir/src/model/History.cpp.o CMakeFiles/sample-catalog.dir/src/model/accounts/Account.cpp.o CMakeFiles/sample-catalog.dir/src/model/accounts/User.cpp.o CMakeFiles/sample-catalog.dir/src/model/accounts/Buyer.cpp.o CMakeFiles/sample-catalog.dir/src/model/accounts/Administrator.cpp.o CMakeFiles/sample-catalog.dir/src/model/sales/Cart.cpp.o CMakeFiles/sample-catalog.dir/src/model/sales/Order.cpp.o CMakeFiles/sample-catalog.dir/src/model/sales/Review.cpp.o CMakeFiles/sample-catalog.dir/src/model/validation.cpp.o CMakeFiles/sample-catalog.dir/src/containers/String.cpp.o CMakeFiles/sample-catalog.dir/src/errors/Error.cpp.o CMakeFiles/sample-catalog.dir/src/errors/InputError.cpp.o CMakeFiles/sample-catalog.dir/src/errors/ContainerError.cpp.o CMakeFiles/sample-catalog.dir/src/storage/File.cpp.o CMakeFiles/sample-catalog.dir/src/storage/FileLock.cpp.o CMakeFiles/sample-catalog.dir/src/storage/input.cpp.o CMakeFiles/sample-catalog.dir/examples/catalog/SampleCatalog.cpp.o || sample-catalog_autogen sample-catalog_autogen_timestamp_deps
   DEP_FILE = CMakeFiles/sample-catalog.dir/link.d
   FLAGS = -DQT_QML_DEBUG -g
   LINK_FLAGS = -Wl,--dependency-file=CMakeFiles/sample-catalog.dir/link.d
