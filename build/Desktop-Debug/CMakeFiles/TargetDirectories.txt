@@ -1,0 +1,9 @@
+/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/CMakeFiles/marketplace.dir
+/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/CMakeFiles/sample-catalog.dir
+/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/CMakeFiles/marketplace_assets.dir
+/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/CMakeFiles/edit_cache.dir
+/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/CMakeFiles/rebuild_cache.dir
+/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/CMakeFiles/marketplace_autogen_timestamp_deps.dir
+/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/CMakeFiles/marketplace_autogen.dir
+/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/CMakeFiles/sample-catalog_autogen_timestamp_deps.dir
+/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/CMakeFiles/sample-catalog_autogen.dir

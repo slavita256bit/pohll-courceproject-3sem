@@ -1,68 +1,72 @@
 #let code-font = "Consolas"
-#let code-size = 10pt
-// Число знаков Consolas 10 пт в поле шириной 165 мм.
-#let columns = 85
+#let code-size = 9pt
+#let min-code-size = 8pt
+#let tab-size = 2
+#let columns = 93
 
 #let format-listing(source) = {
-  // Ищем комментарий после кода без строковых литералов и других знаков /.
   let trailing-comment = regex("^([ \\t]*)([^ \\t/\"'][^/\"']*?)[ \\t]+(//.*)$")
-  source.split("\n").map(line => {
+  let lab-banner = regex("(?ms)^/\\*\\r?\\nЛабораторная работа .*?\\*/\\r?\\n(?:\\r?\\n)?")
+  source.replace(lab-banner, "").replace("\t", " " * tab-size)
+    .replace(regex("\\n+$"), "").split("\n").map(line => {
     let comment = line.match(trailing-comment)
     if comment == none { return line }
-
     let (indent, code, explanation) = comment.captures
     let compact = indent + code + " " + explanation
     if compact.clusters().len() <= columns { return compact }
-
-    // Длинное пояснение занимает всю ширину строки над объявлением.
     indent + explanation + "\n" + indent + code
   }).join("\n")
 }
 
 #let source-file(path) = {
-  let filename = path.split("/").last()
-  block(width: 100%, sticky: true, above: 8pt, below: 6pt,
-    align(center, strong([Код файла #filename])),
+  block(width: 100%, sticky: true, above: 6pt, below: 4pt,
+    align(center, strong([Код файла #path])),
   )
-  block(width: 100%, breakable: true, above: 0pt, below: 6pt, {
-    set par(first-line-indent: 0pt, justify: false, leading: 0.5em)
+  block(width: 100%, breakable: true, above: 0pt, below: 4pt, {
+    set text(font: code-font, size: code-size)
+    set par(first-line-indent: 0pt, justify: false, leading: 2pt)
+    set raw(theme: none)
+    show raw: set text(font: code-font, size: code-size)
+    show raw.line: line => {
+      let count = line.text.replace("\n", "").clusters().len()
+      set text(size: calc.max(min-code-size,
+        calc.min(code-size, code-size * columns / calc.max(1, count))))
+      line.body
+    }
     raw(format-listing(read(path)), lang: "cpp", block: true)
   })
 }
 
-#show raw: set text(font: code-font, size: code-size)
+#let model-headers = (
+  "src/containers/BinaryTree.h",
+  "src/containers/BinaryTreeIterator.h",
+  "src/model/catalog/CategoryProducts.h",
+)
 
-#for path in (
-  "src/String.h",
-  "src/BinaryTree.h",
-  "src/BinaryTreeIterator.h",
-  "src/Account.h",
-  "src/User.h",
-  "src/Buyer.h",
-  "src/Seller.h",
-  "src/Administrator.h",
-  "src/Category.h",
-  "src/PropertyDefinition.h",
-  "src/PropertyValue.h",
-  "src/TextPropertyValue.h",
-  "src/IntegerPropertyValue.h",
-  "src/RealPropertyValue.h",
-  "src/BooleanPropertyValue.h",
-  "src/PropertyOperand.h",
-  "src/Product.h",
-  "src/CategoryProducts.h",
-  "src/FilterSettings.h",
-  "src/ProductFilter.h",
-  "src/FilteredProduct.h",
-  "src/ProductSortEntry.h",
-  "src/CartItem.h",
-  "src/Cart.h",
-  "src/OrderItem.h",
-  "src/Order.h",
-  "src/Review.h",
-  "src/File.h",
-  "src/BinaryFile.h",
-  "src/TextFile.h",
-) {
-  source-file(path)
+// Перед компиляцией обновить маски и PDF командой python3 build-report.py.
+#let application-sources = (
+  "src/containers/*",
+  "src/errors/*",
+  "src/model/*",
+  "src/storage/*",
+  "src/main.cpp",
+  // "src/ui/*",
+)
+
+// Список файлов создаётся build-report.py и используется также в Scribe.
+#let source-catalog = json("listing-files.json")
+
+#let application-listing() = {
+  let selected = application-sources.map(pattern => source-catalog.at(pattern)).flatten()
+    .filter(path => path != "src/model/catalog/ProductSortEntry.h")
+  // Папка ui, если включена, печатается после остальных исходников.
+  let ui = selected.filter(path => path.starts-with("src/ui/"))
+  let main = selected.filter(path => not path.starts-with("src/ui/"))
+  for group in (main, ui) {
+    let headers = group.filter(path => path.ends-with(".h"))
+    let implementations = group.filter(path => not path.ends-with(".h"))
+    for path in headers + implementations {
+      source-file(path)
+    }
+  }
 }

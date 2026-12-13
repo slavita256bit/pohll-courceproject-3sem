@@ -1,0 +1,114 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-Debug-f5ebdc15457944623624.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "Marketplace",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "marketplace::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-marketplace-Debug-81fb1b26b2ae3d6a3338.json",
+					"name" : "marketplace",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "marketplace_assets::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-marketplace_assets-Debug-3cd5ef0222e0f5dbaadf.json",
+					"name" : "marketplace_assets",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "marketplace_autogen::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-marketplace_autogen-Debug-f2a8741ae6d2cc23a7a6.json",
+					"name" : "marketplace_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "marketplace_autogen_timestamp_deps::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-marketplace_autogen_timestamp_deps-Debug-afd3e4531d9b0f7f5756.json",
+					"name" : "marketplace_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "sample-catalog::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-sample-catalog-Debug-6a4055f00fbc54341ff7.json",
+					"name" : "sample-catalog",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "sample-catalog_autogen::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-sample-catalog_autogen-Debug-5dc0cb30c3894eb0ad5b.json",
+					"name" : "sample-catalog_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "sample-catalog_autogen_timestamp_deps::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-sample-catalog_autogen_timestamp_deps-Debug-98ae636a61ca3c310e25.json",
+					"name" : "sample-catalog_autogen_timestamp_deps",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug",
+		"source" : "/home/slavita/Documents/typst-projects/pohll-courceproject-3sem"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 7
+	}
+}

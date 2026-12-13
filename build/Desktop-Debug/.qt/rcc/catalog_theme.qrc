@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/">
+    <file alias="catalog.qss">/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/ui/catalog.qss</file>
+  </qresource>
+</RCC>
+

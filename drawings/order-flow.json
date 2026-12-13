@@ -1,17 +1,17 @@
 {
   "version": 1,
   "canvas": {
-    "width": 225,
-    "height": 294,
-    "textSize": 8
+    "width": 240,
+    "height": 315,
+    "textSize": 7.8
   },
   "nodes": [
     {
       "id": "start",
       "kind": "terminal",
       "position": {
-        "x": 55,
-        "y": 10
+        "x": 75,
+        "y": 7.5
       },
       "text": "Начало"
     },
@@ -19,89 +19,98 @@
       "id": "vars",
       "kind": "process",
       "position": {
-        "x": 55,
-        "y": 35
+        "x": 75,
+        "y": 37.5
       },
-      "text": "Вх.: cart\nПр.: item, product, stock,\nquantity, order\nВых.: status"
+      "text": "Вх.: cart, address\nПр.: item, product,\nstock, quantity, order\nВых.: status",
+      "textSize": 7.2
     },
     {
       "id": "empty",
       "kind": "decision",
       "position": {
-        "x": 55,
-        "y": 71
+        "x": 75,
+        "y": 97.5
       },
-      "text": "Корзина cart\nпуста"
+      "text": "cart\nпуста"
     },
     {
-      "id": "access",
+      "id": "address",
       "kind": "predefined",
       "position": {
-        "x": 55,
-        "y": 99
+        "x": 75,
+        "y": 67.5
       },
-      "text": "ф. lock_data()\nСогласование доступа к данным"
+      "text": "ф. check_text()\nПроверка адреса\nдоставки"
     },
     {
       "id": "first",
       "kind": "predefined",
       "position": {
-        "x": 55,
-        "y": 126
+        "x": 75,
+        "y": 127.5
       },
-      "text": "ф. first_item()\nПервая позиция item\nв корзине cart"
+      "text": "ф. first_item()\nПолучение\nпервой позиции"
     },
     {
       "id": "remaining",
       "kind": "decision",
       "position": {
-        "x": 55,
-        "y": 154
+        "x": 75,
+        "y": 157.5
       },
-      "text": "Позиция item\nсуществует"
+      "text": "item\nсуществует"
     },
     {
       "id": "stock",
       "kind": "predefined",
       "position": {
-        "x": 55,
-        "y": 182
+        "x": 75,
+        "y": 187.5
       },
-      "text": "ф. get_quantity()\nОстаток stock\nдля товара product"
+      "text": "ф. get_quantity()\nПолучение остатка\nтовара product",
+      "emphasis": {
+        "text": "Получение остатка",
+        "size": 7.2
+      }
     },
     {
       "id": "enough",
       "kind": "decision",
       "position": {
-        "x": 55,
-        "y": 210
+        "x": 75,
+        "y": 217.5
       },
-      "text": "Остатка stock\nдостаточно"
+      "text": "stock ≥\nquantity"
     },
     {
       "id": "next",
       "kind": "predefined",
       "position": {
-        "x": 55,
-        "y": 238
+        "x": 75,
+        "y": 247.5
       },
-      "text": "ф. next_item()\nСледующая позиция item\nв корзине cart"
+      "text": "ф. next_item()\nПолучение\nследующей позиции",
+      "emphasis": {
+        "text": "следующей позиции",
+        "size": 7
+      }
     },
     {
       "id": "missing",
-      "kind": "input-output",
+      "kind": "process",
       "position": {
-        "x": 113,
-        "y": 210
+        "x": 135,
+        "y": 217.5
       },
-      "text": "Сообщение\nо нехватке товара"
+      "text": "Исключение\nInputError"
     },
     {
       "id": "create",
       "kind": "predefined",
       "position": {
-        "x": 178,
-        "y": 154
+        "x": 195,
+        "y": 157.5
       },
       "text": "ф. make_order()\nЗаказ order\nиз корзины cart"
     },
@@ -109,51 +118,51 @@
       "id": "decrement",
       "kind": "predefined",
       "position": {
-        "x": 178,
-        "y": 182
+        "x": 195,
+        "y": 187.5
       },
-      "text": "ф. update_stock()\nУменьшение остатков\nтоваров из заказа order"
+      "text": "ф. update_stock()\nУменьшение\nостатков"
     },
     {
       "id": "save",
       "kind": "predefined",
       "position": {
-        "x": 178,
-        "y": 210
+        "x": 195,
+        "y": 217.5
       },
-      "text": "ф. save_order()\nЗапись заказа order\nв бин. файл.\nСохранение остатков"
+      "text": "ф. add()\nДобавление заказа\nв хранилище"
     },
     {
       "id": "release",
       "kind": "predefined",
       "position": {
-        "x": 178,
-        "y": 255
+        "x": 195,
+        "y": 277.5
       },
-      "text": "ф. unlock_data()\nОсвобождение доступа к данным"
+      "text": "ф. clear()\nОчистка корзины"
     },
     {
       "id": "error",
-      "kind": "input-output",
+      "kind": "process",
       "position": {
-        "x": 113,
-        "y": 71
+        "x": 195,
+        "y": 97.5
       },
-      "text": "Сообщение\nо пустой корзине"
+      "text": "status = false"
     },
     {
       "id": "finish",
       "kind": "terminal",
       "position": {
-        "x": 178,
-        "y": 284
+        "x": 195,
+        "y": 307.5
       },
       "text": "Конец"
     }
   ],
   "routes": [
     {
-      "id": "r1",
+      "id": "start-vars",
       "points": [
         {
           "node": "start",
@@ -164,38 +173,52 @@
           "side": "top"
         }
       ],
-      "arrow": true
+      "arrow": false
     },
     {
-      "id": "r2",
+      "id": "vars-address",
       "points": [
         {
           "node": "vars",
           "side": "bottom"
         },
         {
+          "node": "address",
+          "side": "top"
+        }
+      ],
+      "arrow": false
+    },
+    {
+      "id": "address-empty",
+      "points": [
+        {
+          "node": "address",
+          "side": "bottom"
+        },
+        {
           "node": "empty",
           "side": "top"
         }
       ],
-      "arrow": true
+      "arrow": false
     },
     {
-      "id": "r3",
+      "id": "empty-first",
       "points": [
         {
           "node": "empty",
           "side": "bottom"
         },
         {
-          "node": "access",
+          "node": "first",
           "side": "top"
         }
       ],
-      "arrow": true
+      "arrow": false
     },
     {
-      "id": "r4",
+      "id": "empty-error",
       "points": [
         {
           "node": "empty",
@@ -206,48 +229,10 @@
           "side": "left"
         }
       ],
-      "arrow": true
+      "arrow": false
     },
     {
-      "id": "r5",
-      "points": [
-        {
-          "node": "error",
-          "side": "right"
-        },
-        {
-          "x": 216,
-          "y": 0,
-          "alignY": "error"
-        },
-        {
-          "x": 216,
-          "y": 0,
-          "alignY": "finish"
-        },
-        {
-          "node": "finish",
-          "side": "right"
-        }
-      ],
-      "arrow": true
-    },
-    {
-      "id": "r6",
-      "points": [
-        {
-          "node": "access",
-          "side": "bottom"
-        },
-        {
-          "node": "first",
-          "side": "top"
-        }
-      ],
-      "arrow": true
-    },
-    {
-      "id": "r7",
+      "id": "first-item-check",
       "points": [
         {
           "node": "first",
@@ -261,10 +246,10 @@
           "side": "top"
         }
       ],
-      "arrow": true
+      "arrow": false
     },
     {
-      "id": "r8",
+      "id": "remaining-stock",
       "points": [
         {
           "node": "remaining",
@@ -275,24 +260,10 @@
           "side": "top"
         }
       ],
-      "arrow": true
+      "arrow": false
     },
     {
-      "id": "r9",
-      "points": [
-        {
-          "node": "remaining",
-          "side": "right"
-        },
-        {
-          "node": "create",
-          "side": "left"
-        }
-      ],
-      "arrow": true
-    },
-    {
-      "id": "r10",
+      "id": "stock-enough",
       "points": [
         {
           "node": "stock",
@@ -303,10 +274,10 @@
           "side": "top"
         }
       ],
-      "arrow": true
+      "arrow": false
     },
     {
-      "id": "r11",
+      "id": "enough-next",
       "points": [
         {
           "node": "enough",
@@ -317,37 +288,26 @@
           "side": "top"
         }
       ],
-      "arrow": true
+      "arrow": false
     },
     {
-      "id": "r12",
-      "points": [
-        {
-          "node": "enough",
-          "side": "right"
-        },
-        {
-          "node": "missing",
-          "side": "left"
-        }
-      ],
-      "arrow": true
-    },
-    {
-      "id": "r13",
+      "id": "next-item-check",
       "points": [
         {
           "node": "next",
-          "side": "left"
+          "side": "bottom"
         },
         {
-          "x": 23,
-          "y": 0,
-          "alignY": "next"
+          "x": 75,
+          "y": 262.5
         },
         {
-          "x": 23,
-          "y": 140
+          "x": 42,
+          "y": 262.5
+        },
+        {
+          "x": 42,
+          "y": 142.5
         },
         {
           "junction": "item-loop"
@@ -356,7 +316,21 @@
       "arrow": true
     },
     {
-      "id": "r14",
+      "id": "remaining-create",
+      "points": [
+        {
+          "node": "remaining",
+          "side": "right"
+        },
+        {
+          "node": "create",
+          "side": "left"
+        }
+      ],
+      "arrow": false
+    },
+    {
+      "id": "create-decrement",
       "points": [
         {
           "node": "create",
@@ -367,10 +341,10 @@
           "side": "top"
         }
       ],
-      "arrow": true
+      "arrow": false
     },
     {
-      "id": "r15",
+      "id": "decrement-save",
       "points": [
         {
           "node": "decrement",
@@ -381,10 +355,10 @@
           "side": "top"
         }
       ],
-      "arrow": true
+      "arrow": false
     },
     {
-      "id": "r16",
+      "id": "save-release",
       "points": [
         {
           "node": "save",
@@ -395,38 +369,76 @@
           "side": "top"
         }
       ],
+      "arrow": false
+    },
+    {
+      "id": "empty-cart-exit",
+      "points": [
+        {
+          "node": "error",
+          "side": "right"
+        },
+        {
+          "x": 228,
+          "y": 97.5
+        },
+        {
+          "x": 228,
+          "y": 292.5
+        },
+        {
+          "junction": "finish-merge"
+        }
+      ],
       "arrow": true
     },
     {
-      "id": "r17",
+      "id": "finish-after-release",
+      "points": [
+        {
+          "node": "release",
+          "side": "bottom"
+        },
+        {
+          "junction": "finish-merge"
+        },
+        {
+          "junction": "exception-exit"
+        },
+        {
+          "node": "finish",
+          "side": "top"
+        }
+      ],
+      "arrow": false
+    },
+    {
+      "id": "enough-missing",
+      "points": [
+        {
+          "node": "enough",
+          "side": "right"
+        },
+        {
+          "node": "missing",
+          "side": "left"
+        }
+      ],
+      "arrow": false
+    },
+    {
+      "id": "shortage-exit",
       "points": [
         {
           "node": "missing",
           "side": "bottom"
         },
         {
-          "x": 0,
-          "y": 0,
-          "alignX": "missing",
-          "alignY": "release"
+          "x": 135,
+          "y": 300
         },
         {
-          "node": "release",
-          "side": "left"
-        }
-      ],
-      "arrow": true
-    },
-    {
-      "id": "r18",
-      "points": [
-        {
-          "node": "release",
-          "side": "bottom"
-        },
-        {
-          "node": "finish",
-          "side": "top"
+          "junction": "exception-exit"
         }
       ],
       "arrow": true
@@ -435,120 +447,160 @@
   "junctions": [
     {
       "id": "item-loop",
+      "position": {
+        "x": 0,
+        "y": -7.5
+      },
       "anchor": {
         "node": "remaining",
         "side": "top"
-      },
+      }
+    },
+    {
+      "id": "finish-merge",
       "position": {
-        "x": 0,
-        "y": -4
+        "x": 195,
+        "y": 292.5
+      }
+    },
+    {
+      "id": "exception-exit",
+      "position": {
+        "x": 195,
+        "y": 300
       }
     }
   ],
   "labels": [
     {
-      "id": "l1",
+      "id": "label-empty-bottom",
       "anchor": {
         "node": "empty",
-        "side": "bottom",
-        "route": "r3"
+        "side": "bottom"
       },
       "position": {
         "x": 8,
-        "y": 1
+        "y": 2
       },
-      "width": 12,
+      "width": 11,
       "text": "Нет"
     },
     {
-      "id": "l2",
+      "id": "label-empty-right",
       "anchor": {
         "node": "empty",
-        "side": "right",
-        "route": "r4"
+        "side": "right"
       },
       "position": {
-        "x": 11,
+        "x": 10,
         "y": -5
       },
-      "width": 12,
+      "width": 11,
       "text": "Да"
     },
     {
-      "id": "l3",
+      "id": "label-remaining-bottom",
       "anchor": {
         "node": "remaining",
-        "side": "bottom",
-        "route": "r8"
+        "side": "bottom"
       },
       "position": {
         "x": 8,
-        "y": 1
+        "y": 2
       },
-      "width": 12,
+      "width": 11,
       "text": "Да"
     },
     {
-      "id": "l4",
+      "id": "label-remaining-right",
       "anchor": {
         "node": "remaining",
-        "side": "right",
-        "route": "r9"
+        "side": "right"
       },
       "position": {
-        "x": 11,
+        "x": 10,
         "y": -5
       },
-      "width": 12,
+      "width": 11,
       "text": "Нет"
     },
     {
-      "id": "l5",
+      "id": "label-enough-bottom",
       "anchor": {
         "node": "enough",
-        "side": "bottom",
-        "route": "r11"
+        "side": "bottom"
       },
       "position": {
         "x": 8,
-        "y": 1
+        "y": 2
       },
-      "width": 12,
+      "width": 11,
       "text": "Да"
     },
     {
-      "id": "l6",
+      "id": "label-enough-right",
       "anchor": {
         "node": "enough",
-        "side": "right",
-        "route": "r12"
+        "side": "right"
       },
       "position": {
-        "x": 11,
+        "x": 10,
         "y": -5
       },
-      "width": 12,
+      "width": 11,
       "text": "Нет"
     }
   ],
   "comments": [
     {
-      "id": "c1",
+      "id": "comment-vars",
       "node": "vars",
       "side": "right",
-      "gap": 8,
-      "width": 105,
-      "height": 36,
-      "text": "Метод Buyer::place_order()\ncart – корзина покупателя, тип Cart&.\nitem – текущая позиция корзины cart, тип CartItem*.\nproduct – товар в позиции item, тип Product&.\nstock – актуальный остаток товара product, тип int.\nquantity – количество товара в позиции item, тип int.\nДля заказа требуется stock ≥ quantity.\norder – заказ, сформированный из позиций cart, тип Order.\nstatus – возвращаемое значение метода, тип bool."
+      "gap": 6,
+      "width": 128,
+      "height": 37,
+      "text": "Метод Buyer::place_order().\ncart – корзина покупателя, тип Cart&.\naddress – адрес доставки, тип String&.\nitem – текущая позиция корзины, тип CartItem*.\nproduct – товар из позиции item, тип Product&.\nstock – остаток товара, тип int.\nquantity – количество товара в позиции item, тип int.\norder – заказ из позиций корзины, тип Order.\nstatus – результат оформления заказа, тип bool."
     },
     {
-      "id": "c2",
-      "node": "access",
+      "id": "comment-address",
+      "node": "address",
       "side": "right",
-      "gap": 8,
-      "width": 110,
-      "height": 20,
-      "text": "Проверка и изменение остатков выполняются при согласованном доступе нескольких экземпляров."
+      "gap": 6,
+      "width": 124,
+      "height": 16,
+      "text": "Если адрес не проходит проверку, метод завершает работу с исключением. При пустой корзине возвращается false."
+    },
+    {
+      "id": "comment-first",
+      "node": "first",
+      "side": "left",
+      "gap": 6,
+      "width": 50,
+      "height": 22,
+      "text": "Для каждой позиции проверяются наличие активного товара и достаточность остатка. При недоступном товаре проверка завершается исключением."
+    },
+    {
+      "id": "comment-decrement",
+      "node": "decrement",
+      "side": "left",
+      "gap": 6,
+      "width": 77,
+      "height": 15,
+      "text": "Например, если заказаны две штуки, остаток уменьшается с пяти до трёх."
+    },
+    {
+      "id": "comment-release",
+      "node": "release",
+      "side": "left",
+      "gap": 6,
+      "width": 31,
+      "height": 15,
+      "text": "После очистки корзины возвращается true."
     }
-  ]
+  ],
+  "grid": {
+    "cols": 8,
+    "rows": 21,
+    "unit": 15
+  }
 }

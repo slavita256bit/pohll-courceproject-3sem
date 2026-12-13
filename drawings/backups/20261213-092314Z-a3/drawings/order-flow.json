@@ -1,0 +1,580 @@
+{
+  "version": 1,
+  "canvas": {
+    "width": 240,
+    "height": 315,
+    "textSize": 7.8
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "kind": "terminal",
+      "position": {
+        "x": 75,
+        "y": 7.5
+      },
+      "text": "Начало"
+    },
+    {
+      "id": "vars",
+      "kind": "process",
+      "position": {
+        "x": 75,
+        "y": 37.5
+      },
+      "text": "Вх.: cart\nПр.: item, product,\nstock, quantity, order\nВых.: status",
+      "textSize": 7.2
+    },
+    {
+      "id": "empty",
+      "kind": "decision",
+      "position": {
+        "x": 75,
+        "y": 67.5
+      },
+      "text": "cart\nпуста"
+    },
+    {
+      "id": "access",
+      "kind": "predefined",
+      "position": {
+        "x": 75,
+        "y": 97.5
+      },
+      "text": "ф. lock_data()\nСогласование\nдоступа к данным"
+    },
+    {
+      "id": "first",
+      "kind": "predefined",
+      "position": {
+        "x": 75,
+        "y": 127.5
+      },
+      "text": "ф. first_item()\nПервая позиция\nкорзины cart"
+    },
+    {
+      "id": "remaining",
+      "kind": "decision",
+      "position": {
+        "x": 75,
+        "y": 157.5
+      },
+      "text": "item\nсуществует"
+    },
+    {
+      "id": "stock",
+      "kind": "predefined",
+      "position": {
+        "x": 75,
+        "y": 187.5
+      },
+      "text": "ф. get_quantity()\nОстаток stock\nтовара product"
+    },
+    {
+      "id": "enough",
+      "kind": "decision",
+      "position": {
+        "x": 75,
+        "y": 217.5
+      },
+      "text": "stock ≥\nquantity"
+    },
+    {
+      "id": "next",
+      "kind": "predefined",
+      "position": {
+        "x": 75,
+        "y": 247.5
+      },
+      "text": "ф. next_item()\nСледующая\nпозиция item"
+    },
+    {
+      "id": "missing",
+      "kind": "input-output",
+      "position": {
+        "x": 135,
+        "y": 217.5
+      },
+      "text": "Сообщение\nо нехватке товара"
+    },
+    {
+      "id": "create",
+      "kind": "predefined",
+      "position": {
+        "x": 195,
+        "y": 157.5
+      },
+      "text": "ф. make_order()\nЗаказ order\nиз корзины cart"
+    },
+    {
+      "id": "decrement",
+      "kind": "predefined",
+      "position": {
+        "x": 195,
+        "y": 187.5
+      },
+      "text": "ф. update_stock()\nУменьшение\nостатков"
+    },
+    {
+      "id": "save",
+      "kind": "predefined",
+      "position": {
+        "x": 195,
+        "y": 217.5
+      },
+      "text": "ф. save_order()\nСохранение\nзаказа и остатков"
+    },
+    {
+      "id": "release",
+      "kind": "predefined",
+      "position": {
+        "x": 195,
+        "y": 277.5
+      },
+      "text": "ф. unlock_data()\nОсвобождение\nдоступа к данным"
+    },
+    {
+      "id": "error",
+      "kind": "input-output",
+      "position": {
+        "x": 195,
+        "y": 67.5
+      },
+      "text": "Сообщение\nо пустой корзине"
+    },
+    {
+      "id": "finish",
+      "kind": "terminal",
+      "position": {
+        "x": 195,
+        "y": 307.5
+      },
+      "text": "Конец"
+    }
+  ],
+  "routes": [
+    {
+      "id": "start-vars",
+      "points": [
+        {
+          "node": "start",
+          "side": "bottom"
+        },
+        {
+          "node": "vars",
+          "side": "top"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "vars-empty",
+      "points": [
+        {
+          "node": "vars",
+          "side": "bottom"
+        },
+        {
+          "node": "empty",
+          "side": "top"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "empty-access",
+      "points": [
+        {
+          "node": "empty",
+          "side": "bottom"
+        },
+        {
+          "node": "access",
+          "side": "top"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "access-first",
+      "points": [
+        {
+          "node": "access",
+          "side": "bottom"
+        },
+        {
+          "node": "first",
+          "side": "top"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "empty-error",
+      "points": [
+        {
+          "node": "empty",
+          "side": "right"
+        },
+        {
+          "node": "error",
+          "side": "left"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "first-item-check",
+      "points": [
+        {
+          "node": "first",
+          "side": "bottom"
+        },
+        {
+          "junction": "item-loop"
+        },
+        {
+          "node": "remaining",
+          "side": "top"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "remaining-stock",
+      "points": [
+        {
+          "node": "remaining",
+          "side": "bottom"
+        },
+        {
+          "node": "stock",
+          "side": "top"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "stock-enough",
+      "points": [
+        {
+          "node": "stock",
+          "side": "bottom"
+        },
+        {
+          "node": "enough",
+          "side": "top"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "enough-next",
+      "points": [
+        {
+          "node": "enough",
+          "side": "bottom"
+        },
+        {
+          "node": "next",
+          "side": "top"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "next-item-check",
+      "points": [
+        {
+          "node": "next",
+          "side": "bottom"
+        },
+        {
+          "x": 75,
+          "y": 262.5
+        },
+        {
+          "x": 42,
+          "y": 262.5
+        },
+        {
+          "x": 42,
+          "y": 142.5
+        },
+        {
+          "junction": "item-loop"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "remaining-create",
+      "points": [
+        {
+          "node": "remaining",
+          "side": "right"
+        },
+        {
+          "node": "create",
+          "side": "left"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "create-decrement",
+      "points": [
+        {
+          "node": "create",
+          "side": "bottom"
+        },
+        {
+          "node": "decrement",
+          "side": "top"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "decrement-save",
+      "points": [
+        {
+          "node": "decrement",
+          "side": "bottom"
+        },
+        {
+          "node": "save",
+          "side": "top"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "save-release",
+      "points": [
+        {
+          "node": "save",
+          "side": "bottom"
+        },
+        {
+          "node": "release",
+          "side": "top"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "empty-cart-exit",
+      "points": [
+        {
+          "node": "error",
+          "side": "right"
+        },
+        {
+          "x": 228,
+          "y": 67.5
+        },
+        {
+          "x": 228,
+          "y": 292.5
+        },
+        {
+          "junction": "finish-merge"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "finish-after-release",
+      "points": [
+        {
+          "node": "release",
+          "side": "bottom"
+        },
+        {
+          "junction": "finish-merge"
+        },
+        {
+          "node": "finish",
+          "side": "top"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "enough-missing",
+      "points": [
+        {
+          "node": "enough",
+          "side": "right"
+        },
+        {
+          "node": "missing",
+          "side": "left"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "release-after-shortage",
+      "points": [
+        {
+          "node": "missing",
+          "side": "bottom"
+        },
+        {
+          "x": 135,
+          "y": 277.5
+        },
+        {
+          "node": "release",
+          "side": "left"
+        }
+      ],
+      "arrow": true
+    }
+  ],
+  "junctions": [
+    {
+      "id": "item-loop",
+      "position": {
+        "x": 0,
+        "y": -7.5
+      },
+      "anchor": {
+        "node": "remaining",
+        "side": "top"
+      }
+    },
+    {
+      "id": "finish-merge",
+      "position": {
+        "x": 195,
+        "y": 292.5
+      }
+    }
+  ],
+  "labels": [
+    {
+      "id": "label-empty-bottom",
+      "anchor": {
+        "node": "empty",
+        "side": "bottom"
+      },
+      "position": {
+        "x": 8,
+        "y": 2
+      },
+      "width": 11,
+      "text": "Нет"
+    },
+    {
+      "id": "label-empty-right",
+      "anchor": {
+        "node": "empty",
+        "side": "right"
+      },
+      "position": {
+        "x": 10,
+        "y": -5
+      },
+      "width": 11,
+      "text": "Да"
+    },
+    {
+      "id": "label-remaining-bottom",
+      "anchor": {
+        "node": "remaining",
+        "side": "bottom"
+      },
+      "position": {
+        "x": 8,
+        "y": 2
+      },
+      "width": 11,
+      "text": "Да"
+    },
+    {
+      "id": "label-remaining-right",
+      "anchor": {
+        "node": "remaining",
+        "side": "right"
+      },
+      "position": {
+        "x": 10,
+        "y": -5
+      },
+      "width": 11,
+      "text": "Нет"
+    },
+    {
+      "id": "label-enough-bottom",
+      "anchor": {
+        "node": "enough",
+        "side": "bottom"
+      },
+      "position": {
+        "x": 8,
+        "y": 2
+      },
+      "width": 11,
+      "text": "Да"
+    },
+    {
+      "id": "label-enough-right",
+      "anchor": {
+        "node": "enough",
+        "side": "right"
+      },
+      "position": {
+        "x": 10,
+        "y": -5
+      },
+      "width": 11,
+      "text": "Нет"
+    }
+  ],
+  "comments": [
+    {
+      "id": "comment-vars",
+      "node": "vars",
+      "side": "right",
+      "gap": 6,
+      "width": 128,
+      "height": 33,
+      "text": "Метод Buyer::place_order().\ncart – корзина покупателя, тип Cart&.\nitem – текущая позиция корзины, тип CartItem*.\nproduct – товар из позиции item, тип Product&.\nstock – остаток товара, тип int.\nquantity – количество товара в позиции item, тип int.\norder – заказ из позиций корзины, тип Order.\nstatus – результат оформления заказа, тип bool."
+    },
+    {
+      "id": "comment-access",
+      "node": "access",
+      "side": "right",
+      "gap": 6,
+      "width": 124,
+      "height": 16,
+      "text": "Согласованный доступ охватывает проверку и уменьшение остатков. Параллельное оформление заказа не должно менять проверенный остаток."
+    },
+    {
+      "id": "comment-first",
+      "node": "first",
+      "side": "left",
+      "gap": 6,
+      "width": 50,
+      "height": 18,
+      "text": "Корзина обходится по позициям. Для каждой позиции проверяется остаток её товара."
+    },
+    {
+      "id": "comment-decrement",
+      "node": "decrement",
+      "side": "left",
+      "gap": 6,
+      "width": 77,
+      "height": 15,
+      "text": "Из остатка каждого товара вычитается количество, указанное в соответствующей позиции заказа."
+    }
+  ],
+  "grid": {
+    "cols": 8,
+    "rows": 21,
+    "unit": 15
+  }
+}

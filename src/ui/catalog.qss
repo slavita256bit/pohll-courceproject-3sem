@@ -1,0 +1,236 @@
+/* ===== Base ===== */
+QWidget#catalogPage, QWidget#cardArea, QScrollArea {
+    background: #fafafa;
+}
+QLabel {
+    color: #1a1a1a;
+    font-size: 14px;
+}
+QMenuBar, QStatusBar {
+    background: #ffffff;
+    color: #555555;
+    border-bottom: 1px solid #e8e8e8;
+}
+QMenuBar::item:selected {
+    background: #f0f0f0;
+}
+QMenu {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+}
+QMenu::item:selected {
+    background: #f0f0f0;
+}
+
+/* ===== Header ===== */
+QFrame#catalogHeader {
+    background: #ffffff;
+    border-bottom: 1px solid #e8e8e8;
+}
+QLabel#brandName {
+    color: #1a1a1a;
+    font-size: 22px;
+    font-weight: 700;
+}
+QPushButton#headerButton {
+    background: transparent;
+    border: none;
+    color: #444444;
+    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: 4px;
+}
+QPushButton#headerButton:hover {
+    background: #f0f0f0;
+}
+QLabel#cartBadge {
+    background: #e53935;
+    color: #ffffff;
+    border-radius: 9px;
+    padding: 1px 6px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* ===== Sidebar ===== */
+QFrame#catalogSidebar {
+    background: #ffffff;
+    border: none;
+    border-right: 1px solid #ececec;
+}
+QLabel#sectionTitle {
+    font-size: 13px;
+    font-weight: 600;
+    color: #888888;
+    text-transform: uppercase;
+}
+QLabel#warrantyLabel, QLabel#sortLabel {
+    color: #555555;
+    font-size: 13px;
+}
+
+/* ===== Listing ===== */
+QLabel#categoryTitle {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+QLabel#mutedLabel, QLabel#breadcrumb, QLabel#catalogStatus {
+    color: #999999;
+    font-size: 13px;
+}
+
+/* ===== Cards ===== */
+QFrame#productCard {
+    background: #ffffff;
+    border: 1px solid #ececec;
+}
+QFrame#productCard:hover {
+    border-color: #cccccc;
+}
+QLabel#productName {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+QLabel#productPrice {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+QLabel#stockLabel {
+    color: #2e7d32;
+    font-size: 12px;
+}
+QLabel#ratingLabel {
+    color: #999999;
+    font-size: 12px;
+}
+QLabel#productPhoto {
+    background: #f5f5f5;
+    color: #aaaaaa;
+}
+
+/* ===== Inputs ===== */
+QLineEdit, QComboBox, QPushButton {
+    background: #ffffff;
+    color: #1a1a1a;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+    padding: 7px 10px;
+    min-height: 22px;
+    font-size: 14px;
+}
+QLineEdit:focus, QComboBox:focus, QPushButton:focus {
+    border-color: #1a1a1a;
+}
+QPushButton:hover {
+    background: #f5f5f5;
+}
+QPushButton:disabled, QComboBox:disabled, QLineEdit:disabled {
+    color: #bbbbbb;
+    background: #f7f7f7;
+}
+
+/* ===== Primary button ===== */
+QPushButton#detailsButton, QPushButton#primaryButton {
+    background: #1a1a1a;
+    border-color: #1a1a1a;
+    color: #ffffff;
+    font-weight: 600;
+}
+QPushButton#detailsButton:hover, QPushButton#primaryButton:hover,
+QPushButton#detailsButton:focus, QPushButton#primaryButton:focus {
+    background: #333333;
+    border-color: #333333;
+}
+
+/* ===== Secondary button ===== */
+QPushButton#secondaryButton {
+    background: transparent;
+    border: 1px solid #dddddd;
+    color: #444444;
+}
+QPushButton#secondaryButton:hover {
+    background: #f5f5f5;
+    border-color: #bbbbbb;
+}
+
+/* ===== Cart stepper ===== */
+QPushButton#stepperButton {
+    min-width: 34px;
+    font-weight: 700;
+}
+QLabel#qtyLabel {
+    min-width: 28px;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+/* ===== Tree ===== */
+QTreeWidget, QComboBox QAbstractItemView {
+    background: #ffffff;
+    color: #1a1a1a;
+    font-size: 14px;
+    selection-background-color: #eeeeee;
+    selection-color: #1a1a1a;
+    border: none;
+    outline: none;
+}
+QTreeWidget {
+    border: 0;
+    outline: 0;
+}
+QTreeWidget::item {
+    min-height: 30px;
+    padding-left: 6px;
+}
+QTreeWidget::item:selected {
+    background: #eeeeee;
+    color: #1a1a1a;
+}
+QTreeWidget::branch:selected {
+    background: transparent;
+}
+
+/* ===== Dialogs ===== */
+QDialog {
+    background: #ffffff;
+}
+QLabel#dialogTitle {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+QLabel#description {
+    color: #666666;
+    font-size: 14px;
+}
+
+/* ===== Side panel (карточка товара и корзина) ===== */
+QFrame#sidePanel {
+    background: #ffffff;
+    border-left: 1px solid #e8e8e8;
+}
+QFrame#cartItem {
+    background: #fafafa;
+    border: 1px solid #eeeeee;
+}
+
+/* ===== Admin table ===== */
+QTableWidget {
+    background: #ffffff;
+    border: 1px solid #e8e8e8;
+    gridline-color: #eeeeee;
+    selection-background-color: #eeeeee;
+    selection-color: #1a1a1a;
+}
+QHeaderView::section {
+    background: #fafafa;
+    color: #888888;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px;
+    border: none;
+    border-bottom: 1px solid #e8e8e8;
+}

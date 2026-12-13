@@ -6,9 +6,7 @@
     "styleVersion": 2,
     "name": "GOST",
     "font": [
-      "Times New Roman",
-      "Liberation Serif",
-      "serif"
+      "Arial"
     ],
     "fontSize": 13.0,
     "nameFontSize": 14.0,
@@ -49,132 +47,264 @@
   },
   "positions": {
     "classAccount": {
-      "x": 531.1666666666666,
-      "y": 18.666666666666668
+      "x": 508.46164915489624,
+      "y": 383.853141738417
+    },
+    "classAdminWindow": {
+      "x": 480.0,
+      "y": 0.0
     },
     "classAdministrator": {
-      "x": 543.8612795395605,
-      "y": 436.1933121208892
+      "x": 688.4424706912447,
+      "y": 1140.1445259418415
     },
     "classBinaryFile": {
-      "x": 1889.601765694763,
-      "y": 1153.898529535968
+      "x": 2597.7734401217285,
+      "y": 1418.5223560113184
     },
     "classBinaryTree": {
-      "x": 1106.059360730594,
-      "y": 83.65639269406404
+      "x": 2377.336416228055,
+      "y": 174.46378618100556
     },
     "classBooleanFilterCondition": {
-      "x": 2131.7911406879475,
-      "y": 684.2968750866498
+      "x": 2155.555078237486,
+      "y": 1050.6575789753706
     },
     "classBooleanPropertyValue": {
-      "x": 2140.0,
-      "y": 234.66666666666663
+      "x": 1960.0,
+      "y": 190.0
     },
     "classBuyer": {
-      "x": 308.6990454400122,
-      "y": 424.1883492426665
+      "x": 385.6200968321283,
+      "y": 1147.551677967209
     },
     "classCart": {
-      "x": 0.0,
-      "y": 1154.6666666666667
+      "x": 143.6683539603041,
+      "y": 1676.851086692548
+    },
+    "classCartChange": {
+      "x": -427.7897723736875,
+      "y": 488.2833174686673
+    },
+    "classCartDialog": {
+      "x": 2378.4,
+      "y": 0.0
     },
     "classCartItem": {
-      "x": 31.261234032847018,
-      "y": 1340.4259100630272
+      "x": 1274.0707793670997,
+      "y": 1498.908777659135
+    },
+    "classCatalog": {
+      "x": 0.0,
+      "y": 696.0
     },
     "classCategory": {
-      "x": -13.719957575111636,
-      "y": 688.9615977262231
+      "x": 877.2100066870917,
+      "y": 807.3786582409775
+    },
+    "classCategoryDialog": {
+      "x": 960.0,
+      "y": 696.0
     },
     "classCategoryProducts": {
-      "x": 293.55930937316066,
-      "y": 709.6739614201099
+      "x": 1448.2128289692137,
+      "y": 1318.8578514709452
+    },
+    "classChange": {
+      "x": 1920.0,
+      "y": 696.0
+    },
+    "classContainerError": {
+      "x": -54.88588278752501,
+      "y": 181.48340223750068
+    },
+    "classError": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "classErrorFile": {
+      "x": 288.8485530124858,
+      "y": 181.48340223750063
     },
     "classFile": {
-      "x": 1694.886770997874,
-      "y": 940.1835348390788
+      "x": 2443.491653946569,
+      "y": 1138.8108881068624
+    },
+    "classFileLock": {
+      "x": 3180.0,
+      "y": 696.0
     },
     "classFilterCondition": {
-      "x": 1684.9018161621757,
-      "y": 464.9416210737696
+      "x": 1693.8883567122982,
+      "y": 800.9573908437956
     },
     "classFilteredProduct": {
-      "x": 762.6666666666666,
-      "y": 1074.6666666666667
+      "x": 927.6476312964552,
+      "y": 578.3242661328601
+    },
+    "classHistory": {
+      "x": 888.0,
+      "y": 1284.0
+    },
+    "classInputError": {
+      "x": 108.08092168747632,
+      "y": 177.03319552499866
     },
     "classIntegerFilterCondition": {
-      "x": 1605.837646897245,
-      "y": 683.0975655042098
+      "x": 1629.6015844467836,
+      "y": 1049.4582693929306
     },
     "classIntegerPropertyValue": {
-      "x": 1620.0,
-      "y": 234.66666666666663
+      "x": 1560.0,
+      "y": 190.0
+    },
+    "classLoginDialog": {
+      "x": 1653.6,
+      "y": 1284.0
+    },
+    "classMainWindow": {
+      "x": 2047.2,
+      "y": 1284.0
     },
     "classOrder": {
-      "x": 295.4628836484705,
-      "y": 1154.6666666666667
+      "x": 435.2929801555533,
+      "y": 1694.708047467528
     },
     "classOrderItem": {
-      "x": 318.25298595472935,
-      "y": 1349.4567689729256
+      "x": 1042.891424569771,
+      "y": 1473.641053161934
+    },
+    "classOrdersDialog": {
+      "x": 0.0,
+      "y": 2412.0
     },
     "classProduct": {
-      "x": 754.3109167280704,
-      "y": 661.7618333301843
+      "x": 925.8496128701807,
+      "y": -76.05728871122454
+    },
+    "classProductCard": {
+      "x": 960.0,
+      "y": 2412.0
+    },
+    "classProductDialog": {
+      "x": 1440.0,
+      "y": 2412.0
     },
     "classProductFilter": {
-      "x": 1015.3761360621488,
-      "y": 1074.9917519218825
+      "x": 1651.8751272789768,
+      "y": 442.032422861844
+    },
+    "classProductWindow": {
+      "x": 2392.8,
+      "y": 2412.0
     },
     "classPropertyDefinition": {
-      "x": 1.714994696888951,
-      "y": 863.4349522720006
+      "x": 1479.1350345030392,
+      "y": 1625.2564298456596
+    },
+    "classPropertyOperand": {
+      "x": 3352.8,
+      "y": 2412.0
     },
     "classPropertyValue": {
-      "x": 1723.5,
-      "y": 18.666666666666668
+      "x": 1636.5332919498185,
+      "y": -60.55592063003404
     },
     "classRealFilterCondition": {
-      "x": 1862.94151336789,
-      "y": 679.4996367568897
+      "x": 1886.7054509174288,
+      "y": 1045.8603406456104
     },
     "classRealPropertyValue": {
-      "x": 1876.0,
-      "y": 234.66666666666663
+      "x": 1760.0,
+      "y": 190.0
+    },
+    "classRecordChange": {
+      "x": -434.9897723736876,
+      "y": 752.2833174686673
     },
     "classReview": {
-      "x": 335.9132524136782,
-      "y": 882.176619849098
-    },
-    "classSeller": {
-      "x": 769.8636409137738,
-      "y": 419.0433651519996
+      "x": 780.661531822997,
+      "y": 1687.191296364059
     },
     "classString": {
       "x": 1927.207608202396,
       "y": 775.4689592740399
     },
     "classTextFile": {
-      "x": 1556.2684323614292,
-      "y": 1153.898529535968
+      "x": 2377.0679651980267,
+      "y": 1422.9592694781293
     },
     "classTextFilterCondition": {
-      "x": 1388.4519502297508,
-      "y": 685.3282453155477
+      "x": 1384.8814888517431,
+      "y": 1049.9805492712967
     },
     "classTextPropertyValue": {
-      "x": 1360.0,
-      "y": 234.66666666666663
+      "x": 1350.0,
+      "y": 190.0
     },
     "classUser": {
-      "x": 518.6666666666666,
-      "y": 218.66666666666663
+      "x": 530.8203889987651,
+      "y": 853.7558581452138
+    },
+    "classUserDialog": {
+      "x": 2313.6,
+      "y": 3108.0
+    },
+    "structBooleanFilterCondition": {
+      "x": 2090.0,
+      "y": 370.0
+    },
+    "structCartEntry": {
+      "x": 2851.2000000000003,
+      "y": 0.0
     },
     "structFilterCondition": {
-      "x": 1640.0,
-      "y": 770.6666666666666
+      "x": 2387.33,
+      "y": 626.6667
+    },
+    "structFilterControl": {
+      "x": 0.0,
+      "y": 1284.0
+    },
+    "structIntegerFilterCondition": {
+      "x": 1620.0,
+      "y": 370.0
+    },
+    "structRealFilterCondition": {
+      "x": 1860.0,
+      "y": 370.0
+    },
+    "structTextFilterCondition": {
+      "x": 1390.0,
+      "y": 370.0
+    },
+    "structUndoContext": {
+      "x": -121.2881842533831,
+      "y": 1589.392895027789
+    },
+    "structinput_1_1is__map": {
+      "x": 3208.7999999999997,
+      "y": 3108.0
+    },
+    "structinput_1_1is__map_3_01std_1_1map_3_01K_00_01V_00_01C_00_01A_01_4_01_4": {
+      "x": 0.0,
+      "y": 3786.0
+    },
+    "structinput_1_1is__set": {
+      "x": 364.8,
+      "y": 3786.0
+    },
+    "structinput_1_1is__set_3_01std_1_1set_3_01T_00_01C_00_01A_01_4_01_4": {
+      "x": 571.2,
+      "y": 3786.0
+    },
+    "structinput_1_1is__vector": {
+      "x": 914.4,
+      "y": 3786.0
+    },
+    "structinput_1_1is__vector_3_01std_1_1vector_3_01T_00_01A_01_4_01_4": {
+      "x": 1142.4,
+      "y": 3786.0
     },
     "structstd_1_1formatter_3_01String_01_4": {
       "x": 0.0,
@@ -186,6 +316,10 @@
       "attributes": false,
       "methods": false
     },
+    "classAdminWindow": {
+      "attributes": false,
+      "methods": false
+    },
     "classAdministrator": {
       "attributes": false,
       "methods": false
@@ -214,7 +348,19 @@
       "attributes": false,
       "methods": false
     },
+    "classCartChange": {
+      "attributes": false,
+      "methods": false
+    },
+    "classCartDialog": {
+      "attributes": false,
+      "methods": false
+    },
     "classCartItem": {
+      "attributes": false,
+      "methods": false
+    },
+    "classCatalog": {
       "attributes": false,
       "methods": false
     },
@@ -222,11 +368,35 @@
       "attributes": false,
       "methods": false
     },
+    "classCategoryDialog": {
+      "attributes": false,
+      "methods": false
+    },
     "classCategoryProducts": {
       "attributes": false,
       "methods": false
     },
+    "classChange": {
+      "attributes": false,
+      "methods": false
+    },
+    "classContainerError": {
+      "attributes": false,
+      "methods": false
+    },
+    "classError": {
+      "attributes": false,
+      "methods": false
+    },
+    "classErrorFile": {
+      "attributes": false,
+      "methods": false
+    },
     "classFile": {
+      "attributes": false,
+      "methods": false
+    },
+    "classFileLock": {
       "attributes": false,
       "methods": false
     },
@@ -238,11 +408,27 @@
       "attributes": false,
       "methods": false
     },
+    "classHistory": {
+      "attributes": false,
+      "methods": false
+    },
+    "classInputError": {
+      "attributes": false,
+      "methods": false
+    },
     "classIntegerFilterCondition": {
       "attributes": false,
       "methods": false
     },
     "classIntegerPropertyValue": {
+      "attributes": false,
+      "methods": false
+    },
+    "classLoginDialog": {
+      "attributes": false,
+      "methods": false
+    },
+    "classMainWindow": {
       "attributes": false,
       "methods": false
     },
@@ -254,7 +440,19 @@
       "attributes": false,
       "methods": false
     },
+    "classOrdersDialog": {
+      "attributes": false,
+      "methods": false
+    },
     "classProduct": {
+      "attributes": false,
+      "methods": false
+    },
+    "classProductCard": {
+      "attributes": false,
+      "methods": false
+    },
+    "classProductDialog": {
       "attributes": false,
       "methods": false
     },
@@ -262,7 +460,15 @@
       "attributes": false,
       "methods": false
     },
+    "classProductWindow": {
+      "attributes": false,
+      "methods": false
+    },
     "classPropertyDefinition": {
+      "attributes": false,
+      "methods": false
+    },
+    "classPropertyOperand": {
       "attributes": false,
       "methods": false
     },
@@ -278,11 +484,11 @@
       "attributes": false,
       "methods": false
     },
-    "classReview": {
+    "classRecordChange": {
       "attributes": false,
       "methods": false
     },
-    "classSeller": {
+    "classReview": {
       "attributes": false,
       "methods": false
     },
@@ -306,6 +512,62 @@
       "attributes": false,
       "methods": false
     },
+    "classUserDialog": {
+      "attributes": false,
+      "methods": false
+    },
+    "structBooleanFilterCondition": {
+      "attributes": false,
+      "methods": false
+    },
+    "structCartEntry": {
+      "attributes": false,
+      "methods": false
+    },
+    "structFilterControl": {
+      "attributes": false,
+      "methods": false
+    },
+    "structIntegerFilterCondition": {
+      "attributes": false,
+      "methods": false
+    },
+    "structRealFilterCondition": {
+      "attributes": false,
+      "methods": false
+    },
+    "structTextFilterCondition": {
+      "attributes": false,
+      "methods": false
+    },
+    "structUndoContext": {
+      "attributes": false,
+      "methods": false
+    },
+    "structinput_1_1is__map": {
+      "attributes": false,
+      "methods": false
+    },
+    "structinput_1_1is__map_3_01std_1_1map_3_01K_00_01V_00_01C_00_01A_01_4_01_4": {
+      "attributes": false,
+      "methods": false
+    },
+    "structinput_1_1is__set": {
+      "attributes": false,
+      "methods": false
+    },
+    "structinput_1_1is__set_3_01std_1_1set_3_01T_00_01C_00_01A_01_4_01_4": {
+      "attributes": false,
+      "methods": false
+    },
+    "structinput_1_1is__vector": {
+      "attributes": false,
+      "methods": false
+    },
+    "structinput_1_1is__vector_3_01std_1_1vector_3_01T_00_01A_01_4_01_4": {
+      "attributes": false,
+      "methods": false
+    },
     "structstd_1_1formatter_3_01String_01_4": {
       "attributes": false,
       "methods": false
@@ -313,6 +575,7 @@
   },
   "hidden": {
     "classAccount": false,
+    "classAdminWindow": true,
     "classAdministrator": false,
     "classBinaryFile": false,
     "classBinaryTree": false,
@@ -320,36 +583,68 @@
     "classBooleanPropertyValue": false,
     "classBuyer": false,
     "classCart": false,
+    "classCartChange": false,
+    "classCartDialog": true,
     "classCartItem": false,
+    "classCatalog": true,
     "classCategory": false,
+    "classCategoryDialog": true,
     "classCategoryProducts": false,
+    "classChange": true,
+    "classContainerError": false,
+    "classError": false,
+    "classErrorFile": false,
     "classFile": false,
+    "classFileLock": true,
     "classFilterCondition": false,
     "classFilteredProduct": false,
+    "classHistory": true,
+    "classInputError": false,
     "classIntegerFilterCondition": false,
     "classIntegerPropertyValue": false,
+    "classLoginDialog": true,
+    "classMainWindow": true,
     "classOrder": false,
     "classOrderItem": false,
+    "classOrdersDialog": true,
     "classProduct": false,
+    "classProductCard": true,
+    "classProductDialog": true,
     "classProductFilter": false,
+    "classProductWindow": true,
     "classPropertyDefinition": false,
+    "classPropertyOperand": true,
     "classPropertyValue": false,
     "classRealFilterCondition": false,
     "classRealPropertyValue": false,
+    "classRecordChange": false,
     "classReview": false,
-    "classSeller": false,
     "classString": true,
     "classTextFile": false,
     "classTextFilterCondition": false,
     "classTextPropertyValue": false,
     "classUser": false,
+    "classUserDialog": true,
+    "structBooleanFilterCondition": false,
+    "structCartEntry": true,
     "structFilterCondition": false,
+    "structFilterControl": true,
+    "structIntegerFilterCondition": false,
+    "structRealFilterCondition": false,
+    "structTextFilterCondition": false,
+    "structUndoContext": true,
+    "structinput_1_1is__map": true,
+    "structinput_1_1is__map_3_01std_1_1map_3_01K_00_01V_00_01C_00_01A_01_4_01_4": true,
+    "structinput_1_1is__set": true,
+    "structinput_1_1is__set_3_01std_1_1set_3_01T_00_01C_00_01A_01_4_01_4": true,
+    "structinput_1_1is__vector": true,
+    "structinput_1_1is__vector_3_01std_1_1vector_3_01T_00_01A_01_4_01_4": true,
     "structstd_1_1formatter_3_01String_01_4": true
   },
   "hiddenRelationTypes": [
+    "composition",
     "aggregation",
-    "dependency",
-    "composition"
+    "dependency"
   ],
   "connections": [
     {
@@ -403,12 +698,42 @@
       "type": "dependency",
       "anchors": {
         "source": {
+          "side": "top",
+          "offset": 0.2
+        },
+        "target": {
           "side": "bottom",
-          "offset": 0.38
+          "offset": 0.5
+        }
+      }
+    },
+    {
+      "source": "classAdministrator",
+      "target": "classOrder",
+      "type": "association",
+      "anchors": {
+        "source": {
+          "side": "bottom",
+          "offset": 0.5
         },
         "target": {
           "side": "top",
+          "offset": 0.4679671463068264
+        }
+      }
+    },
+    {
+      "source": "classAdministrator",
+      "target": "classProduct",
+      "type": "dependency",
+      "anchors": {
+        "source": {
+          "side": "top",
           "offset": 0.8
+        },
+        "target": {
+          "side": "bottom",
+          "offset": 0.5
         }
       }
     },
@@ -419,11 +744,41 @@
       "anchors": {
         "source": {
           "side": "bottom",
-          "offset": 0.7
+          "offset": 0.8
         },
         "target": {
-          "side": "right",
-          "offset": 0.2
+          "side": "top",
+          "offset": 0.5
+        }
+      }
+    },
+    {
+      "source": "classAdministrator",
+      "target": "classReview",
+      "type": "association",
+      "anchors": {
+        "source": {
+          "side": "bottom",
+          "offset": 0.5
+        },
+        "target": {
+          "side": "top",
+          "offset": 0.5
+        }
+      }
+    },
+    {
+      "source": "classAdministrator",
+      "target": "classUser",
+      "type": "inheritance",
+      "anchors": {
+        "source": {
+          "side": "top",
+          "offset": 0.5
+        },
+        "target": {
+          "side": "bottom",
+          "offset": 0.5
         }
       }
     },
@@ -435,6 +790,51 @@
         "source": {
           "side": "top",
           "offset": 0.44031023835844374
+        }
+      }
+    },
+    {
+      "source": "classBuyer",
+      "target": "classCart",
+      "type": "association",
+      "anchors": {
+        "source": {
+          "side": "bottom",
+          "offset": 0.5
+        },
+        "target": {
+          "side": "top",
+          "offset": 0.5
+        }
+      }
+    },
+    {
+      "source": "classBuyer",
+      "target": "classOrder",
+      "type": "association",
+      "anchors": {
+        "source": {
+          "side": "bottom",
+          "offset": 0.5
+        },
+        "target": {
+          "side": "top",
+          "offset": 0.2
+        }
+      }
+    },
+    {
+      "source": "classBuyer",
+      "target": "classReview",
+      "type": "association",
+      "anchors": {
+        "source": {
+          "side": "bottom",
+          "offset": 0.5
+        },
+        "target": {
+          "side": "top",
+          "offset": 0.75
         }
       }
     },
@@ -454,9 +854,39 @@
       }
     },
     {
+      "source": "classBuyer",
+      "target": "classUser",
+      "type": "inheritance",
+      "anchors": {
+        "source": {
+          "side": "top",
+          "offset": 0.5
+        },
+        "target": {
+          "side": "bottom",
+          "offset": 0.5
+        }
+      }
+    },
+    {
       "source": "classCart",
       "target": "classCartItem",
       "type": "composition",
+      "anchors": {
+        "source": {
+          "side": "top",
+          "offset": 0.8
+        },
+        "target": {
+          "side": "bottom",
+          "offset": 0.5
+        }
+      }
+    },
+    {
+      "source": "classCartChange",
+      "target": "structUndoContext",
+      "type": "dependency",
       "anchors": {
         "source": {
           "side": "bottom",
@@ -464,7 +894,7 @@
         },
         "target": {
           "side": "top",
-          "offset": 0.5
+          "offset": 0.2
         }
       }
     },
@@ -534,11 +964,11 @@
       "type": "composition",
       "anchors": {
         "source": {
-          "side": "bottom",
-          "offset": 0.5
+          "side": "top",
+          "offset": 0.8
         },
         "target": {
-          "side": "top",
+          "side": "bottom",
           "offset": 0.5
         }
       }
@@ -574,6 +1004,21 @@
       }
     },
     {
+      "source": "classProductFilter",
+      "target": "classFilterCondition",
+      "type": "association",
+      "anchors": {
+        "source": {
+          "side": "bottom",
+          "offset": 0.5
+        },
+        "target": {
+          "side": "top",
+          "offset": 0.5
+        }
+      }
+    },
+    {
       "source": "classPropertyDefinition",
       "target": "classString",
       "type": "composition",
@@ -589,6 +1034,21 @@
       }
     },
     {
+      "source": "classRecordChange",
+      "target": "structUndoContext",
+      "type": "dependency",
+      "anchors": {
+        "source": {
+          "side": "bottom",
+          "offset": 0.5
+        },
+        "target": {
+          "side": "top",
+          "offset": 0.2
+        }
+      }
+    },
+    {
       "source": "classReview",
       "target": "classString",
       "type": "composition",
@@ -600,32 +1060,6 @@
         "target": {
           "side": "left",
           "offset": 0.43
-        }
-      }
-    },
-    {
-      "source": "classSeller",
-      "target": "classProduct",
-      "type": "dependency",
-      "anchors": {
-        "source": {
-          "side": "right",
-          "offset": 0.65
-        },
-        "target": {
-          "side": "top",
-          "offset": 0.2
-        }
-      }
-    },
-    {
-      "source": "classSeller",
-      "target": "classString",
-      "type": "dependency",
-      "anchors": {
-        "target": {
-          "side": "top",
-          "offset": 0.5
         }
       }
     },
@@ -656,6 +1090,51 @@
         "target": {
           "side": "left",
           "offset": 0.25
+        }
+      }
+    },
+    {
+      "source": "structUndoContext",
+      "target": "classCart",
+      "type": "association",
+      "anchors": {
+        "source": {
+          "side": "bottom",
+          "offset": 0.5
+        },
+        "target": {
+          "side": "top",
+          "offset": 0.5
+        }
+      }
+    },
+    {
+      "source": "structUndoContext",
+      "target": "classReview",
+      "type": "association",
+      "anchors": {
+        "source": {
+          "side": "bottom",
+          "offset": 0.5
+        },
+        "target": {
+          "side": "bottom",
+          "offset": 0.5
+        }
+      }
+    },
+    {
+      "source": "structUndoContext",
+      "target": "classUser",
+      "type": "association",
+      "anchors": {
+        "source": {
+          "side": "top",
+          "offset": 0.8
+        },
+        "target": {
+          "side": "bottom",
+          "offset": 0.5
         }
       }
     }

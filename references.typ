@@ -12,6 +12,10 @@
 
 #source[AliExpress [Электронный ресурс]. -- Режим доступа: https://aliexpress.ru. -- Дата доступа: 27.09.2026.] <aliexpress>
 
+#source[Точки входа в карточки товаров [Электронный ресурс] / Wildberries. -- Режим доступа: https://seller.wildberries.ru/instructions/ru/ru/material/entry-points-to-product-cards. -- Дата доступа: 13.12.2026.] <wb-recommendations>
+
+#source[Как работают рекомендации на Ozon [Электронный ресурс] / Ozon. -- Режим доступа: https://docs.ozon.ru/global/promotion/product-promotions/ozon-recommendations/. -- Дата доступа: 13.12.2026.] <ozon-recommendations>
+
 #source[Справочник по языку C++ [Электронный ресурс]. -- Режим доступа: https://en.cppreference.com/w/cpp. -- Дата доступа: 27.09.2026.] <cppreference>
 
 #source[The Java Tutorials [Электронный ресурс] / Oracle. -- Режим доступа: https://docs.oracle.com/javase/tutorial. -- Дата доступа: 28.09.2026.] <java>
@@ -24,4 +28,4 @@
 
 #source[Qt Creator Documentation [Электронный ресурс]. -- Режим доступа: https://doc.qt.io/qtcreator. -- Дата доступа: 27.09.2026.] <qt-creator>
 
-#source[Конструирование программ и языки программирования : метод. указания по курсовому проектированию для студ. спец. 1-40 02 01 «Вычислительные машины, системы и сети» всех форм обуч. / сост. А. В. Бушкевич, А. М. Ковальчук, И. В. Лукьянова. -- Минск : БГУИР, 2009. -- 30 с.] <metodichka>
+#source[Конструирование программ и языки программирования : метод. указания по курсовому проектированию для студ. спец. 1-40 02 01 `Вычислительные машины, системы и сети` всех форм обуч. / сост. А. В. Бушкевич, А. М. Ковальчук, И. В. Лукьянова. -- Минск : БГУИР, 2009. -- 30 с.] <metodichka>

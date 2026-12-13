@@ -1,0 +1,737 @@
+{
+  "version": 1,
+  "canvas": {
+    "width": 240,
+    "height": 315,
+    "textSize": 7.8
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "kind": "terminal",
+      "position": {
+        "x": 15,
+        "y": 7.5
+      },
+      "text": "Начало"
+    },
+    {
+      "id": "vars",
+      "kind": "process",
+      "position": {
+        "x": 75,
+        "y": 7.5
+      },
+      "text": "Вх.: products, filter\nПр.: product, value,\ncondition, matched\nВых.: result",
+      "textSize": 7.2
+    },
+    {
+      "id": "init",
+      "kind": "predefined",
+      "position": {
+        "x": 75,
+        "y": 37.5
+      },
+      "text": "ф. clear_result()\nОчистка дерева result"
+    },
+    {
+      "id": "first",
+      "kind": "predefined",
+      "position": {
+        "x": 75,
+        "y": 67.5
+      },
+      "text": "ф. first_product()\nПервый товар product"
+    },
+    {
+      "id": "product",
+      "kind": "decision",
+      "position": {
+        "x": 75,
+        "y": 97.5
+      },
+      "text": "product\nсуществует"
+    },
+    {
+      "id": "first-condition",
+      "kind": "predefined",
+      "position": {
+        "x": 75,
+        "y": 127.5
+      },
+      "text": "ф. first_condition()\nПервое условие\ncondition",
+      "emphasis": {
+        "text": "ф. first_condition()",
+        "size": 7.1
+      }
+    },
+    {
+      "id": "condition",
+      "kind": "decision",
+      "position": {
+        "x": 75,
+        "y": 157.5
+      },
+      "text": "condition\nсуществует"
+    },
+    {
+      "id": "value",
+      "kind": "predefined",
+      "position": {
+        "x": 75,
+        "y": 187.5
+      },
+      "text": "ф. get_property_value()\nЗначение value\nпо ID",
+      "emphasis": {
+        "text": "ф. get_property_value()",
+        "size": 6.1
+      }
+    },
+    {
+      "id": "absent",
+      "kind": "decision",
+      "position": {
+        "x": 75,
+        "y": 217.5
+      },
+      "text": "value\nотсутствует"
+    },
+    {
+      "id": "allowed",
+      "kind": "decision",
+      "position": {
+        "x": 165,
+        "y": 217.5
+      },
+      "text": "allow_missing",
+      "textSize": 7.5
+    },
+    {
+      "id": "pass-out",
+      "kind": "connector",
+      "position": {
+        "x": 165,
+        "y": 247.5
+      },
+      "text": "А"
+    },
+    {
+      "id": "pass-in",
+      "kind": "connector",
+      "position": {
+        "x": 135,
+        "y": 307.5
+      },
+      "text": "А"
+    },
+    {
+      "id": "compare",
+      "kind": "predefined",
+      "position": {
+        "x": 75,
+        "y": 247.5
+      },
+      "text": "ф. matches()\nПроверка value\nпо condition"
+    },
+    {
+      "id": "matches",
+      "kind": "decision",
+      "position": {
+        "x": 75,
+        "y": 277.5
+      },
+      "text": "matched"
+    },
+    {
+      "id": "next-condition",
+      "kind": "predefined",
+      "position": {
+        "x": 75,
+        "y": 307.5
+      },
+      "text": "ф. next_condition()\nСледующее условие",
+      "emphasis": {
+        "text": "ф. next_condition()",
+        "size": 7.1
+      }
+    },
+    {
+      "id": "add",
+      "kind": "predefined",
+      "position": {
+        "x": 165,
+        "y": 157.5
+      },
+      "text": "ф. add_result()\nСсылка в result"
+    },
+    {
+      "id": "next-product",
+      "kind": "predefined",
+      "position": {
+        "x": 165,
+        "y": 127.5
+      },
+      "text": "ф. next_product()\nСледующий\nтовар product"
+    },
+    {
+      "id": "finish",
+      "kind": "terminal",
+      "position": {
+        "x": 15,
+        "y": 307.5
+      },
+      "text": "Конец"
+    }
+  ],
+  "routes": [
+    {
+      "id": "start-vars",
+      "points": [
+        {
+          "node": "start",
+          "side": "right"
+        },
+        {
+          "node": "vars",
+          "side": "left"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "vars-init",
+      "points": [
+        {
+          "node": "vars",
+          "side": "bottom"
+        },
+        {
+          "node": "init",
+          "side": "top"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "init-first",
+      "points": [
+        {
+          "node": "init",
+          "side": "bottom"
+        },
+        {
+          "node": "first",
+          "side": "top"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "first-product-check",
+      "points": [
+        {
+          "node": "first",
+          "side": "bottom"
+        },
+        {
+          "junction": "product-loop"
+        },
+        {
+          "node": "product",
+          "side": "top"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "next-product-check",
+      "points": [
+        {
+          "node": "next-product",
+          "side": "top"
+        },
+        {
+          "x": 165,
+          "y": 82.5
+        },
+        {
+          "junction": "product-loop"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "product-first-condition",
+      "points": [
+        {
+          "node": "product",
+          "side": "bottom"
+        },
+        {
+          "node": "first-condition",
+          "side": "top"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "first-condition-check",
+      "points": [
+        {
+          "node": "first-condition",
+          "side": "bottom"
+        },
+        {
+          "junction": "condition-loop"
+        },
+        {
+          "node": "condition",
+          "side": "top"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "next-condition-check",
+      "points": [
+        {
+          "node": "next-condition",
+          "side": "left"
+        },
+        {
+          "x": 42,
+          "y": 307.5
+        },
+        {
+          "x": 42,
+          "y": 142.5
+        },
+        {
+          "junction": "condition-loop"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "end-of-products",
+      "points": [
+        {
+          "node": "product",
+          "side": "left"
+        },
+        {
+          "x": 15,
+          "y": 97.5
+        },
+        {
+          "node": "finish",
+          "side": "top"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "condition-add",
+      "points": [
+        {
+          "node": "condition",
+          "side": "right"
+        },
+        {
+          "node": "add",
+          "side": "left"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "add-next-product",
+      "points": [
+        {
+          "node": "add",
+          "side": "top"
+        },
+        {
+          "node": "next-product",
+          "side": "bottom"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "condition-value",
+      "points": [
+        {
+          "node": "condition",
+          "side": "bottom"
+        },
+        {
+          "node": "value",
+          "side": "top"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "value-absent",
+      "points": [
+        {
+          "node": "value",
+          "side": "bottom"
+        },
+        {
+          "node": "absent",
+          "side": "top"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "absent-compare",
+      "points": [
+        {
+          "node": "absent",
+          "side": "bottom"
+        },
+        {
+          "node": "compare",
+          "side": "top"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "compare-matches",
+      "points": [
+        {
+          "node": "compare",
+          "side": "bottom"
+        },
+        {
+          "node": "matches",
+          "side": "top"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "matches-next-condition",
+      "points": [
+        {
+          "node": "matches",
+          "side": "bottom"
+        },
+        {
+          "node": "next-condition",
+          "side": "top"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "absent-allowed",
+      "points": [
+        {
+          "node": "absent",
+          "side": "right"
+        },
+        {
+          "node": "allowed",
+          "side": "left"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "allowed-pass-out",
+      "points": [
+        {
+          "node": "allowed",
+          "side": "bottom"
+        },
+        {
+          "node": "pass-out",
+          "side": "top"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "pass-in-next-condition",
+      "points": [
+        {
+          "node": "pass-in",
+          "side": "left"
+        },
+        {
+          "node": "next-condition",
+          "side": "right"
+        }
+      ],
+      "arrow": true
+    },
+    {
+      "id": "reject-missing-value",
+      "points": [
+        {
+          "node": "allowed",
+          "side": "right"
+        },
+        {
+          "junction": "reject-product"
+        }
+      ],
+      "arrow": false
+    },
+    {
+      "id": "next-after-rejection",
+      "points": [
+        {
+          "node": "matches",
+          "side": "right"
+        },
+        {
+          "x": 229,
+          "y": 277.5
+        },
+        {
+          "junction": "reject-product"
+        },
+        {
+          "x": 229,
+          "y": 127.5
+        },
+        {
+          "node": "next-product",
+          "side": "right"
+        }
+      ],
+      "arrow": true
+    }
+  ],
+  "junctions": [
+    {
+      "id": "product-loop",
+      "position": {
+        "x": 0,
+        "y": -7.5
+      },
+      "anchor": {
+        "node": "product",
+        "side": "top"
+      }
+    },
+    {
+      "id": "condition-loop",
+      "position": {
+        "x": 0,
+        "y": -7.5
+      },
+      "anchor": {
+        "node": "condition",
+        "side": "top"
+      }
+    },
+    {
+      "id": "reject-product",
+      "position": {
+        "x": 229,
+        "y": 217.5
+      }
+    }
+  ],
+  "labels": [
+    {
+      "id": "label-product-bottom",
+      "anchor": {
+        "node": "product",
+        "side": "bottom"
+      },
+      "position": {
+        "x": 8,
+        "y": 2
+      },
+      "width": 11,
+      "text": "Да"
+    },
+    {
+      "id": "label-product-left",
+      "anchor": {
+        "node": "product",
+        "side": "left"
+      },
+      "position": {
+        "x": -10,
+        "y": -5
+      },
+      "width": 11,
+      "text": "Нет"
+    },
+    {
+      "id": "label-condition-bottom",
+      "anchor": {
+        "node": "condition",
+        "side": "bottom"
+      },
+      "position": {
+        "x": 8,
+        "y": 2
+      },
+      "width": 11,
+      "text": "Да"
+    },
+    {
+      "id": "label-condition-right",
+      "anchor": {
+        "node": "condition",
+        "side": "right"
+      },
+      "position": {
+        "x": 10,
+        "y": -5
+      },
+      "width": 11,
+      "text": "Нет"
+    },
+    {
+      "id": "label-absent-bottom",
+      "anchor": {
+        "node": "absent",
+        "side": "bottom"
+      },
+      "position": {
+        "x": 8,
+        "y": 2
+      },
+      "width": 11,
+      "text": "Нет"
+    },
+    {
+      "id": "label-absent-right",
+      "anchor": {
+        "node": "absent",
+        "side": "right"
+      },
+      "position": {
+        "x": 10,
+        "y": -5
+      },
+      "width": 11,
+      "text": "Да"
+    },
+    {
+      "id": "label-allowed-bottom",
+      "anchor": {
+        "node": "allowed",
+        "side": "bottom"
+      },
+      "position": {
+        "x": 8,
+        "y": 2
+      },
+      "width": 11,
+      "text": "Да"
+    },
+    {
+      "id": "label-allowed-right",
+      "anchor": {
+        "node": "allowed",
+        "side": "right"
+      },
+      "position": {
+        "x": 10,
+        "y": -5
+      },
+      "width": 11,
+      "text": "Нет"
+    },
+    {
+      "id": "label-matches-bottom",
+      "anchor": {
+        "node": "matches",
+        "side": "bottom"
+      },
+      "position": {
+        "x": 8,
+        "y": 2
+      },
+      "width": 11,
+      "text": "Да"
+    },
+    {
+      "id": "label-matches-right",
+      "anchor": {
+        "node": "matches",
+        "side": "right"
+      },
+      "position": {
+        "x": 10,
+        "y": -5
+      },
+      "width": 11,
+      "text": "Нет"
+    }
+  ],
+  "comments": [
+    {
+      "id": "comment-vars",
+      "node": "vars",
+      "side": "right",
+      "gap": 6,
+      "width": 139,
+      "height": 38,
+      "text": "Метод CategoryProducts::filter().\nproducts – дерево товаров конечной категории, тип BinaryTree<Product>.\nfilter – набор условий отбора, тип ProductFilter&.\ncondition – условие для характеристики, тип FilterCondition*.\ndefinition – определение характеристики, тип PropertyDefinition.\nproduct – текущий товар, тип Product*.\nvalue – значение характеристики, тип PropertyValue*.\nallow_missing – разрешение пропустить отсутствующее значение, тип bool.\nmatched – результат проверки условия, тип bool.\nresult – дерево ссылок на отобранные товары, тип BinaryTree<FilteredProduct>&.\nНастройка пропуска – INCLUDE_PRODUCTS_WITH_MISSING_PROPERTY.",
+      "dy": 14
+    },
+    {
+      "id": "comment-first",
+      "node": "first",
+      "side": "left",
+      "gap": 6,
+      "width": 52,
+      "height": 20,
+      "text": "Обход дерева по ключу начинается с минимального элемента. Порядок обхода: левое поддерево, корень, правое поддерево."
+    },
+    {
+      "id": "comment-add",
+      "node": "add",
+      "side": "right",
+      "gap": 6,
+      "width": 38,
+      "height": 19,
+      "text": "Товар попадает в result, если прошёл все проверки фильтра."
+    },
+    {
+      "id": "comment-value",
+      "node": "value",
+      "side": "right",
+      "gap": 6,
+      "width": 134,
+      "height": 13,
+      "text": "Идентификатор характеристики берётся из определения definition, связанного с условием condition."
+    },
+    {
+      "id": "comment-compare",
+      "node": "compare",
+      "side": "right",
+      "gap": 6,
+      "width": 57,
+      "height": 18,
+      "text": "Текст и логические значения сравниваются на равенство. Числа проверяются по диапазону с включёнными границами."
+    },
+    {
+      "id": "comment-pass-out",
+      "node": "pass-out",
+      "side": "right",
+      "gap": 6,
+      "width": 52,
+      "height": 20,
+      "text": "Отсутствующее значение можно пропустить при включённой настройке и необязательной характеристике."
+    }
+  ],
+  "grid": {
+    "cols": 8,
+    "rows": 21,
+    "unit": 15
+  }
+}
