@@ -13,10 +13,6 @@
 // Проверки потока -- здесь и в слое File; в кодеках записей их нет.
 namespace input
 {
-    // Текстовая колонка фиксированной ширины MAX_LENGTH байт (как в лабе табличка:
-    // колонка дополняется пробелами, длиннее -- усекается; разделитель полей -- один пробел,
-    // кавычек нет) пишется и читается самой строкой через operator<</operator>>
-
     // Текстовый список записей с operator<<
     template<typename T>
     std::ostream& write_text_list(std::ostream& stream, const std::vector<T>& values)
@@ -66,29 +62,29 @@ namespace input
     std::ostream& write_binary(std::ostream& stream, const String& text);
     std::istream& read_binary(std::istream& stream, String& text);
 
-    // --- Универсальные поля бинарной записи ---
-
-    template<typename T> struct is_vector : std::false_type {};
-    template<typename T, typename A> struct is_vector<std::vector<T, A>> : std::true_type {};
-    template<typename T> struct is_map : std::false_type {};
-    template<typename K, typename V, typename C, typename A> struct is_map<std::map<K, V, C, A>> : std::true_type {};
-    template<typename T> struct is_set : std::false_type {};
-    template<typename T, typename C, typename A> struct is_set<std::set<T, C, A>> : std::true_type {};
-
-    // Запись одного поля: строка, число/enum/bool, запись со своим write_binary, vector, map
+    // Бинарное чтение и запись полей
     void write_field(std::ostream& stream, const String& value);
     void read_field(std::istream& stream, String& value);
 
     template<typename T> requires std::is_enum_v<T>
-    std::ostream& write_field(std::ostream& stream, T value) { write_number(stream, static_cast<int>(value)); return stream; }
+    std::ostream& write_field(std::ostream& stream, T value)
+    {
+        return write_number(stream, static_cast<int>(value));
+    }
 
     template<typename T> requires std::is_arithmetic_v<T>
-    std::ostream& write_field(std::ostream& stream, T value) { write_number(stream, value); return stream; }
+    std::ostream& write_field(std::ostream& stream, T value)
+    {
+        return write_number(stream, value);
+    }
 
     template<typename T>
-        requires (!std::is_arithmetic_v<T> && !std::is_enum_v<T> && !std::is_same_v<T, String>
-                  && !is_vector<T>::value && !is_map<T>::value && !is_set<T>::value)
-    std::ostream& write_field(std::ostream& stream, const T& value) { value.write_binary(stream); return stream; }
+        requires (!std::is_arithmetic_v<T> && !std::is_enum_v<T>)
+    std::ostream& write_field(std::ostream& stream, const T& value)
+    {
+        value.write_binary(stream);
+        return stream;
+    }
 
     template<typename T>
     std::ostream& write_field(std::ostream& stream, const std::vector<T>& values)
@@ -126,7 +122,7 @@ namespace input
         (write_field(stream, fields), ...);
     }
 
-    // Чтение одного поля (зеркально write_field)
+    // Чтение поля из бинарной записи
     template<typename T> requires std::is_enum_v<T>
     std::istream& read_field(std::istream& stream, T& value)
     {
@@ -137,12 +133,18 @@ namespace input
     }
 
     template<typename T> requires std::is_arithmetic_v<T>
-    std::istream& read_field(std::istream& stream, T& value) { read_number(stream, value); return stream; }
+    std::istream& read_field(std::istream& stream, T& value)
+    {
+        return read_number(stream, value);
+    }
 
     template<typename T>
-        requires (!std::is_arithmetic_v<T> && !std::is_enum_v<T> && !std::is_same_v<T, String>
-                  && !is_vector<T>::value && !is_map<T>::value && !is_set<T>::value)
-    std::istream& read_field(std::istream& stream, T& value) { value.read_binary(stream); return stream; }
+        requires (!std::is_arithmetic_v<T> && !std::is_enum_v<T>)
+    std::istream& read_field(std::istream& stream, T& value)
+    {
+        value.read_binary(stream);
+        return stream;
+    }
 
     template<typename T>
     std::istream& read_field(std::istream& stream, std::vector<T>& values)

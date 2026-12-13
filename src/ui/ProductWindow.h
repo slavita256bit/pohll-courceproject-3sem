@@ -1,6 +1,7 @@
 #pragma once
 #include <QDialog>
 #include <vector>
+#include "../model/catalog/PropertyDefinition.h"
 
 class Product;
 class PropertyDefinition;
@@ -13,7 +14,7 @@ class ProductWindow : public QDialog
 {
     Q_OBJECT
 public:
-    ProductWindow(const Product& product, const PropertyDefinition& warranty,
+    ProductWindow(const Product& product, const std::vector<PropertyDefinition>& properties,
                   double rating, const std::vector<const Review*>& reviews, QWidget* parent = nullptr);
     ~ProductWindow() override;
 
@@ -29,7 +30,7 @@ signals:
 private:
     Ui::ProductWindow* ui = nullptr;
     const Product& product;
-    const PropertyDefinition& warranty;
+    std::vector<PropertyDefinition> properties;
 
     void fill_content(double rating);
     void rebuild_reviews(const std::vector<const Review*>& reviews);

@@ -31,7 +31,10 @@ class Ui_AdminWindow
 public:
     QWidget *centralWidget;
     QVBoxLayout *mainLayout;
+    QHBoxLayout *headerLayout;
     QLabel *dialogTitle;
+    QSpacerItem *headerSpacer;
+    QPushButton *closeButton;
     QTabWidget *tabs;
     QWidget *productsTab;
     QVBoxLayout *productsTabLayout;
@@ -83,10 +86,24 @@ public:
         mainLayout->setSpacing(12);
         mainLayout->setObjectName("mainLayout");
         mainLayout->setContentsMargins(20, 16, 20, 16);
+        headerLayout = new QHBoxLayout();
+        headerLayout->setObjectName("headerLayout");
         dialogTitle = new QLabel(centralWidget);
         dialogTitle->setObjectName("dialogTitle");
 
-        mainLayout->addWidget(dialogTitle);
+        headerLayout->addWidget(dialogTitle);
+
+        headerSpacer = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
+
+        headerLayout->addItem(headerSpacer);
+
+        closeButton = new QPushButton(centralWidget);
+        closeButton->setObjectName("closeButton");
+
+        headerLayout->addWidget(closeButton);
+
+
+        mainLayout->addLayout(headerLayout);
 
         tabs = new QTabWidget(centralWidget);
         tabs->setObjectName("tabs");
@@ -261,8 +278,8 @@ public:
         usersTabLayout->addLayout(usersToolbarLayout);
 
         usersTable = new QTableWidget(usersTab);
-        if (usersTable->columnCount() < 6)
-            usersTable->setColumnCount(6);
+        if (usersTable->columnCount() < 5)
+            usersTable->setColumnCount(5);
         QTableWidgetItem *__qtablewidgetitem15 = new QTableWidgetItem();
         usersTable->setHorizontalHeaderItem(0, __qtablewidgetitem15);
         QTableWidgetItem *__qtablewidgetitem16 = new QTableWidgetItem();
@@ -273,8 +290,6 @@ public:
         usersTable->setHorizontalHeaderItem(3, __qtablewidgetitem18);
         QTableWidgetItem *__qtablewidgetitem19 = new QTableWidgetItem();
         usersTable->setHorizontalHeaderItem(4, __qtablewidgetitem19);
-        QTableWidgetItem *__qtablewidgetitem20 = new QTableWidgetItem();
-        usersTable->setHorizontalHeaderItem(5, __qtablewidgetitem20);
         usersTable->setObjectName("usersTable");
 
         usersTabLayout->addWidget(usersTable);
@@ -303,16 +318,16 @@ public:
         reviewsTable = new QTableWidget(reviewsTab);
         if (reviewsTable->columnCount() < 5)
             reviewsTable->setColumnCount(5);
+        QTableWidgetItem *__qtablewidgetitem20 = new QTableWidgetItem();
+        reviewsTable->setHorizontalHeaderItem(0, __qtablewidgetitem20);
         QTableWidgetItem *__qtablewidgetitem21 = new QTableWidgetItem();
-        reviewsTable->setHorizontalHeaderItem(0, __qtablewidgetitem21);
+        reviewsTable->setHorizontalHeaderItem(1, __qtablewidgetitem21);
         QTableWidgetItem *__qtablewidgetitem22 = new QTableWidgetItem();
-        reviewsTable->setHorizontalHeaderItem(1, __qtablewidgetitem22);
+        reviewsTable->setHorizontalHeaderItem(2, __qtablewidgetitem22);
         QTableWidgetItem *__qtablewidgetitem23 = new QTableWidgetItem();
-        reviewsTable->setHorizontalHeaderItem(2, __qtablewidgetitem23);
+        reviewsTable->setHorizontalHeaderItem(3, __qtablewidgetitem23);
         QTableWidgetItem *__qtablewidgetitem24 = new QTableWidgetItem();
-        reviewsTable->setHorizontalHeaderItem(3, __qtablewidgetitem24);
-        QTableWidgetItem *__qtablewidgetitem25 = new QTableWidgetItem();
-        reviewsTable->setHorizontalHeaderItem(4, __qtablewidgetitem25);
+        reviewsTable->setHorizontalHeaderItem(4, __qtablewidgetitem24);
         reviewsTable->setObjectName("reviewsTable");
 
         reviewsTabLayout->addWidget(reviewsTable);
@@ -335,6 +350,7 @@ public:
     {
         AdminWindow->setWindowTitle(QCoreApplication::translate("AdminWindow", "\320\237\320\260\320\275\320\265\320\273\321\214 \320\260\320\264\320\274\320\270\320\275\320\270\321\201\321\202\321\200\320\260\321\202\320\276\321\200\320\260", nullptr));
         dialogTitle->setText(QCoreApplication::translate("AdminWindow", "\320\237\320\260\320\275\320\265\320\273\321\214 \320\260\320\264\320\274\320\270\320\275\320\270\321\201\321\202\321\200\320\260\321\202\320\276\321\200\320\260", nullptr));
+        closeButton->setText(QCoreApplication::translate("AdminWindow", "\320\227\320\260\320\272\321\200\321\213\321\202\321\214", nullptr));
         addButton->setText(QCoreApplication::translate("AdminWindow", "\320\224\320\276\320\261\320\260\320\262\320\270\321\202\321\214", nullptr));
         editButton->setText(QCoreApplication::translate("AdminWindow", "\320\240\320\265\320\264\320\260\320\272\321\202\320\270\321\200\320\276\320\262\320\260\321\202\321\214", nullptr));
         deleteButton->setText(QCoreApplication::translate("AdminWindow", "\320\243\320\264\320\260\320\273\320\270\321\202\321\214", nullptr));
@@ -386,23 +402,21 @@ public:
         QTableWidgetItem *___qtablewidgetitem17 = usersTable->horizontalHeaderItem(2);
         ___qtablewidgetitem17->setText(QCoreApplication::translate("AdminWindow", "\320\240\320\276\320\273\321\214", nullptr));
         QTableWidgetItem *___qtablewidgetitem18 = usersTable->horizontalHeaderItem(3);
-        ___qtablewidgetitem18->setText(QCoreApplication::translate("AdminWindow", "\320\230\320\274\321\217", nullptr));
+        ___qtablewidgetitem18->setText(QCoreApplication::translate("AdminWindow", "\320\242\320\265\320\273\320\265\321\204\320\276\320\275", nullptr));
         QTableWidgetItem *___qtablewidgetitem19 = usersTable->horizontalHeaderItem(4);
-        ___qtablewidgetitem19->setText(QCoreApplication::translate("AdminWindow", "\320\242\320\265\320\273\320\265\321\204\320\276\320\275", nullptr));
-        QTableWidgetItem *___qtablewidgetitem20 = usersTable->horizontalHeaderItem(5);
-        ___qtablewidgetitem20->setText(QCoreApplication::translate("AdminWindow", "\320\220\320\264\321\200\320\265\321\201", nullptr));
+        ___qtablewidgetitem19->setText(QCoreApplication::translate("AdminWindow", "\320\220\320\264\321\200\320\265\321\201", nullptr));
         tabs->setTabText(tabs->indexOf(usersTab), QCoreApplication::translate("AdminWindow", "\320\237\320\276\320\273\321\214\320\267\320\276\320\262\320\260\321\202\320\265\320\273\320\270", nullptr));
         replyButton->setText(QCoreApplication::translate("AdminWindow", "\320\236\321\202\320\262\320\265\321\202\320\270\321\202\321\214", nullptr));
-        QTableWidgetItem *___qtablewidgetitem21 = reviewsTable->horizontalHeaderItem(0);
-        ___qtablewidgetitem21->setText(QCoreApplication::translate("AdminWindow", "ID", nullptr));
-        QTableWidgetItem *___qtablewidgetitem22 = reviewsTable->horizontalHeaderItem(1);
-        ___qtablewidgetitem22->setText(QCoreApplication::translate("AdminWindow", "\320\242\320\276\320\262\320\260\321\200", nullptr));
-        QTableWidgetItem *___qtablewidgetitem23 = reviewsTable->horizontalHeaderItem(2);
-        ___qtablewidgetitem23->setText(QCoreApplication::translate("AdminWindow", "\320\236\321\206\320\265\320\275\320\272\320\260", nullptr));
-        QTableWidgetItem *___qtablewidgetitem24 = reviewsTable->horizontalHeaderItem(3);
-        ___qtablewidgetitem24->setText(QCoreApplication::translate("AdminWindow", "\320\236\321\202\320\267\321\213\320\262", nullptr));
-        QTableWidgetItem *___qtablewidgetitem25 = reviewsTable->horizontalHeaderItem(4);
-        ___qtablewidgetitem25->setText(QCoreApplication::translate("AdminWindow", "\320\236\321\202\320\262\320\265\321\202 \320\277\321\200\320\276\320\264\320\260\320\262\321\206\320\260", nullptr));
+        QTableWidgetItem *___qtablewidgetitem20 = reviewsTable->horizontalHeaderItem(0);
+        ___qtablewidgetitem20->setText(QCoreApplication::translate("AdminWindow", "ID", nullptr));
+        QTableWidgetItem *___qtablewidgetitem21 = reviewsTable->horizontalHeaderItem(1);
+        ___qtablewidgetitem21->setText(QCoreApplication::translate("AdminWindow", "\320\242\320\276\320\262\320\260\321\200", nullptr));
+        QTableWidgetItem *___qtablewidgetitem22 = reviewsTable->horizontalHeaderItem(2);
+        ___qtablewidgetitem22->setText(QCoreApplication::translate("AdminWindow", "\320\236\321\206\320\265\320\275\320\272\320\260", nullptr));
+        QTableWidgetItem *___qtablewidgetitem23 = reviewsTable->horizontalHeaderItem(3);
+        ___qtablewidgetitem23->setText(QCoreApplication::translate("AdminWindow", "\320\236\321\202\320\267\321\213\320\262", nullptr));
+        QTableWidgetItem *___qtablewidgetitem24 = reviewsTable->horizontalHeaderItem(4);
+        ___qtablewidgetitem24->setText(QCoreApplication::translate("AdminWindow", "\320\236\321\202\320\262\320\265\321\202 \320\277\321\200\320\276\320\264\320\260\320\262\321\206\320\260", nullptr));
         tabs->setTabText(tabs->indexOf(reviewsTab), QCoreApplication::translate("AdminWindow", "\320\236\321\202\320\267\321\213\320\262\321\213", nullptr));
     } // retranslateUi
 

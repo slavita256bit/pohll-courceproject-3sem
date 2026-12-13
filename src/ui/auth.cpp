@@ -15,9 +15,6 @@ bool authenticate(std::vector<User>& users, User& current, QWidget* parent)
 
         if (dialog.is_registration())
         {
-            String name = to_model(dialog.name());
-            if (name.get_length() == 0)
-                name = to_model(dialog.login());
             try
             {
                 // Регистрация одной операцией под блокировкой: свежее чтение users.txt,
@@ -27,7 +24,7 @@ bool authenticate(std::vector<User>& users, User& current, QWidget* parent)
                 std::vector<User> fresh;
                 load_users(directory, fresh);
                 users = fresh;
-                current = register_user(users, to_model(dialog.login()), to_model(dialog.password()), name);
+                current = register_user(users, to_model(dialog.login()), to_model(dialog.password()));
                 save_users(directory, users);
                 return true;
             }

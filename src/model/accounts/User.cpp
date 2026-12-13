@@ -7,14 +7,13 @@
 
 // Полный конструктор профиля
 User::User(int id, const String& login, const String& password, Role role,
-           const String& name, const String& phone, const String& address)
-    : Account(id, login, password, role), name(name), phone(phone), address(address) {}
+           const String& phone, const String& address)
+    : Account(id, login, password, role), phone(phone), address(address) {}
 
 // Чтение текстовой записи: базовые поля аккаунта, затем профиль
 std::istream& operator>>(std::istream& stream, User& user)
 {
     stream >> static_cast<Account&>(user);
-    stream >> user.name;
     stream >> user.phone;
     stream >> user.address;
     return stream;
@@ -24,8 +23,6 @@ std::istream& operator>>(std::istream& stream, User& user)
 std::ostream& operator<<(std::ostream& stream, const User& user)
 {
     stream << static_cast<const Account&>(user) << ' ';
-    stream << user.name;
-    stream << ' ';
     stream << user.phone;
     stream << ' ';
     stream << user.address;
@@ -111,12 +108,12 @@ const User* find_user_by_id(const std::vector<User>& users, int id)
 }
 
 // Регистрация нового покупателя; логин должен быть свободен
-User register_user(std::vector<User>& users, const String& login, const String& password, const String& name)
+User register_user(std::vector<User>& users, const String& login, const String& password)
 {
     if (find_user_by_login(users, login))
         throw ContainerError(ErrorCode::ValueOutOfRange, "Логин уже занят", next_user_id(users));
 
-    User user(next_user_id(users), login, password, Role::Buyer, name);
+    User user(next_user_id(users), login, password, Role::Buyer);
     users.push_back(user);
     return user;
 }
@@ -132,6 +129,5 @@ int next_user_id(const std::vector<User>& users)
 
 // Сохранение аккаунтов в users.txt
 void save_users(const String& directory, const std::vector<User>& users) { TextFile<User>(directory + "/users.txt").save(users); }
-const String& User::get_name() const { return name; }
 const String& User::get_phone() const { return phone; }
 const String& User::get_address() const { return address; }

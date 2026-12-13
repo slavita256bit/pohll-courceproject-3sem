@@ -50,6 +50,7 @@ AdminWindow::AdminWindow(const User& current_user, Catalog& catalog, std::vector
     ui->addUserButton->setObjectName("primaryButton");
     ui->editUserButton->setObjectName("secondaryButton");
     ui->deleteUserButton->setObjectName("secondaryButton");
+    ui->closeButton->setObjectName("secondaryButton");
     for (auto* table : {ui->reviewsTable, ui->productsTable, ui->categoriesTable, ui->ordersTable, ui->usersTable})
     {
         table->setSelectionBehavior(QAbstractItemView::SelectRows);
@@ -69,6 +70,7 @@ AdminWindow::AdminWindow(const User& current_user, Catalog& catalog, std::vector
     connect(ui->editUserButton, &QPushButton::clicked, this, &AdminWindow::edit_user);
     connect(ui->deleteUserButton, &QPushButton::clicked, this, &AdminWindow::remove_user);
     connect(ui->undoButton, &QPushButton::clicked, this, [this] { emit undo_requested(); });
+    connect(ui->closeButton, &QPushButton::clicked, this, &AdminWindow::close);
     connect(ui->adminSearch, &QLineEdit::textChanged, this, [this] { refresh_products_table(); });
 
     refresh();
@@ -482,7 +484,7 @@ void AdminWindow::refresh_users_table()
         case Role::Administrator: role_name = tr("Администратор"); break;
         }
         insert_row(ui->usersTable, row, user.get_id(),
-                   {to_qt(user.get_login()), role_name, to_qt(user.get_name()),
+                   {to_qt(user.get_login()), role_name,
                     to_qt(user.get_phone()), to_qt(user.get_address())});
         row++;
     }

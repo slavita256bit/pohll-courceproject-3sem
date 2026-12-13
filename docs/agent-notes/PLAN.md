@@ -139,7 +139,7 @@ The frames and title blocks are in the report. Review the fit again after any ch
 
 ## Удаление Variant/std::variant из программы (remove-variant-task.md)
 
-- `PropertyOperand` владеет `PropertyValue*` с виртуальными `clone()` и `write_binary()`; rule-of-five в .cpp (копия через clone, перемещение через exchange). Бинарный формат type + value сохранён.
+- `PropertyOperand` хранит и удаляет значение по указателю `PropertyValue*` с виртуальными `clone()` и `write_binary()`; rule-of-five в .cpp (копия через clone, перемещение через exchange). Бинарный формат type + value сохранён.
 - `ProductFilter`: абстрактный `FilterCondition` (защищённое `definition`, чистые `clone()`/`matches()`) + 4 наследника; хранение `std::map<int, FilterCondition*>` -- одно условие на характеристику, замена по ID без обхода; глубокая копия фильтра через clone. Правило отсутствующего необязательного свойства сохранено.
 - `Change`: вместо `Variant<Product, Review, User>` -- явные поля `product/previous_product`, `review/previous_review`, `user/previous_user` + `kind`, `category_id`, `had_previous`, `cart`; `apply_undo` -- friend-функция в History.cpp.
 - Вызовы в MainWindow/examples/тестах: `add_condition(new XxxFilterCondition(...))`.
@@ -148,11 +148,11 @@ The frames and title blocks are in the report. Review the fit again after any ch
 - Картинки товаров: 16 JPEG с Wikimedia Commons (with iiurlwidth=640) лежат в `assets/products/`, копируются в `data/images/` при сборке; проверены скриншотами категорий (Ноутбуки/Смартфоны/Наушники/Мониторы/Клавиатуры и мыши).
 - Проверено: чистая сборка без предупреждений, тесты MODEL/STRING/STORAGE/USERS/AUTH/FILTER/CHECKOUT/VARIANT/CATALOG/UI/UI5 OK, пример algorithms, smoke-запуск (exit 124). Глубокое копирование фильтра и PropertyOperand, замена условия по ID, remove_condition, клон-независимость -- в filter_test.
 
-## Change: полиморфные правки вместо «fat struct» (шаблон + перегрузки)
+## Change: разные типы записей для отмены изменений
 
 - Было: один `Change` со всеми полями сразу (product/previous_product, review/previous_review, user/previous_user, cart) + enum Kind. Стало: абстрактный `Change` (виртуальные `target()` и `undo(UndoContext&)`), шаблонный `RecordChange<T>` (record/previous/had_previous/category_id) для товара/отзыва/аккаунта и `CartChange` для корзины. Kind убран: добавление = `had_previous=false`, редактирование/удаление = восстановление `previous`. Всё в `src/model/History.h`/`.cpp`.
 - Отмена -- перегрузками `undo_record(const Product&/Review&/User&, …)` в History.cpp (выбор по типу T), `target_of(const T&)` -- целевая коллекция для перезагрузки/сохранения в MainWindow. `Catalog::apply_undo` убран -- отмена товара целиком в History.cpp.
-- `History` владеет `std::stack<Change*>` (как ProductFilter -- владение сырыми указателями), копирование запрещено, pop() отдаёт владение вызывающему; в `MainWindow::undo_last` при ошибке правка возвращается в стек, иначе удаляется. Умные указатели не используются.
+- `History` хранит записи в `std::stack<Change*>`. При очистке записи удаляются. Копирование запрещено. Метод pop() извлекает запись, а вызывающий код удаляет ее или возвращает в стек; в `MainWindow::undo_last` при ошибке правка возвращается в стек, иначе удаляется. Умные указатели не используются.
 - Call sites: `history->push(new RecordChange<Product>(product, std::move(previous), true, category_id))`, `new CartChange(cart.get_items())` и т.п. (Buyer, Administrator, Catalog).
 - Проверено: чистая сборка без предупреждений (-Wall -Wextra -Wpedantic), все тесты зелёные, плюс scratch-тест undo_test: отмена добавления/редактирования/удаления товара, отзыва и аккаунта, корзины -- UNDO OK, под ASAN утечек/двойного удаления нет. model_test переведён на новый API (pop_change проверяет target()).
 - Отчёт: class-descriptions.typ (Change/RecordChange/CartChange/History), 02-functional-design.typ; typst компилируется. Диаграмма классов не менялась (бокс Change скрыт).
@@ -163,3 +163,15 @@ The frames and title blocks are in the report. Review the fit again after any ch
 - Новая `initialize_data(directory)` (`src/model/init_data.{h,cpp}`): вызывается в `main.cpp` под FileLock при старте; создаёт отсутствующие файлы -- users.txt (только admin/admin), демо-каталог (categories.txt + products/*.bin), пустые replies.bin, orders/, carts.txt. Существующие файлы не перезаписываются (идемпотентно). Fallback в `MainWindow::load_catalog()` сохранён (каталог удалили при существующих users).
 - Новая консольная цель CMake `sample-catalog` (`examples/sample_catalog.cpp`): `sample-catalog [каталог]` перегенерирует демо-каталог; в CLion -- отдельная run configuration. Модельные исходники вынесены в `MODEL_SOURCES`, общие для обеих целей.
 - Проверено: `sample-catalog /tmp/demo1` создал каталог (11 категорий); scratch init_test: initialize_data на пустом каталоге создаёт все файлы, users.txt -- только admin с паролем admin, каталог грузится, повторный вызов идемпотентен -- INIT OK. Вся регрессия зелёная, smoke=124, typst компилируется. listing-files.json и 03-program-modules.typ обновлены.
+
+## Убрано поле «имя» пользователя
+
+- `User`: удалены поле `name`, параметр конструктора, `get_name()`, параметр `register_user`; формат `users.txt` — id, логин, хеш пароля, роль, телефон, адрес (старый файл с колонкой имени нужно regenerировать — переименовать data).
+- UI: убрано поле «Имя» из `LoginDialog` (регистрация) и `UserDialog` (админка), колонка «Имя» из таблицы аккаунтов `AdminWindow`; `auth.cpp` вызывает `register_user(users, login, password)`.
+- Отчёт: `02-functional-design.typ` (структура users.txt и пример таблицы), `class-descriptions.typ` (поля User), `drawings/classes.typ` (бокс User), скриншот `images/results-login.png` переснят без поля имени. `typst compile main.typ` проходит.
+- Проверено: сборка без предупреждений, все 13 тестов зелёные (тесты обновлены под новый формат), smoke=124, скриншот диалога входа подтверждает отсутствие поля.
+
+## Кнопка «Закрыть» в панели администратора + актуализация под новый демо-каталог
+
+- В `AdminWindow.ui` шапка переделана в QHBoxLayout: заголовок слева, кнопка `closeButton` «Закрыть» справа; в конструкторе `AdminWindow.cpp` подключено `connect(ui->closeButton, ..., &AdminWindow::close)`. Проверено скриншотом и клик-тестом (окно закрывается).
+- Демо-каталог (`examples/catalog/SampleCatalog.cpp`, правки студента в CLion): 2 корневые категории (Ноутбуки — 12 товаров, Смартфоны — 6), новые имена картинок. Под них в `assets/products/` добавлены 7 файлов (копии подходящих фото), `ui_test5` обновлён (12 карточек, 6 спинбоксов фильтров, гарантия≥24 → 7), `init_test` (категорий 2). Все 13 тестов зелёные, сборка без предупреждений, smoke=124.

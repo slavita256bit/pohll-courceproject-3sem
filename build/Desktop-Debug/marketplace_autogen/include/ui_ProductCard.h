@@ -31,6 +31,8 @@ public:
     QLabel *priceLabel;
     QLabel *ratingLabel;
     QLabel *stockLabel;
+    QLabel *descriptionLabel;
+    QLabel *propertiesLabel;
     QSpacerItem *cardSpacer;
     QHBoxLayout *cardButtons;
     QPushButton *addToCartButton;
@@ -84,6 +86,18 @@ public:
         stockLabel->setWordWrap(true);
 
         cardLayout->addWidget(stockLabel);
+
+        descriptionLabel = new QLabel(ProductCard);
+        descriptionLabel->setObjectName("descriptionLabel");
+        descriptionLabel->setWordWrap(true);
+
+        cardLayout->addWidget(descriptionLabel);
+
+        propertiesLabel = new QLabel(ProductCard);
+        propertiesLabel->setObjectName("propertiesLabel");
+        propertiesLabel->setWordWrap(true);
+
+        cardLayout->addWidget(propertiesLabel);
 
         cardSpacer = new QSpacerItem(20, 20, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
 
@@ -145,6 +159,8 @@ public:
         priceLabel->setText(QString());
         ratingLabel->setText(QString());
         stockLabel->setText(QString());
+        descriptionLabel->setText(QString());
+        propertiesLabel->setText(QString());
         addToCartButton->setText(QCoreApplication::translate("ProductCard", "\320\222 \320\272\320\276\321\200\320\267\320\270\320\275\321\203", nullptr));
         minusButton->setText(QCoreApplication::translate("ProductCard", "-", nullptr));
         qtyLabel->setText(QCoreApplication::translate("ProductCard", "0", nullptr));

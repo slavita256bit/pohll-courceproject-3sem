@@ -1,5 +1,8 @@
 /home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/YPKJ5OE7LN/moc_ProductWindow.cpp: /home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/ui/ProductWindow.h \
   /home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/moc_predefs.h \
+  /home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/containers/String.h \
+  /home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/catalog/PropertyDefinition.h \
+  /home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/storage/input.h \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
   /usr/include/asm-generic/errno-base.h \
@@ -244,6 +247,7 @@
   /usr/include/c++/15/iomanip \
   /usr/include/c++/15/ios \
   /usr/include/c++/15/iosfwd \
+  /usr/include/c++/15/iostream \
   /usr/include/c++/15/istream \
   /usr/include/c++/15/iterator \
   /usr/include/c++/15/limits \

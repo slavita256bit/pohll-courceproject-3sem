@@ -1,22 +1,34 @@
 #import "bsuir-core/lib.typ": code-file
 
 #let code-font = "Consolas"
-#let code-size = 9pt
+#let code-size = 10pt
+#let code-stretch = 62.5%
 #let tab-size = 2
-#let columns = 80
+#let columns = 77
 
 #let tree-header = "src/containers/BinaryTree.h"
 
 #let wrap-code-line(line) = {
   let indent = line.match(regex("^ *")).text.len()
-  let continuation = " " * calc.min(indent + tab-size, 16)
+  let continuation = if line.trim(at: start).starts-with("//") {
+    " " * indent + "// "
+  } else {
+    " " * calc.min(indent + 2 * tab-size, 16)
+  }
   let rest = line
   let lines = ()
   while rest.clusters().len() > columns {
     let chars = rest.clusters()
     let prefix = chars.slice(0, columns)
-    let cut = prefix.rev().position(ch => ch == " ")
-    cut = if cut != none and cut < 24 { columns - 1 - cut } else { columns }
+    let space = prefix.rev().position(ch => ch == " ")
+    let comma = prefix.rev().position(ch => ch == ",")
+    let cut = if comma != none and comma < 10 and chars.at(columns - comma) == " " {
+      columns - comma
+    } else if space != none and space < 24 {
+      columns - 1 - space
+    } else {
+      columns
+    }
     lines.push(chars.slice(0, cut).join())
     rest = continuation + chars.slice(cut).join().trim(at: start)
   }
@@ -45,7 +57,7 @@
 
 #let listing-style(body) = {
   set raw(theme: none)
-  show raw.where(block: true): set text(font: code-font, size: code-size)
+  show raw.where(block: true): set text(font: code-font, size: code-size, stretch: code-stretch)
   show raw.where(block: true): set par(leading: 1.5pt)
   body
 }

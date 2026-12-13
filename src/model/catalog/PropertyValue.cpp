@@ -30,8 +30,7 @@ std::partial_ordering PropertyValue::operator<=>(const PropertyValue& other) con
     return std::partial_ordering::unordered;
 }
 
-// --- PropertyOperand: владение полиморфным значением ---
-
+// По умолчанию характеристика содержит пустую строку
 PropertyOperand::PropertyOperand() : value(new TextPropertyValue(String())) {}
 
 PropertyOperand::PropertyOperand(const PropertyOperand& other)
@@ -106,7 +105,7 @@ void PropertyOperand::read_binary(std::istream& stream)
     }
 }
 
-// Запись значения: тип, затем значение через виртуальную запись
+// Запись кода типа и значения характеристики
 void PropertyOperand::write_binary(std::ostream& stream) const
 {
     input::write_number(stream, static_cast<int>(value->get_type()));

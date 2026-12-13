@@ -5,16 +5,14 @@
 class User : public Account
 {
 private:
-    String name;                                             // Отображаемое имя
     String phone;                                            // Телефон
     String address;                                          // Адрес
 
 public:
     User() = default;
     User(int id, const String& login, const String& password, Role role,
-         const String& name, const String& phone = String(), const String& address = String());
+         const String& phone = String(), const String& address = String());
 
-    const String& get_name() const;
     const String& get_phone() const;
     const String& get_address() const;
 
@@ -27,8 +25,7 @@ public:
     friend User* find_user_by_login(std::vector<User>& users, const String& login);  // Поиск по логину
     friend User* find_user_by_id(std::vector<User>& users, int id);            // Поиск по ID
     friend int next_user_id(const std::vector<User>& users);                   // Свободный идентификатор аккаунта
-    friend User register_user(std::vector<User>& users, const String& login, const String& password,
-                              const String& name);                             // Регистрация покупателя (роль назначает администратор)
+    friend User register_user(std::vector<User>& users, const String& login, const String& password);  // Регистрация покупателя (роль назначает администратор)
     friend const User* find_user_by_login(const std::vector<User>& users, const String& login);
     friend const User* find_user_by_id(const std::vector<User>& users, int id);
 };

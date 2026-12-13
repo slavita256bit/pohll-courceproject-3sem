@@ -3,6 +3,7 @@
 #include <QPixmap>
 #include <QSize>
 #include <functional>
+#include <vector>
 
 class Product;
 class PropertyDefinition;
@@ -14,12 +15,13 @@ class ProductCard : public QFrame
 {
     Q_OBJECT
 public:
-    ProductCard(const Product& product, const PropertyDefinition& warranty, QWidget* parent = nullptr);
+    ProductCard(const Product& product, const std::vector<PropertyDefinition>& properties, QWidget* parent = nullptr);
     ~ProductCard() override;
 
     const Product& get_product() const;                      // Товар карточки
     static QString display_text(const String& text);
     static QPixmap load_photo(const Product& product, const QSize& bounds);
+    static QString format_properties(const Product& product, const std::vector<PropertyDefinition>& properties);
 
     std::function<int(const Product&)> quantity_of;         // Количество товара в корзине
     std::function<double(int)> rating_of;                   // Средняя оценка товара
@@ -34,7 +36,6 @@ signals:
 private:
     Ui::ProductCard* ui = nullptr;
     const Product& product;
-    const PropertyDefinition& warranty;
 
-    void fill_content();
+    void fill_content(const std::vector<PropertyDefinition>& properties);
 };

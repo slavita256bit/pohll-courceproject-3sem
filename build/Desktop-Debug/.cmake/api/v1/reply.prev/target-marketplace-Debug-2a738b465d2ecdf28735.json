@@ -24,6 +24,7 @@
 			"_qt_internal_find_qt_dependencies",
 			"add_dependencies",
 			"target_compile_options",
+			"target_include_directories",
 			"target_sources",
 			"__qt_propagate_generated_resource",
 			"_qt_internal_process_resource",
@@ -56,7 +57,7 @@
 			{
 				"command" : 3,
 				"file" : 1,
-				"line" : 77,
+				"line" : 78,
 				"parent" : 0
 			},
 			{
@@ -80,7 +81,7 @@
 			{
 				"command" : 4,
 				"file" : 1,
-				"line" : 116,
+				"line" : 121,
 				"parent" : 0
 			},
 			{
@@ -214,44 +215,50 @@
 			{
 				"command" : 12,
 				"file" : 1,
-				"line" : 134,
+				"line" : 139,
 				"parent" : 0
 			},
 			{
 				"command" : 13,
 				"file" : 1,
-				"line" : 139,
+				"line" : 144,
+				"parent" : 0
+			},
+			{
+				"command" : 14,
+				"file" : 1,
+				"line" : 120,
+				"parent" : 0
+			},
+			{
+				"command" : 19,
+				"file" : 1,
+				"line" : 127,
 				"parent" : 0
 			},
 			{
 				"command" : 18,
-				"file" : 1,
-				"line" : 122,
-				"parent" : 0
+				"file" : 0,
+				"line" : 499,
+				"parent" : 33
 			},
 			{
 				"command" : 17,
 				"file" : 0,
-				"line" : 499,
-				"parent" : 32
+				"line" : 419,
+				"parent" : 34
 			},
 			{
 				"command" : 16,
 				"file" : 0,
-				"line" : 419,
-				"parent" : 33
+				"line" : 2639,
+				"parent" : 35
 			},
 			{
 				"command" : 15,
 				"file" : 0,
-				"line" : 2639,
-				"parent" : 34
-			},
-			{
-				"command" : 14,
-				"file" : 0,
 				"line" : 2179,
-				"parent" : 35
+				"parent" : 36
 			},
 			{
 				"file" : 1,
@@ -259,22 +266,22 @@
 				"parent" : 0
 			},
 			{
-				"command" : 20,
+				"command" : 21,
 				"file" : 12,
 				"line" : 1,
-				"parent" : 37
-			},
-			{
-				"command" : 19,
-				"file" : 0,
-				"line" : 887,
 				"parent" : 38
 			},
 			{
-				"command" : 14,
+				"command" : 20,
+				"file" : 0,
+				"line" : 887,
+				"parent" : 39
+			},
+			{
+				"command" : 15,
 				"file" : 0,
 				"line" : 2304,
-				"parent" : 39
+				"parent" : 40
 			}
 		]
 	},
@@ -321,6 +328,14 @@
 					"path" : "/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/include"
 				},
 				{
+					"backtrace" : 32,
+					"path" : "/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src"
+				},
+				{
+					"backtrace" : 32,
+					"path" : "/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog"
+				},
+				{
 					"backtrace" : 29,
 					"isSystem" : true,
 					"path" : "/usr/include/qt6/QtCore"
@@ -360,19 +375,19 @@
 			[
 				0,
 				1,
-				2,
-				5,
+				3,
+				4,
 				7,
 				9,
-				12,
-				15,
-				18,
-				21,
-				24,
-				27,
-				30,
-				33,
-				36,
+				11,
+				14,
+				17,
+				20,
+				23,
+				26,
+				29,
+				32,
+				35,
 				38,
 				40,
 				42,
@@ -390,13 +405,13 @@
 				68,
 				70,
 				72,
-				74,
+				78,
 				80,
 				82,
-				84,
+				85,
 				87,
 				89,
-				91,
+				95,
 				97
 			]
 		}
@@ -471,19 +486,19 @@
 			[
 				0,
 				1,
-				2,
-				5,
+				3,
+				4,
 				7,
 				9,
-				12,
-				15,
-				18,
-				21,
-				24,
-				27,
-				30,
-				33,
-				36,
+				11,
+				14,
+				17,
+				20,
+				23,
+				26,
+				29,
+				32,
+				35,
 				38,
 				40,
 				42,
@@ -501,32 +516,32 @@
 				68,
 				70,
 				72,
-				74,
+				78,
 				80,
 				82,
-				84,
+				85,
 				87,
 				89,
-				91
+				95
 			]
 		},
 		{
 			"name" : "Header Files",
 			"sourceIndexes" : 
 			[
-				3,
-				6,
+				2,
+				5,
 				8,
 				10,
-				13,
-				16,
-				19,
-				22,
-				25,
-				28,
-				31,
-				34,
-				37,
+				12,
+				15,
+				18,
+				21,
+				24,
+				27,
+				30,
+				33,
+				36,
 				39,
 				41,
 				43,
@@ -546,18 +561,18 @@
 				69,
 				71,
 				73,
-				75,
+				74,
 				76,
-				78,
+				79,
 				81,
 				83,
-				85,
+				84,
 				86,
 				88,
 				90,
-				92,
+				91,
 				93,
-				95,
+				96,
 				100,
 				101,
 				102,
@@ -574,26 +589,26 @@
 			"name" : "Forms",
 			"sourceIndexes" : 
 			[
-				4,
-				11,
-				14,
-				17,
-				20,
-				23,
-				26,
-				29,
-				32,
-				35
+				6,
+				13,
+				16,
+				19,
+				22,
+				25,
+				28,
+				31,
+				34,
+				37
 			]
 		},
 		{
 			"name" : "",
 			"sourceIndexes" : 
 			[
+				75,
 				77,
-				79,
+				92,
 				94,
-				96,
 				110
 			]
 		},
@@ -629,6 +644,17 @@
 			"isGenerated" : true,
 			"path" : "build/Desktop-Debug/marketplace_autogen/mocs_compilation.cpp",
 			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 4,
+			"compileGroupIndex" : 0,
+			"path" : "src/model/init_data.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 4,
+			"path" : "src/model/init_data.h",
+			"sourceGroupIndex" : 1
 		},
 		{
 			"backtrace" : 4,
@@ -843,17 +869,6 @@
 		{
 			"backtrace" : 4,
 			"compileGroupIndex" : 0,
-			"path" : "src/model/catalog/SampleCatalog.cpp",
-			"sourceGroupIndex" : 0
-		},
-		{
-			"backtrace" : 4,
-			"path" : "src/model/catalog/SampleCatalog.h",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 4,
-			"compileGroupIndex" : 0,
 			"path" : "src/model/catalog/CategoryProducts.cpp",
 			"sourceGroupIndex" : 0
 		},
@@ -925,17 +940,6 @@
 		{
 			"backtrace" : 4,
 			"path" : "src/model/History.h",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 4,
-			"compileGroupIndex" : 0,
-			"path" : "src/model/init_data.cpp",
-			"sourceGroupIndex" : 0
-		},
-		{
-			"backtrace" : 4,
-			"path" : "src/model/init_data.h",
 			"sourceGroupIndex" : 1
 		},
 		{
@@ -1149,20 +1153,31 @@
 			"sourceGroupIndex" : 3
 		},
 		{
-			"backtrace" : 36,
+			"backtrace" : 4,
+			"compileGroupIndex" : 0,
+			"path" : "examples/catalog/SampleCatalog.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 4,
+			"path" : "examples/catalog/SampleCatalog.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 37,
 			"compileGroupIndex" : 0,
 			"isGenerated" : true,
 			"path" : "build/Desktop-Debug/.qt/rcc/qrc_catalog_theme.cpp",
 			"sourceGroupIndex" : 4
 		},
 		{
-			"backtrace" : 40,
+			"backtrace" : 41,
 			"isGenerated" : true,
 			"path" : "build/Desktop-Debug/.qt/rcc/catalog_theme.qrc",
 			"sourceGroupIndex" : 4
 		},
 		{
-			"backtrace" : 40,
+			"backtrace" : 41,
 			"path" : "src/ui/catalog.qss",
 			"sourceGroupIndex" : 5
 		},

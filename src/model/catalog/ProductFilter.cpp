@@ -43,7 +43,7 @@ BooleanFilterCondition::BooleanFilterCondition(const PropertyDefinition& definit
     check_condition_type(definition, PropertyType::Boolean);
 }
 
-// --- ProductFilter: владение условиями ---
+// При уничтожении фильтра удаляются все его условия
 
 ProductFilter::~ProductFilter()
 {
@@ -81,7 +81,7 @@ ProductFilter& ProductFilter::operator=(ProductFilter&& other) noexcept
     return *this;
 }
 
-// Добавление условия; прежнее условие той же характеристики заменяется
+// Установка условия. Прежнее условие той же характеристики удаляется.
 void ProductFilter::add_condition(FilterCondition* condition)
 {
     const int property_id = condition->get_definition().get_id();
@@ -125,8 +125,6 @@ bool ProductFilter::matches(const Product& product) const
 
     return true;
 }
-
-// --- Конкретные условия ---
 
 FilterCondition* TextFilterCondition::clone() const { return new TextFilterCondition(*this); }
 bool TextFilterCondition::matches(const PropertyValue& value) const { return value == expected; }

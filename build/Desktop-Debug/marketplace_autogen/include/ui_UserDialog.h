@@ -35,8 +35,6 @@ public:
     QLineEdit *passwordEdit;
     QLabel *roleLabel;
     QComboBox *roleCombo;
-    QLabel *nameLabel;
-    QLineEdit *nameEdit;
     QLabel *phoneLabel;
     QLineEdit *phoneEdit;
     QLabel *addressLabel;
@@ -51,7 +49,7 @@ public:
     {
         if (UserDialog->objectName().isEmpty())
             UserDialog->setObjectName("UserDialog");
-        UserDialog->resize(420, 380);
+        UserDialog->resize(420, 340);
         dialogLayout = new QVBoxLayout(UserDialog);
         dialogLayout->setSpacing(12);
         dialogLayout->setObjectName("dialogLayout");
@@ -94,35 +92,25 @@ public:
 
         formLayout->setWidget(2, QFormLayout::ItemRole::FieldRole, roleCombo);
 
-        nameLabel = new QLabel(UserDialog);
-        nameLabel->setObjectName("nameLabel");
-
-        formLayout->setWidget(3, QFormLayout::ItemRole::LabelRole, nameLabel);
-
-        nameEdit = new QLineEdit(UserDialog);
-        nameEdit->setObjectName("nameEdit");
-
-        formLayout->setWidget(3, QFormLayout::ItemRole::FieldRole, nameEdit);
-
         phoneLabel = new QLabel(UserDialog);
         phoneLabel->setObjectName("phoneLabel");
 
-        formLayout->setWidget(4, QFormLayout::ItemRole::LabelRole, phoneLabel);
+        formLayout->setWidget(3, QFormLayout::ItemRole::LabelRole, phoneLabel);
 
         phoneEdit = new QLineEdit(UserDialog);
         phoneEdit->setObjectName("phoneEdit");
 
-        formLayout->setWidget(4, QFormLayout::ItemRole::FieldRole, phoneEdit);
+        formLayout->setWidget(3, QFormLayout::ItemRole::FieldRole, phoneEdit);
 
         addressLabel = new QLabel(UserDialog);
         addressLabel->setObjectName("addressLabel");
 
-        formLayout->setWidget(5, QFormLayout::ItemRole::LabelRole, addressLabel);
+        formLayout->setWidget(4, QFormLayout::ItemRole::LabelRole, addressLabel);
 
         addressEdit = new QLineEdit(UserDialog);
         addressEdit->setObjectName("addressEdit");
 
-        formLayout->setWidget(5, QFormLayout::ItemRole::FieldRole, addressEdit);
+        formLayout->setWidget(4, QFormLayout::ItemRole::FieldRole, addressEdit);
 
 
         dialogLayout->addLayout(formLayout);
@@ -156,7 +144,6 @@ public:
         loginLabel->setBuddy(loginEdit);
         passwordLabel->setBuddy(passwordEdit);
         roleLabel->setBuddy(roleCombo);
-        nameLabel->setBuddy(nameEdit);
         phoneLabel->setBuddy(phoneEdit);
         addressLabel->setBuddy(addressEdit);
 #endif // QT_CONFIG(shortcut)
@@ -173,7 +160,6 @@ public:
         loginLabel->setText(QCoreApplication::translate("UserDialog", "\320\233\320\276\320\263\320\270\320\275", nullptr));
         passwordLabel->setText(QCoreApplication::translate("UserDialog", "\320\237\320\260\321\200\320\276\320\273\321\214", nullptr));
         roleLabel->setText(QCoreApplication::translate("UserDialog", "\320\240\320\276\320\273\321\214", nullptr));
-        nameLabel->setText(QCoreApplication::translate("UserDialog", "\320\230\320\274\321\217", nullptr));
         phoneLabel->setText(QCoreApplication::translate("UserDialog", "\320\242\320\265\320\273\320\265\321\204\320\276\320\275", nullptr));
         addressLabel->setText(QCoreApplication::translate("UserDialog", "\320\220\320\264\321\200\320\265\321\201", nullptr));
         errorLabel->setText(QString());

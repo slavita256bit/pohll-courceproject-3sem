@@ -115,10 +115,16 @@
     </widget>
    </item>
    <item>
-    <widget class="QLabel" name="warrantyLabel">
+    <widget class="QLabel" name="propertiesLabel">
      <property name="text">
       <string/>
      </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="metadataLabel">
+     <property name="text"><string/></property>
+     <property name="wordWrap"><bool>true</bool></property>
     </widget>
    </item>
    <item>

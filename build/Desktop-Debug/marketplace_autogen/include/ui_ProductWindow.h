@@ -38,7 +38,8 @@ public:
     QLabel *ratingLabel;
     QLabel *priceLabel;
     QLabel *stockLabel;
-    QLabel *warrantyLabel;
+    QLabel *propertiesLabel;
+    QLabel *metadataLabel;
     QLabel *descriptionLabel;
     QHBoxLayout *cartLayout;
     QPushButton *addToCartButton;
@@ -123,10 +124,16 @@ public:
 
         windowLayout->addWidget(stockLabel);
 
-        warrantyLabel = new QLabel(ProductWindow);
-        warrantyLabel->setObjectName("warrantyLabel");
+        propertiesLabel = new QLabel(ProductWindow);
+        propertiesLabel->setObjectName("propertiesLabel");
 
-        windowLayout->addWidget(warrantyLabel);
+        windowLayout->addWidget(propertiesLabel);
+
+        metadataLabel = new QLabel(ProductWindow);
+        metadataLabel->setObjectName("metadataLabel");
+        metadataLabel->setWordWrap(true);
+
+        windowLayout->addWidget(metadataLabel);
 
         descriptionLabel = new QLabel(ProductWindow);
         descriptionLabel->setObjectName("descriptionLabel");
@@ -263,7 +270,8 @@ public:
         ratingLabel->setText(QString());
         priceLabel->setText(QString());
         stockLabel->setText(QString());
-        warrantyLabel->setText(QString());
+        propertiesLabel->setText(QString());
+        metadataLabel->setText(QString());
         descriptionLabel->setText(QString());
         addToCartButton->setText(QCoreApplication::translate("ProductWindow", "\320\222 \320\272\320\276\321\200\320\267\320\270\320\275\321\203", nullptr));
         minusButton->setText(QCoreApplication::translate("ProductWindow", "-", nullptr));

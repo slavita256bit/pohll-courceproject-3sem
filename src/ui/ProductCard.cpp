@@ -8,6 +8,7 @@
 #include <QImageReader>
 #include <QLabel>
 #include <QPushButton>
+#include <QStringList>
 
 // Путь к изображению считается от каталога программы
 QPixmap ProductCard::load_photo(const Product& product, const QSize& bounds)
@@ -29,8 +30,8 @@ QPixmap ProductCard::load_photo(const Product& product, const QSize& bounds)
     return QPixmap::fromImage(image).scaled(bounds, Qt::KeepAspectRatio, Qt::SmoothTransformation);
 }
 
-ProductCard::ProductCard(const Product& product, const PropertyDefinition& warranty, QWidget* parent)
-    : QFrame(parent), product(product), warranty(warranty)
+ProductCard::ProductCard(const Product& product, const std::vector<PropertyDefinition>& properties, QWidget* parent)
+    : QFrame(parent), product(product)
 {
     ui = new Ui::ProductCard;
     ui->setupUi(this);
@@ -38,7 +39,7 @@ ProductCard::ProductCard(const Product& product, const PropertyDefinition& warra
     ui->minusButton->setObjectName("stepperButton");
     ui->plusButton->setObjectName("stepperButton");
     ui->qtyLabel->setObjectName("qtyLabel");
-    fill_content();
+    fill_content(properties);
     connect(ui->addToCartButton, &QPushButton::clicked, this, [this] { emit add_to_cart(this->product); });
     connect(ui->plusButton, &QPushButton::clicked, this, [this] { emit add_to_cart(this->product); });
     connect(ui->minusButton, &QPushButton::clicked, this, [this] { emit remove_from_cart(this->product); });
@@ -69,7 +70,7 @@ void ProductCard::refresh_stepper()
 }
 
 // Заполнение карточки данными товара
-void ProductCard::fill_content()
+void ProductCard::fill_content(const std::vector<PropertyDefinition>& properties)
 {
     ui->productPhoto->setFixedHeight(172 + 16);
     const auto photo = load_photo(this->product, QSize(218, 172));
@@ -95,8 +96,42 @@ void ProductCard::fill_content()
     ui->stockLabel->setObjectName(this->product.get_quantity() > 0 ? "stockLabel" : "mutedLabel");
     ui->stockLabel->setText(stock);
 
+    ui->descriptionLabel->setText(display_text(this->product.get_description()));
+    ui->propertiesLabel->setText(format_properties(this->product, properties));
+
     ui->detailsButton->setObjectName("detailsButton");
     ui->detailsButton->setAccessibleName(tr("Подробнее о товаре %1").arg(display_text(this->product.get_name())));
+}
+
+// Характеристики товара с учётом определений его категории
+QString ProductCard::format_properties(const Product& product, const std::vector<PropertyDefinition>& properties)
+{
+    QStringList lines;
+    for (const auto& property : properties)
+    {
+        const auto* value = product.get_property_value(property.get_id());
+        QString text = tr("не указано");
+        if (value)
+        {
+            switch (value->get_type())
+            {
+            case PropertyType::Text:
+                text = to_qt(static_cast<const TextPropertyValue&>(*value).get_value());
+                break;
+            case PropertyType::Integer:
+                text = QString::number(static_cast<const IntegerPropertyValue&>(*value).get_value());
+                break;
+            case PropertyType::Real:
+                text = QString::number(static_cast<const RealPropertyValue&>(*value).get_value());
+                break;
+            case PropertyType::Boolean:
+                text = static_cast<const BooleanPropertyValue&>(*value).get_value() ? tr("Да") : tr("Нет");
+                break;
+            }
+        }
+        lines.append(to_qt(property.get_name()) + QStringLiteral(": ") + text);
+    }
+    return lines.join(QLatin1Char('\n'));
 }
 
 // Преобразование строки модели для вывода в Qt

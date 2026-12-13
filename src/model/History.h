@@ -69,7 +69,7 @@ public:
     void undo(UndoContext& context) const override;
 };
 
-// Единый стек отмены последних действий приложения (владеет правками)
+// История действий. При очистке удаляются записи об изменениях.
 class History
 {
 private:
@@ -81,8 +81,8 @@ public:
     History(const History&) = delete;                        // Стек не копируется
     History& operator=(const History&) = delete;
 
-    void push(Change* change);                               // Запись правки (владение переходит стеку)
-    Change* pop();                                           // Снятие последней правки (владение -- вызывающему)
+    void push(Change* change);                               // Добавление записи об изменении
+    Change* pop();                                           // Извлечение последней записи без удаления
     bool empty() const;                                      // Стек пуст
     void clear();                                            // Очистка стека
 };

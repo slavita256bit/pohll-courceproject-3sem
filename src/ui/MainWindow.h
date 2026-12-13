@@ -61,7 +61,6 @@ signals:
 
 private:
     Ui::MainWindow* ui = nullptr;
-    PropertyDefinition warranty{1, String("Гарантия"), PropertyType::Integer, true};
     User current_user;
     std::vector<User>& users;                                // Все аккаунты (users.txt)
     History history;                                         // Единый стек отмены всех действий

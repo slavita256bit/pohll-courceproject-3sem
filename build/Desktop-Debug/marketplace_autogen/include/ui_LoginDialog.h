@@ -29,8 +29,6 @@ public:
     QLineEdit *loginEdit;
     QLabel *passwordLabel;
     QLineEdit *passwordEdit;
-    QLabel *nameLabel;
-    QLineEdit *nameEdit;
     QLabel *errorLabel;
     QSpacerItem *dialogSpacer;
     QPushButton *loginButton;
@@ -40,7 +38,7 @@ public:
     {
         if (LoginDialog->objectName().isEmpty())
             LoginDialog->setObjectName("LoginDialog");
-        LoginDialog->resize(380, 320);
+        LoginDialog->resize(380, 260);
         LoginDialog->setModal(true);
         dialogLayout = new QVBoxLayout(LoginDialog);
         dialogLayout->setSpacing(12);
@@ -72,16 +70,6 @@ public:
 
         dialogLayout->addWidget(passwordEdit);
 
-        nameLabel = new QLabel(LoginDialog);
-        nameLabel->setObjectName("nameLabel");
-
-        dialogLayout->addWidget(nameLabel);
-
-        nameEdit = new QLineEdit(LoginDialog);
-        nameEdit->setObjectName("nameEdit");
-
-        dialogLayout->addWidget(nameEdit);
-
         errorLabel = new QLabel(LoginDialog);
         errorLabel->setObjectName("errorLabel");
 
@@ -104,7 +92,6 @@ public:
 #if QT_CONFIG(shortcut)
         loginLabel->setBuddy(loginEdit);
         passwordLabel->setBuddy(passwordEdit);
-        nameLabel->setBuddy(nameEdit);
 #endif // QT_CONFIG(shortcut)
 
         retranslateUi(LoginDialog);
@@ -120,8 +107,6 @@ public:
         loginEdit->setPlaceholderText(QCoreApplication::translate("LoginDialog", "\320\222\320\262\320\265\320\264\320\270\321\202\320\265 \320\273\320\276\320\263\320\270\320\275", nullptr));
         passwordLabel->setText(QCoreApplication::translate("LoginDialog", "\320\237\320\260\321\200\320\276\320\273\321\214", nullptr));
         passwordEdit->setPlaceholderText(QCoreApplication::translate("LoginDialog", "\320\222\320\262\320\265\320\264\320\270\321\202\320\265 \320\277\320\260\321\200\320\276\320\273\321\214", nullptr));
-        nameLabel->setText(QCoreApplication::translate("LoginDialog", "\320\230\320\274\321\217 (\320\277\321\200\320\270 \321\200\320\265\320\263\320\270\321\201\321\202\321\200\320\260\321\206\320\270\320\270, \320\275\320\265\320\276\320\261\321\217\320\267\320\260\321\202\320\265\320\273\321\214\320\275\320\276)", nullptr));
-        nameEdit->setPlaceholderText(QCoreApplication::translate("LoginDialog", "\320\232\320\260\320\272 \320\272 \320\262\320\260\320\274 \320\276\320\261\321\200\320\260\321\211\320\260\321\202\321\214\321\201\321\217", nullptr));
         errorLabel->setText(QString());
         loginButton->setText(QCoreApplication::translate("LoginDialog", "\320\222\320\276\320\271\321\202\320\270", nullptr));
         registerButton->setText(QCoreApplication::translate("LoginDialog", "\320\240\320\265\320\263\320\270\321\201\321\202\321\200\320\260\321\206\320\270\321\217", nullptr));

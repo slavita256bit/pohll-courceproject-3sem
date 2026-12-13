@@ -4,6 +4,8 @@ marketplace_autogen/timestamp: \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/CMakeFiles/3.31.11/CMakeCXXCompiler.cmake \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/CMakeFiles/3.31.11/CMakeSystem.cmake \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/moc_predefs.h \
+	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog/SampleCatalog.cpp \
+	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/examples/catalog/SampleCatalog.h \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/containers/BinaryTree.h \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/containers/BinaryTree.tpp \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/containers/BinaryTreeIterator.h \
@@ -40,11 +42,12 @@ marketplace_autogen/timestamp: \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/catalog/Product.h \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/catalog/ProductFilter.cpp \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/catalog/ProductFilter.h \
-	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/catalog/ProductSortEntry.h \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/catalog/PropertyDefinition.cpp \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/catalog/PropertyDefinition.h \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/catalog/PropertyValue.cpp \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/catalog/PropertyValue.h \
+	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/init_data.cpp \
+	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/init_data.h \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/sales/Cart.cpp \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/sales/Cart.h \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/sales/Order.cpp \

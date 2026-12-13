@@ -10,7 +10,7 @@ bool BinaryTree<T>::precedes(const T& a, const T& b) const
     return compare ? compare(a, b) : a < b;
 }
 
-// Добавление с передачей владения
+// Вставка объекта в дерево без копирования
 template<typename T>
 void BinaryTree<T>::add(T* object)
 {

@@ -14,7 +14,7 @@ private:
     std::map<int, CategoryProducts> products;                // Товары по ID конечной категории
     History* history = nullptr;                              // Единый стек отмены (nullptr -- без записи отмен)
 
-    void push_undo(Change* change);                          // Запись правки в стек отмены (владение переходит)
+    void push_undo(Change* change);                          // Добавление записи об изменении в историю
     void validate_category(const Category& category, bool is_new) const;  // Проверка категории
 
 public:

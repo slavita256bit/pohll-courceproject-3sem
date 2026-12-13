@@ -26,7 +26,7 @@ void initialize_data(const String& directory)
     {
         std::vector<User> users;
         users.push_back(User(next_user_id(users), String("admin"), String("admin"),
-                            Role::Administrator, String("Администратор")));
+                            Role::Administrator));
         save_users(directory, users);
     }
 

@@ -31,11 +31,35 @@
      <number>12</number>
     </property>
     <item>
-     <widget class="QLabel" name="dialogTitle">
-      <property name="text">
-       <string>Панель администратора</string>
-      </property>
-     </widget>
+     <layout class="QHBoxLayout" name="headerLayout">
+      <item>
+       <widget class="QLabel" name="dialogTitle">
+        <property name="text">
+         <string>Панель администратора</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="headerSpacer">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="closeButton">
+        <property name="text">
+         <string>Закрыть</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
     </item>
     <item>
      <widget class="QTabWidget" name="tabs">
@@ -339,11 +363,6 @@
           <column>
            <property name="text">
             <string>Роль</string>
-           </property>
-          </column>
-          <column>
-           <property name="text">
-            <string>Имя</string>
            </property>
           </column>
           <column>

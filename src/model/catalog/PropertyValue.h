@@ -13,13 +13,13 @@ public:
     virtual ~PropertyValue();
 
     virtual PropertyType get_type() const = 0;
-    virtual PropertyValue* clone() const = 0;                // Полиморфная копия (владение переходит вызывающему)
+    virtual PropertyValue* clone() const = 0;                // Новая копия значения того же типа
     virtual void write_binary(std::ostream& stream) const = 0;  // Запись значения (тип записывает PropertyOperand)
     std::partial_ordering operator<=>(const PropertyValue& other) const;
     bool operator==(const PropertyValue& other) const;
 };
 
-// Конкретные значения хранятся целиком (без умных указателей)
+// Текстовое значение характеристики
 class TextPropertyValue : public PropertyValue
 {
 private:
@@ -72,24 +72,31 @@ public:
     bool get_value() const;
 };
 
-// Значение характеристики в бинарной записи: тип + полиморфное значение
+// В бинарной записи код типа предшествует значению характеристики
 class PropertyOperand
 {
 private:
-    PropertyValue* value = nullptr;                          // Владеемое значение (копия -- через clone)
+    PropertyValue* value = nullptr;                          // Значение удаляется при замене или уничтожении
 
 public:
     PropertyOperand();                                       // Пустое текстовое значение
-    PropertyOperand(const PropertyOperand& other);           // Глубокая копия
+    PropertyOperand(const PropertyOperand& other);           // Копирование значения
     PropertyOperand(PropertyOperand&& other) noexcept;
     PropertyOperand& operator=(const PropertyOperand& other);
     PropertyOperand& operator=(PropertyOperand&& other) noexcept;
     ~PropertyOperand();
 
-    PropertyOperand(TextPropertyValue concrete) : value(new TextPropertyValue(std::move(concrete))) {}
-    PropertyOperand(IntegerPropertyValue concrete) : value(new IntegerPropertyValue(concrete)) {}
-    PropertyOperand(RealPropertyValue concrete) : value(new RealPropertyValue(concrete)) {}
-    PropertyOperand(BooleanPropertyValue concrete) : value(new BooleanPropertyValue(concrete)) {}
+    PropertyOperand(TextPropertyValue concrete)
+        : value(new TextPropertyValue(std::move(concrete))) {}
+
+    PropertyOperand(IntegerPropertyValue concrete)
+        : value(new IntegerPropertyValue(concrete)) {}
+
+    PropertyOperand(RealPropertyValue concrete)
+        : value(new RealPropertyValue(concrete)) {}
+
+    PropertyOperand(BooleanPropertyValue concrete)
+        : value(new BooleanPropertyValue(concrete)) {}
 
     const PropertyValue& as_value() const;                   // Значение как PropertyValue
     PropertyValue& as_value();

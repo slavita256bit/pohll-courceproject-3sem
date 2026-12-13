@@ -10,7 +10,7 @@ private:
     int buyer_id = 0;                                        // Покупатель
     int rating = 0;                                          // Оценка от 1 до 5
     String text;                                             // Текст отзыва
-    bool replied = false;                                  // Признак ответа продавца
+    bool replied = false;                                  // Признак ответа администратора
     String reply;                                            // Текст ответа
 
 public:
@@ -26,18 +26,24 @@ public:
     int get_buyer_id() const;                                // Покупатель
     int get_rating() const;                                  // Оценка от 1 до 5
     const String& get_text() const;                          // Текст отзыва
-    bool has_reply() const;                                  // Есть ли ответ продавца
+    bool has_reply() const;                                  // Есть ли ответ администратора
     const String& get_reply() const;                         // Текст ответа
 
     void set_review(int rating, const String& text);         // Новая или изменённая оценка с отзывом
-    void set_reply(const String& text);                      // Ответ продавца
+    void set_reply(const String& text);                      // Ответ администратора
 
     void read_binary(std::istream& stream);                  // Чтение бинарной записи
     void write_binary(std::ostream& stream) const;           // Запись бинарной записи
 
-    // Файл replies.bin и операции со списком отзывов (определения -- в Review.cpp)
-    friend void load_reviews(const String& directory, std::vector<Review>& reviews);  // Загрузка из replies.bin
-    friend void save_reviews(const String& directory, const std::vector<Review>& reviews);  // Сохранение в replies.bin
-    friend double average_rating(const std::vector<Review>& reviews, int product_id);  // Средняя оценка товара (0 -- нет оценок)
-    friend std::vector<const Review*> reviews_of_product(const std::vector<Review>& reviews, int product_id);  // Отзывы товара
+    // Чтение и запись списка отзывов в replies.bin
+    friend void load_reviews(const String& directory,
+        std::vector<Review>& reviews);
+    friend void save_reviews(const String& directory,
+        const std::vector<Review>& reviews);
+
+    // Средняя оценка и отзывы заданного товара
+    friend double average_rating(const std::vector<Review>& reviews,
+        int product_id);
+    friend std::vector<const Review*> reviews_of_product(
+        const std::vector<Review>& reviews, int product_id);
 };

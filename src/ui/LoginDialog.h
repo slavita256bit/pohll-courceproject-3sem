@@ -10,7 +10,6 @@ public:
     explicit LoginDialog(QWidget* parent = nullptr);
     ~LoginDialog() override;
 
-    QString name() const;                                    // Имя для регистрации (пустое -- взять логин)
     bool is_registration() const;                            // Нажата ли «Регистрация»
     QString login() const;
     QString password() const;

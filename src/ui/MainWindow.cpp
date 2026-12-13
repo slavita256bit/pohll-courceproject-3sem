@@ -586,7 +586,17 @@ void MainWindow::update_cart_badge()
 // Показ карточки товара отдельным окном (окно пересоздаётся под каждый товар)
 void MainWindow::show_product(const Product& product)
 {
-    this->product_window = new ProductWindow(product, this->warranty,
+    std::vector<PropertyDefinition> properties;
+    for (const auto& category : this->catalog.get_categories())
+    {
+        if (category.get_id() == product.get_category_id())
+        {
+            category.collect_properties(this->catalog.get_categories(), properties);
+            break;
+        }
+    }
+
+    this->product_window = new ProductWindow(product, properties,
                                              average_rating(this->reviews, product.get_id()),
                                              reviews_of_product(this->reviews, product.get_id()), this);
     this->product_window->set_review_allowed(
@@ -775,7 +785,7 @@ void MainWindow::rebuild_filters()
                 connect(max_spin, &QDoubleSpinBox::valueChanged, this, [this] { update_catalog(); });
             }
             range->setEnabled(false);
-            connect(any, &QCheckBox::toggled, range, &QWidget::setEnabled);
+            connect(any, &QCheckBox::toggled, range, [range](bool checked) { range->setEnabled(!checked); });
             connect(any, &QCheckBox::toggled, this, [this] { update_catalog(); });
             row_layout->addWidget(range);
             control.any_box = any;
@@ -832,6 +842,10 @@ void FilterControl::reset()
     {
         const QSignalBlocker blocker(this->any_box);
         this->any_box->setChecked(true);
+        if (this->min_spin)
+            this->min_spin->parentWidget()->setEnabled(false);
+        if (this->min_double)
+            this->min_double->parentWidget()->setEnabled(false);
     }
 }
 
@@ -894,17 +908,6 @@ void MainWindow::update_catalog()
             }
         }
         rebuild_filters();
-    }
-
-    // Характеристика гарантии для карточек: из свойств категории или умолчание
-    const PropertyDefinition* warranty = &this->warranty;
-    for (const auto& property : this->leaf_properties)
-    {
-        if (property.get_id() == this->warranty.get_id())
-        {
-            warranty = &property;
-            break;
-        }
     }
 
     QString category_name = category->text(0);
@@ -972,7 +975,7 @@ void MainWindow::update_catalog()
     for (const auto& entry : iterate(result))
     {
         const auto& product = entry.get_product();
-        auto* card = new ProductCard(product, *warranty, ui->scroll->widget());
+        auto* card = new ProductCard(product, this->leaf_properties, ui->scroll->widget());
         card->quantity_of = [this](const Product& item) { return cart_quantity(item.get_id()); };
         card->rating_of = [this](int product_id) { return average_rating(this->reviews, product_id); };
         card->refresh_stepper();

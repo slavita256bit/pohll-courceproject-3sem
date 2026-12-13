@@ -10,9 +10,9 @@
 #include <QPushButton>
 #include <QVBoxLayout>
 
-ProductWindow::ProductWindow(const Product& product, const PropertyDefinition& warranty,
+ProductWindow::ProductWindow(const Product& product, const std::vector<PropertyDefinition>& properties,
                              double rating, const std::vector<const Review*>& reviews, QWidget* parent)
-    : QDialog(parent), product(product), warranty(warranty)
+    : QDialog(parent), product(product), properties(properties)
 {
     ui = new Ui::ProductWindow;
     ui->setupUi(this);
@@ -73,13 +73,13 @@ void ProductWindow::fill_content(double rating)
     ui->stockLabel->setObjectName(this->product.get_quantity() > 0 ? "stockLabel" : "mutedLabel");
     ui->stockLabel->setText(stock);
 
-    const auto* value = this->product.get_property_value(this->warranty.get_id());
-    if (value && value->get_type() == PropertyType::Integer)
-        ui->warrantyLabel->setText(tr("Гарантия: %1 мес.")
-            .arg(static_cast<const IntegerPropertyValue&>(*value).get_value()));
-    else
-        ui->warrantyLabel->clear();
-    ui->warrantyLabel->setObjectName("mutedLabel");
+    ui->propertiesLabel->setText(ProductCard::format_properties(this->product, this->properties));
+    ui->propertiesLabel->setWordWrap(true);
+    ui->metadataLabel->setText(tr("Код товара: %1\nКод категории: %2\nСтатус: %3\nПуть к изображению: %4")
+        .arg(this->product.get_id())
+        .arg(this->product.get_category_id())
+        .arg(this->product.is_active() ? tr("активен") : tr("неактивен"))
+        .arg(ProductCard::display_text(this->product.get_image_path())));
 
     ui->descriptionLabel->setText(ProductCard::display_text(this->product.get_description()));
 

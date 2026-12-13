@@ -16,7 +16,7 @@ public:
     virtual ~FilterCondition();
 
     const PropertyDefinition& get_definition() const;        // Характеристика условия
-    virtual FilterCondition* clone() const = 0;              // Полиморфная копия (владение переходит вызывающему)
+    virtual FilterCondition* clone() const = 0;              // Новая копия условия того же типа
     virtual bool matches(const PropertyValue& value) const = 0;  // Проверка значения характеристики
 };
 
@@ -76,7 +76,7 @@ public:
 class ProductFilter
 {
 private:
-    std::map<int, FilterCondition*> conditions;              // Условия по ID характеристики (владение)
+    std::map<int, FilterCondition*> conditions;              // Условия по идентификаторам характеристик
 
 public:
     ProductFilter() = default;
@@ -86,7 +86,7 @@ public:
     ProductFilter(ProductFilter&& other) noexcept;
     ProductFilter& operator=(ProductFilter&& other) noexcept;
 
-    void add_condition(FilterCondition* condition);          // Владение переходит; по тому же ID -- замена
+    void add_condition(FilterCondition* condition);          // Добавление или замена условия
     bool remove_condition(int property_id);                  // Убрать условие по ID характеристики
     bool matches(const Product& product) const;              // Подходит ли товар под все условия
 };
