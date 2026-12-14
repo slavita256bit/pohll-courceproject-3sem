@@ -95,9 +95,17 @@
     vedomost-section[Текстовые документы],
     (register-code[ПЗ], [Пояснительная записка],
       context {
-        // Лист задания исключён из счётчика, три листа А3 учтены выше отдельными строками.
-        let preceding = counter(page).at(query(<app-documents>).first().location()).first() - 1
-        [#(preceding - 3) с.]
+        // Страницы ПЗ — до первого приложения (А): лист задания исключён из
+        // счётчика, приложения А–Г идут после ПЗ и не должны входить в неё.
+        let first-appendix = counter(page).at(query(<app-class-diagram>).first().location()).first()
+        [#(first-appendix - 1) с.]
+      }),
+    ([], [Листинг программы (приложение Г)],
+      context {
+        // Страницы листинга — от приложения Г до ведомости (приложение Д).
+        let from = counter(page).at(query(<app-listing>).first().location()).first()
+        let to = counter(page).at(query(<app-documents>).first().location()).first()
+        [#(to - from) с.]
       }),
   ),
 )

@@ -182,7 +182,7 @@
           "side": "top"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "vars-init",
@@ -196,7 +196,7 @@
           "side": "top"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "init-first",
@@ -210,7 +210,7 @@
           "side": "left"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "first-product-check",
@@ -227,7 +227,7 @@
           "side": "top"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "next-product-check",
@@ -258,7 +258,7 @@
           "side": "top"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "first-condition-check",
@@ -275,7 +275,7 @@
           "side": "top"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "next-condition-check",
@@ -311,14 +311,18 @@
         },
         {
           "x": 15,
-          "y": 307.5
+          "y": 297.5
+        },
+        {
+          "x": 105,
+          "y": 297.5
         },
         {
           "node": "finish",
-          "side": "left"
+          "side": "top"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "condition-add",
@@ -332,7 +336,7 @@
           "side": "left"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "add-next-product",
@@ -349,7 +353,7 @@
           "side": "bottom"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "condition-value",
@@ -363,7 +367,7 @@
           "side": "top"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "value-absent",
@@ -377,7 +381,7 @@
           "side": "top"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "absent-compare",
@@ -391,7 +395,7 @@
           "side": "top"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "compare-matches",
@@ -408,7 +412,7 @@
           "side": "top"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "matches-next-condition",
@@ -422,7 +426,7 @@
           "side": "right"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "absent-missing-check",
@@ -440,7 +444,7 @@
           "side": "top"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "missing-check-matches",

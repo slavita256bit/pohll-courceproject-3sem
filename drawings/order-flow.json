@@ -173,7 +173,7 @@
           "side": "top"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "vars-address",
@@ -187,7 +187,7 @@
           "side": "top"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "address-empty",
@@ -201,7 +201,7 @@
           "side": "top"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "empty-first",
@@ -215,7 +215,7 @@
           "side": "top"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "empty-error",
@@ -229,7 +229,7 @@
           "side": "left"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "first-item-check",
@@ -246,7 +246,7 @@
           "side": "top"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "remaining-stock",
@@ -260,7 +260,7 @@
           "side": "top"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "stock-enough",
@@ -274,7 +274,7 @@
           "side": "top"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "enough-next",
@@ -288,7 +288,7 @@
           "side": "top"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "next-item-check",
@@ -327,7 +327,7 @@
           "side": "left"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "create-decrement",
@@ -341,7 +341,7 @@
           "side": "top"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "decrement-save",
@@ -355,7 +355,7 @@
           "side": "top"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "save-release",
@@ -369,7 +369,7 @@
           "side": "top"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "empty-cart-exit",
@@ -403,14 +403,11 @@
           "junction": "finish-merge"
         },
         {
-          "junction": "exception-exit"
-        },
-        {
           "node": "finish",
           "side": "top"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "enough-missing",
@@ -424,7 +421,7 @@
           "side": "left"
         }
       ],
-      "arrow": false
+      "arrow": true
     },
     {
       "id": "shortage-exit",
@@ -435,10 +432,10 @@
         },
         {
           "x": 135,
-          "y": 300
+          "y": 292.5
         },
         {
-          "junction": "exception-exit"
+          "junction": "finish-merge"
         }
       ],
       "arrow": true
@@ -461,13 +458,6 @@
       "position": {
         "x": 195,
         "y": 292.5
-      }
-    },
-    {
-      "id": "exception-exit",
-      "position": {
-        "x": 195,
-        "y": 300
       }
     }
   ],
