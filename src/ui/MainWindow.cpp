@@ -334,9 +334,10 @@ void MainWindow::load_cart()
         }
         update_cart_badge();
     }
-    catch (const ErrorFile&)
+    catch (const ErrorFile& error)
     {
         this->cart.clear();
+        statusBar()->showMessage(tr("Ошибка чтения корзины: %1").arg(QString::fromUtf8(error.message())), 8000);
     }
 }
 

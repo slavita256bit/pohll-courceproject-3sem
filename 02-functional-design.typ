@@ -55,6 +55,7 @@
 
 Категория и ее свойства сохраняются в одной записи файла `categories.txt`. Структура приведена в таблице @tab-category-structure.
 
+#pagebreak()
 #figure(
   record-grid((1fr, 1fr, 1fr, 0.8fr, 1fr, 1fr, 1fr, 1fr),
     table.cell(colspan: 8)[*Категория*],

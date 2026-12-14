@@ -34,7 +34,27 @@ std::partial_ordering PropertyValue::operator<=>(const PropertyValue& other) con
 PropertyOperand::PropertyOperand() : value(new TextPropertyValue(String())) {}
 
 PropertyOperand::PropertyOperand(const PropertyOperand& other)
-    : value(other.value ? other.value->clone() : nullptr) {}
+{
+    if (!other.value)
+        return;
+
+    const auto& source = other.as_value();
+    switch (source.get_type())
+    {
+        case PropertyType::Text:
+            value = new TextPropertyValue(static_cast<const TextPropertyValue&>(source));
+            break;
+        case PropertyType::Integer:
+            value = new IntegerPropertyValue(static_cast<const IntegerPropertyValue&>(source));
+            break;
+        case PropertyType::Real:
+            value = new RealPropertyValue(static_cast<const RealPropertyValue&>(source));
+            break;
+        case PropertyType::Boolean:
+            value = new BooleanPropertyValue(static_cast<const BooleanPropertyValue&>(source));
+            break;
+    }
+}
 
 PropertyOperand::PropertyOperand(PropertyOperand&& other) noexcept
     : value(std::exchange(other.value, nullptr)) {}
@@ -42,11 +62,8 @@ PropertyOperand::PropertyOperand(PropertyOperand&& other) noexcept
 PropertyOperand& PropertyOperand::operator=(const PropertyOperand& other)
 {
     if (this != &other)
-    {
-        PropertyValue* copy = other.value ? other.value->clone() : nullptr;
-        delete value;
-        value = copy;
-    }
+        *this = PropertyOperand(other);
+
     return *this;
 }
 
@@ -108,28 +125,37 @@ void PropertyOperand::read_binary(std::istream& stream)
 // Запись кода типа и значения характеристики
 void PropertyOperand::write_binary(std::ostream& stream) const
 {
-    input::write_number(stream, static_cast<int>(value->get_type()));
-    value->write_binary(stream);
+    const auto& source = as_value();
+    const auto type = source.get_type();
+    input::write_field(stream, type);
+
+    switch (type)
+    {
+        case PropertyType::Text:
+            input::write_field(stream, static_cast<const TextPropertyValue&>(source).get_value());
+            break;
+        case PropertyType::Integer:
+            input::write_field(stream, static_cast<const IntegerPropertyValue&>(source).get_value());
+            break;
+        case PropertyType::Real:
+            input::write_field(stream, static_cast<const RealPropertyValue&>(source).get_value());
+            break;
+        case PropertyType::Boolean:
+            input::write_field(stream, static_cast<int>(static_cast<const BooleanPropertyValue&>(source).get_value()));
+            break;
+    }
 }
 
 bool PropertyValue::operator==(const PropertyValue& other) const { return (*this <=> other) == 0; }
 
 PropertyType TextPropertyValue::get_type() const { return PropertyType::Text; }
-PropertyValue* TextPropertyValue::clone() const { return new TextPropertyValue(*this); }
-void TextPropertyValue::write_binary(std::ostream& stream) const { input::write_binary(stream, value); }
 const String& TextPropertyValue::get_value() const { return value; }
 
 PropertyType IntegerPropertyValue::get_type() const { return PropertyType::Integer; }
-PropertyValue* IntegerPropertyValue::clone() const { return new IntegerPropertyValue(*this); }
-void IntegerPropertyValue::write_binary(std::ostream& stream) const { input::write_number(stream, value); }
 int IntegerPropertyValue::get_value() const { return value; }
 
 PropertyType RealPropertyValue::get_type() const { return PropertyType::Real; }
-PropertyValue* RealPropertyValue::clone() const { return new RealPropertyValue(*this); }
-void RealPropertyValue::write_binary(std::ostream& stream) const { input::write_number(stream, value); }
 double RealPropertyValue::get_value() const { return value; }
 
 PropertyType BooleanPropertyValue::get_type() const { return PropertyType::Boolean; }
-PropertyValue* BooleanPropertyValue::clone() const { return new BooleanPropertyValue(*this); }
-void BooleanPropertyValue::write_binary(std::ostream& stream) const { input::write_number(stream, value ? 1 : 0); }
 bool BooleanPropertyValue::get_value() const { return value; }

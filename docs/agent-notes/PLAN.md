@@ -175,3 +175,14 @@ The frames and title blocks are in the report. Review the fit again after any ch
 
 - В `AdminWindow.ui` шапка переделана в QHBoxLayout: заголовок слева, кнопка `closeButton` «Закрыть» справа; в конструкторе `AdminWindow.cpp` подключено `connect(ui->closeButton, ..., &AdminWindow::close)`. Проверено скриншотом и клик-тестом (окно закрывается).
 - Демо-каталог (`examples/catalog/SampleCatalog.cpp`, правки студента в CLion): 2 корневые категории (Ноутбуки — 12 товаров, Смартфоны — 6), новые имена картинок. Под них в `assets/products/` добавлены 7 файлов (копии подходящих фото), `ui_test5` обновлён (12 карточек, 6 спинбоксов фильтров, гарантия≥24 → 7), `init_test` (категорий 2). Все 13 тестов зелёные, сборка без предупреждений, smoke=124.
+
+## clone() убран везде: копирование через конструкторы копирования
+
+- `FilterCondition`: виртуальный `clone()` удалён из базы и 4 производных. В `ProductFilter.cpp` — file-local `copy_condition()` со switch по `get_definition().get_type()` и `new XxxFilterCondition(static_cast<const XxxFilterCondition&>(...))` (тот же приём, что в `PropertyOperand` для `PropertyValue`).
+- Бинарный формат и поведение не менялись. `grep clone` по src/examples/typst/diagram пуст.
+- Отчёт: class-descriptions.typ (убраны clone у FilterCondition и производных), drawings/classes.typ (clone/write_binary убраны из боксов). typst компилируется, все 13 тестов зелёные, smoke=124.
+
+## Убраны лишние параметры шаблонов контейнеров в input.h
+
+- `write_field`/`read_field` для `std::map` и `std::set` теперь `template<typename K, typename V>` / `template<typename T>` — без компаратора и аллокатора (в проекте используются только умолчальные; `std::vector` уже был упрощён). Трейты `is_map`/`is_set` оставлены с полным списком параметров — они лишь исключают контейнеры из перегрузки «запись как record».
+- Сборка без предупреждений, все 13 тестов зелёные, typst компилируется, smoke=124.

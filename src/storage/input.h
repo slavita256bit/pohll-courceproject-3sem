@@ -95,8 +95,8 @@ namespace input
         return stream;
     }
 
-    template<typename K, typename V, typename C, typename A>
-    std::ostream& write_field(std::ostream& stream, const std::map<K, V, C, A>& values)
+    template<typename K, typename V>
+    std::ostream& write_field(std::ostream& stream, const std::map<K, V>& values)
     {
         write_number(stream, static_cast<int>(values.size()));
         for (const auto& [key, value] : values)
@@ -107,8 +107,8 @@ namespace input
         return stream;
     }
 
-    template<typename T, typename C, typename A>
-    std::ostream& write_field(std::ostream& stream, const std::set<T, C, A>& values)
+    template<typename T>
+    std::ostream& write_field(std::ostream& stream, const std::set<T>& values)
     {
         write_number(stream, static_cast<int>(values.size()));
         for (const auto& value : values)
@@ -163,8 +163,8 @@ namespace input
         return stream;
     }
 
-    template<typename K, typename V, typename C, typename A>
-    std::istream& read_field(std::istream& stream, std::map<K, V, C, A>& values)
+    template<typename K, typename V>
+    std::istream& read_field(std::istream& stream, std::map<K, V>& values)
     {
         int count = 0;
         read_number(stream, count);
@@ -182,8 +182,8 @@ namespace input
         return stream;
     }
 
-    template<typename T, typename C, typename A>
-    std::istream& read_field(std::istream& stream, std::set<T, C, A>& values)
+    template<typename T>
+    std::istream& read_field(std::istream& stream, std::set<T>& values)
     {
         int count = 0;
         read_number(stream, count);

@@ -106,3 +106,11 @@
 433	4343	1797202983289060543	CMakeFiles/marketplace.dir/src/ui/AdminWindow.cpp.o	9a37e1ca35d787a4
 433	5637	1797202983288741992	CMakeFiles/marketplace.dir/src/ui/MainWindow.cpp.o	47356ecb75773c53
 5637	6074	1797202988491979885	marketplace	43872bef4b5ecd87
+41	59	1797205477158833731	CMakeFiles/marketplace_assets	c57906d134c0316
+41	59	1797205477158833731	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/CMakeFiles/marketplace_assets	c57906d134c0316
+60	122	1797205477177834096	marketplace_autogen/timestamp	f733184fcd3c0673
+60	122	1797205477177834096	marketplace_autogen/mocs_compilation.cpp	f733184fcd3c0673
+60	122	1797205477177834096	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/timestamp	f733184fcd3c0673
+60	122	1797205477177834096	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/marketplace_autogen/mocs_compilation.cpp	f733184fcd3c0673
+122	5135	1797205477239835287	CMakeFiles/marketplace.dir/src/ui/MainWindow.cpp.o	47356ecb75773c53
+5135	5665	1797205482252931617	marketplace	43872bef4b5ecd87

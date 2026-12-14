@@ -13,8 +13,6 @@ public:
     virtual ~PropertyValue();
 
     virtual PropertyType get_type() const = 0;
-    virtual PropertyValue* clone() const = 0;                // Новая копия значения того же типа
-    virtual void write_binary(std::ostream& stream) const = 0;  // Запись значения (тип записывает PropertyOperand)
     std::partial_ordering operator<=>(const PropertyValue& other) const;
     bool operator==(const PropertyValue& other) const;
 };
@@ -28,8 +26,6 @@ private:
 public:
     explicit TextPropertyValue(String value) : value(std::move(value)) {}
     PropertyType get_type() const override;
-    PropertyValue* clone() const override;
-    void write_binary(std::ostream& stream) const override;
     const String& get_value() const;
 };
 
@@ -41,8 +37,6 @@ private:
 public:
     explicit IntegerPropertyValue(int value) : value(value) {}
     PropertyType get_type() const override;
-    PropertyValue* clone() const override;
-    void write_binary(std::ostream& stream) const override;
     int get_value() const;
 };
 
@@ -54,8 +48,6 @@ private:
 public:
     explicit RealPropertyValue(double value) : value(value) {}
     PropertyType get_type() const override;
-    PropertyValue* clone() const override;
-    void write_binary(std::ostream& stream) const override;
     double get_value() const;
 };
 
@@ -67,8 +59,6 @@ private:
 public:
     explicit BooleanPropertyValue(bool value) : value(value) {}
     PropertyType get_type() const override;
-    PropertyValue* clone() const override;
-    void write_binary(std::ostream& stream) const override;
     bool get_value() const;
 };
 

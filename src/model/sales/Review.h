@@ -36,14 +36,10 @@ public:
     void write_binary(std::ostream& stream) const;           // Запись бинарной записи
 
     // Чтение и запись списка отзывов в replies.bin
-    friend void load_reviews(const String& directory,
-        std::vector<Review>& reviews);
-    friend void save_reviews(const String& directory,
-        const std::vector<Review>& reviews);
+    friend void load_reviews(const String& directory, std::vector<Review>& reviews);
+    friend void save_reviews(const String& directory, const std::vector<Review>& reviews);
 
     // Средняя оценка и отзывы заданного товара
-    friend double average_rating(const std::vector<Review>& reviews,
-        int product_id);
-    friend std::vector<const Review*> reviews_of_product(
-        const std::vector<Review>& reviews, int product_id);
+    friend double average_rating(const std::vector<Review>& reviews, int product_id);
+    friend std::vector<const Review*> reviews_of_product( const std::vector<Review>& reviews, int product_id);
 };

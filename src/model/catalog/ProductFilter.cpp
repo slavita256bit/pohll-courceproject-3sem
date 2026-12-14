@@ -10,6 +10,24 @@ namespace
         if (definition.get_type() != type)
             throw InputError(ErrorCode::InvalidField, "Условие не соответствует типу характеристики", definition.get_name());
     }
+
+    // Новая копия условия: тип условия однозначно задаётся типом характеристики,
+    // поэтому копируем конструктором копирования конкретного класса
+    FilterCondition* copy_condition(const FilterCondition& condition)
+    {
+        switch (condition.get_definition().get_type())
+        {
+            case PropertyType::Text:
+                return new TextFilterCondition(static_cast<const TextFilterCondition&>(condition));
+            case PropertyType::Integer:
+                return new IntegerFilterCondition(static_cast<const IntegerFilterCondition&>(condition));
+            case PropertyType::Real:
+                return new RealFilterCondition(static_cast<const RealFilterCondition&>(condition));
+            case PropertyType::Boolean:
+                return new BooleanFilterCondition(static_cast<const BooleanFilterCondition&>(condition));
+        }
+        return nullptr;
+    }
 }
 
 FilterCondition::~FilterCondition() = default;
@@ -54,7 +72,7 @@ ProductFilter::~ProductFilter()
 ProductFilter::ProductFilter(const ProductFilter& other)
 {
     for (const auto& [property_id, condition] : other.conditions)
-        conditions.emplace(property_id, condition->clone());
+        conditions.emplace(property_id, copy_condition(*condition));
 }
 
 ProductFilter& ProductFilter::operator=(const ProductFilter& other)
@@ -126,10 +144,8 @@ bool ProductFilter::matches(const Product& product) const
     return true;
 }
 
-FilterCondition* TextFilterCondition::clone() const { return new TextFilterCondition(*this); }
 bool TextFilterCondition::matches(const PropertyValue& value) const { return value == expected; }
 
-FilterCondition* IntegerFilterCondition::clone() const { return new IntegerFilterCondition(*this); }
 bool IntegerFilterCondition::matches(const PropertyValue& value) const
 {
     if (value.get_type() != PropertyType::Integer)
@@ -139,7 +155,6 @@ bool IntegerFilterCondition::matches(const PropertyValue& value) const
     return minimum <= number && number <= maximum;
 }
 
-FilterCondition* RealFilterCondition::clone() const { return new RealFilterCondition(*this); }
 bool RealFilterCondition::matches(const PropertyValue& value) const
 {
     if (value.get_type() != PropertyType::Real)
@@ -149,5 +164,4 @@ bool RealFilterCondition::matches(const PropertyValue& value) const
     return minimum <= number && number <= maximum;
 }
 
-FilterCondition* BooleanFilterCondition::clone() const { return new BooleanFilterCondition(*this); }
 bool BooleanFilterCondition::matches(const PropertyValue& value) const { return value == expected; }

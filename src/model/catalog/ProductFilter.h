@@ -16,7 +16,6 @@ public:
     virtual ~FilterCondition();
 
     const PropertyDefinition& get_definition() const;        // Характеристика условия
-    virtual FilterCondition* clone() const = 0;              // Новая копия условия того же типа
     virtual bool matches(const PropertyValue& value) const = 0;  // Проверка значения характеристики
 };
 
@@ -28,7 +27,6 @@ private:
 
 public:
     TextFilterCondition(const PropertyDefinition& definition, const String& expected);
-    FilterCondition* clone() const override;
     bool matches(const PropertyValue& value) const override;
 };
 
@@ -41,7 +39,6 @@ private:
 
 public:
     IntegerFilterCondition(const PropertyDefinition& definition, int minimum, int maximum);
-    FilterCondition* clone() const override;
     bool matches(const PropertyValue& value) const override;
 };
 
@@ -54,7 +51,6 @@ private:
 
 public:
     RealFilterCondition(const PropertyDefinition& definition, double minimum, double maximum);
-    FilterCondition* clone() const override;
     bool matches(const PropertyValue& value) const override;
 };
 
@@ -66,7 +62,6 @@ private:
 
 public:
     BooleanFilterCondition(const PropertyDefinition& definition, bool expected);
-    FilterCondition* clone() const override;
     bool matches(const PropertyValue& value) const override;
 };
 
@@ -81,7 +76,7 @@ private:
 public:
     ProductFilter() = default;
     ~ProductFilter();
-    ProductFilter(const ProductFilter& other);               // Глубокая копия через clone
+    ProductFilter(const ProductFilter& other);               // Глубокая копия конструкторами копирования условий
     ProductFilter& operator=(const ProductFilter& other);
     ProductFilter(ProductFilter&& other) noexcept;
     ProductFilter& operator=(ProductFilter&& other) noexcept;
