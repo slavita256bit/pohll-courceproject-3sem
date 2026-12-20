@@ -93,19 +93,10 @@
     ([], [CategoryProducts::filter()], []),
     ([], [], []),
     vedomost-section[Текстовые документы],
+    // Как в отчёте по практике: одна строка ПЗ с общим числом страниц записки,
+    // включая приложения и саму ведомость. Лист задания исключён из нумерации,
+    // поэтому итог -- значение счётчика на последней странице.
     (register-code[ПЗ], [Пояснительная записка],
-      context {
-        // Страницы ПЗ — до первого приложения (А): лист задания исключён из
-        // счётчика, приложения А–Г идут после ПЗ и не должны входить в неё.
-        let first-appendix = counter(page).at(query(<app-class-diagram>).first().location()).first()
-        [#(first-appendix - 1) с.]
-      }),
-    ([], [Листинг программы (приложение Г)],
-      context {
-        // Страницы листинга — от приложения Г до ведомости (приложение Д).
-        let from = counter(page).at(query(<app-listing>).first().location()).first()
-        let to = counter(page).at(query(<app-documents>).first().location()).first()
-        [#(to - from) с.]
-      }),
+      context [#counter(page).final().first() с.]),
   ),
 )
