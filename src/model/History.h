@@ -89,9 +89,7 @@ public:
 
 template<typename T>
 RecordChange<T>::RecordChange(T record, T previous, bool had_previous, int category_id)
-    : record(std::move(record)), previous(std::move(previous)), had_previous(had_previous), category_id(category_id)
-{
-}
+    : record(std::move(record)), previous(std::move(previous)), had_previous(had_previous), category_id(category_id) {}
 
 template<typename T>
 Change::Target RecordChange<T>::target() const { return target_of(record); }

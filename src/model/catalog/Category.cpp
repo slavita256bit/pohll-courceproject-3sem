@@ -1,4 +1,6 @@
 #include "Category.h"
+#include "../validation.h"
+#include "../../errors/InputError.h"
 #include "../../storage/input.h"
 #include <algorithm>
 
@@ -35,24 +37,45 @@ void Category::collect_properties(const std::vector<Category>& categories,
 // Чтение текстовой записи: id родитель название список_свойств
 std::istream& operator>>(std::istream& stream, Category& category)
 {
-    stream >> category.id >> category.parent_id;
-    stream >> category.name;
-    input::read_text_list(stream, category.properties);
+    int count = 0;
+    stream >> input::Slot{category.id, ID_SLOT_WIDTH}
+           >> input::Slot{category.parent_id, ID_SLOT_WIDTH}
+           >> input::Slot{category.name, CATEGORY_NAME_SLOT_WIDTH}
+           >> input::Slot{count, PROPERTY_COUNT_SLOT_WIDTH};
+    category.properties.clear();
+    for (int i = 0; i < count && stream; i++)
+    {
+        PropertyDefinition property;
+        stream >> property;
+        if (stream)
+            category.properties.push_back(std::move(property));
+    }
     return stream;
 }
 
 // Запись текстовой записи
 std::ostream& operator<<(std::ostream& stream, const Category& category)
 {
-    stream << category.id << ' ' << category.parent_id << ' ';
-    stream << category.name;
-    stream << ' ';
-    input::write_text_list(stream, category.properties);
+    int count = static_cast<int>(category.properties.size());
+    stream << input::Slot{category.id, ID_SLOT_WIDTH}
+           << input::Slot{category.parent_id, ID_SLOT_WIDTH}
+           << input::Slot{category.name, CATEGORY_NAME_SLOT_WIDTH}
+           << input::Slot{count, PROPERTY_COUNT_SLOT_WIDTH};
+    for (const auto& property : category.properties)
+        stream << property;
     return stream;
 }
 
 int Category::get_id() const { return id; }
+
 int Category::get_parent_id() const { return parent_id; }
+
 const String& Category::get_name() const { return name; }
+
 const std::vector<PropertyDefinition>& Category::get_properties() const { return properties; }
-void Category::add_property(const PropertyDefinition& property) { properties.push_back(property); }
+void Category::add_property(const PropertyDefinition& property)
+{
+    validation::check_int(static_cast<int>(properties.size()), 0, MAX_CATEGORY_PROPERTIES - 1,
+                          String("число свойств"));
+    properties.push_back(property);
+}

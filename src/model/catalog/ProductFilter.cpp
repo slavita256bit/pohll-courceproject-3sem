@@ -2,7 +2,7 @@
 #include "Product.h"
 #include "../../errors/InputError.h"
 
-namespace
+namespace product_filter_helpers
 {
     // Проверка типа характеристики в условии
     void check_condition_type(const PropertyDefinition& definition, PropertyType type)
@@ -31,18 +31,19 @@ namespace
 }
 
 FilterCondition::~FilterCondition() = default;
+
 const PropertyDefinition& FilterCondition::get_definition() const { return definition; }
 
 TextFilterCondition::TextFilterCondition(const PropertyDefinition& definition, const String& expected)
     : FilterCondition(definition), expected(TextPropertyValue(expected))
 {
-    check_condition_type(definition, PropertyType::Text);
+    product_filter_helpers::check_condition_type(definition, PropertyType::Text);
 }
 
 IntegerFilterCondition::IntegerFilterCondition(const PropertyDefinition& definition, int minimum, int maximum)
     : FilterCondition(definition), minimum(minimum), maximum(maximum)
 {
-    check_condition_type(definition, PropertyType::Integer);
+    product_filter_helpers::check_condition_type(definition, PropertyType::Integer);
     if (this->minimum > this->maximum)
         throw InputError(ErrorCode::ValueOutOfRange, "Минимум больше максимума", definition.get_name());
 }
@@ -50,7 +51,7 @@ IntegerFilterCondition::IntegerFilterCondition(const PropertyDefinition& definit
 RealFilterCondition::RealFilterCondition(const PropertyDefinition& definition, double minimum, double maximum)
     : FilterCondition(definition), minimum(minimum), maximum(maximum)
 {
-    check_condition_type(definition, PropertyType::Real);
+    product_filter_helpers::check_condition_type(definition, PropertyType::Real);
     if (this->minimum > this->maximum)
         throw InputError(ErrorCode::ValueOutOfRange, "Минимум больше максимума", definition.get_name());
 }
@@ -58,7 +59,7 @@ RealFilterCondition::RealFilterCondition(const PropertyDefinition& definition, d
 BooleanFilterCondition::BooleanFilterCondition(const PropertyDefinition& definition, bool expected)
     : FilterCondition(definition), expected(expected)
 {
-    check_condition_type(definition, PropertyType::Boolean);
+    product_filter_helpers::check_condition_type(definition, PropertyType::Boolean);
 }
 
 // При уничтожении фильтра удаляются все его условия
@@ -72,7 +73,7 @@ ProductFilter::~ProductFilter()
 ProductFilter::ProductFilter(const ProductFilter& other)
 {
     for (const auto& [property_id, condition] : other.conditions)
-        conditions.emplace(property_id, copy_condition(*condition));
+        conditions.emplace(property_id, product_filter_helpers::copy_condition(*condition));
 }
 
 ProductFilter& ProductFilter::operator=(const ProductFilter& other)

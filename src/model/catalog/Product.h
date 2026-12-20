@@ -4,6 +4,7 @@
 #include <istream>
 #include <map>
 #include <ostream>
+#include <utility>
 
 class Product
 {
@@ -21,10 +22,10 @@ private:
 
 public:
     Product() = default;
-    Product(int id, int category_id, const String& name, const String& description,
-            int price, int quantity, const String& brand, const String& image_path = String())
-        : id(id), category_id(category_id), name(name), description(description),
-          price(price), quantity(quantity), brand(brand), image_path(image_path) {}
+    Product(int id, int category_id, String name, String description,
+            int price, int quantity, String brand, String image_path = String())
+        : id(id), category_id(category_id), name(std::move(name)), description(std::move(description)),
+          price(price), quantity(quantity), brand(std::move(brand)), image_path(std::move(image_path)) {}
 
     int get_id() const;
     void set_id(int value);                               // Идентификатор (новый назначается моделью при добавлении)

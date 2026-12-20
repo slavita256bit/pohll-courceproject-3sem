@@ -20,20 +20,16 @@ std::vector<T> BinaryFile<T>::load() const
     return records;
 }
 
-// Сохранение списка записей: запись во временный файл и замена целевого
+// Сохранение списка записей напрямую в целевой файл
 template<typename T>
 void BinaryFile<T>::save(const std::vector<T>& records) const
 {
-    const String temp = this->get_path() + ".tmp";
+    auto stream = open(this->get_path(), std::ios::out | std::ios::trunc | std::ios::binary);
+    for (const auto& record : records)
     {
-        auto stream = open(temp, std::ios::out | std::ios::trunc | std::ios::binary);
-        for (const auto& record : records)
-        {
-            record.write_binary(stream);
-            if (stream.fail())
-                throw ErrorFile(ErrorCode::FileWrite, "Ошибка записи бинарной записи");
-        }
-        finish_write(stream);
+        record.write_binary(stream);
+        if (stream.fail())
+            throw ErrorFile(ErrorCode::FileWrite, "Ошибка записи бинарной записи");
     }
-    replace(temp, this->get_path());
+    finish_write(stream);
 }

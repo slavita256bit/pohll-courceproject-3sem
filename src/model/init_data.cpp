@@ -9,7 +9,7 @@
 #include <filesystem>
 #include <vector>
 
-namespace
+namespace init_data_helpers
 {
     bool file_exists(const String& path)
     {
@@ -22,22 +22,22 @@ void initialize_data(const String& directory)
 {
     File::create_directories(directory);
 
-    if (!file_exists(directory + "/users.txt"))
+    if (!init_data_helpers::file_exists(directory + "/users.txt"))
     {
         std::vector<User> users;
-        users.push_back(User(next_user_id(users), String("admin"), String("admin"),
-                            Role::Administrator));
+        users.emplace_back(next_user_id(users), String("admin"), String("admin"),
+                           Role::Administrator);
         save_users(directory, users);
     }
 
-    if (!file_exists(directory + "/categories.txt"))
+    if (!init_data_helpers::file_exists(directory + "/categories.txt"))
     {
         Catalog catalog;
         build_sample_catalog(catalog);
         catalog.save(directory);
     }
 
-    if (!file_exists(directory + "/replies.bin"))
+    if (!init_data_helpers::file_exists(directory + "/replies.bin"))
         save_reviews(directory, std::vector<Review>{});
 
     const String orders_dir = directory + "/orders";
@@ -45,6 +45,6 @@ void initialize_data(const String& directory)
     if (!std::filesystem::is_directory(std::filesystem::path(orders_dir.begin(), orders_dir.end()), error))
         File::create_directories(orders_dir);
 
-    if (!file_exists(directory + "/carts.txt"))
+    if (!init_data_helpers::file_exists(directory + "/carts.txt"))
         TextFile<CartItem>(directory + "/carts.txt").save(std::vector<CartItem>{});
 }

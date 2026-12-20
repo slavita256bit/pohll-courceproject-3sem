@@ -1,32 +1,31 @@
 #include "User.h"
+#include "../validation.h"
 #include "../../errors/ContainerError.h"
 #include "../../errors/ErrorFile.h"
 #include "../../storage/TextFile.h"
 #include "../../storage/input.h"
 #include <algorithm>
+#include <utility>
 
 // Полный конструктор профиля
 User::User(int id, const String& login, const String& password, Role role,
-           const String& phone, const String& address)
-    : Account(id, login, password, role), phone(phone), address(address) {}
+           String phone, String address)
+    : Account(id, login, password, role), phone(std::move(phone)), address(std::move(address)) {}
 
 // Чтение текстовой записи: базовые поля аккаунта, затем профиль
 std::istream& operator>>(std::istream& stream, User& user)
 {
-    stream >> static_cast<Account&>(user);
-    stream >> user.phone;
-    stream >> user.address;
-    return stream;
+    return stream >> static_cast<Account&>(user)
+                  >> input::Slot{user.phone, TEXT_SLOT_WIDTH}
+                  >> input::Slot{user.address, TEXT_SLOT_WIDTH};
 }
 
 // Запись текстовой записи
 std::ostream& operator<<(std::ostream& stream, const User& user)
 {
-    stream << static_cast<const Account&>(user) << ' ';
-    stream << user.phone;
-    stream << ' ';
-    stream << user.address;
-    return stream;
+    return stream << static_cast<const Account&>(user)
+                  << input::Slot{user.phone, TEXT_SLOT_WIDTH}
+                  << input::Slot{user.address, TEXT_SLOT_WIDTH};
 }
 
 // Загрузка аккаунтов из users.txt в список (отсутствующий файл -- пустой список)
@@ -48,6 +47,7 @@ void load_users(const String& directory, std::vector<User>& users)
     bool migrated = false;
     for (auto& user : users)
     {
+        validation::check_int(user.get_id(), 1, MAX_TEXT_ID, String("идентификатор аккаунта"));
         const int role = static_cast<int>(user.get_role());
         if (role < static_cast<int>(Role::Buyer) || role > static_cast<int>(Role::Administrator))
             throw ErrorFile(ErrorCode::FileRead, "Недопустимая роль аккаунта");
@@ -124,10 +124,13 @@ int next_user_id(const std::vector<User>& users)
     int max_id = 0;
     for (const auto& user : users)
         max_id = std::max(max_id, user.get_id());
+    validation::check_int(max_id, 0, MAX_TEXT_ID - 1, String("идентификатор аккаунта"));
     return max_id + 1;
 }
 
 // Сохранение аккаунтов в users.txt
 void save_users(const String& directory, const std::vector<User>& users) { TextFile<User>(directory + "/users.txt").save(users); }
+
 const String& User::get_phone() const { return phone; }
+
 const String& User::get_address() const { return address; }

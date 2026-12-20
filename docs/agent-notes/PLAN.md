@@ -1,5 +1,12 @@
 # Course project plan
 
+## Current file-I/O status
+
+- Implemented and approved: contiguous fixed-width UTF-8 slots with no file header, top-level record counter, tabs, delimiters, or extra columns. Widths in code points: IDs 6, category name 24, other text 80, property count 2, type/required flags 1, cart quantity 10. Numeric slots are right-aligned; text slots are left-aligned and space-padded. `input::Slot<T>` uses `>>`/`<<` and `std::format`; `readline` and `setw` are not used. `TextFile<T>` and `BinaryFile<T>` remain templates, and tree traversal remains `std::generator`.
+- `.lock` and `.tmp` are removed. Saving is direct to the target file; only one application instance is supported, and a failed direct write can lose the previous contents. `FileLock.h`, `FileLock.cpp`, and the existing `data/.lock` were deleted with explicit permission.
+- Working text data was migrated; binary files remained byte-identical. Backup: `/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/build/Desktop-Debug/data-backup-before-slots`. Final verification passed: CMake build; `SLOT TEST OK`; independent `MIGRATION SCRIPT OK`; two `MIGRATION CXX OK` round-trips with 9 categories, 1 user, 1 cart item, and 42 products; isolated `sample-catalog` generation; offscreen smoke until the expected timeout after data initialization; and no new `.lock`/`.tmp` files. `build-report.py` compiled the 107-page PDF, and the affected pages were checked as text and images. Scoped `git diff --check` and JSON validation passed; intentional slot padding in the three migrated text files and the binary PDF were excluded from the whitespace check.
+- Older entries below, including `FileLock`, `File::replace`, and concurrent-access proposals, are retained as history and are superseded by this section.
+
 ## Qt application
 
 - [x] Review the assignment, Typst chapters 1–3, data notes, and both `lab7` at `13e51a8` and its worktree edits. The lab selects the type before showing field-specific actions, uses typed owning trees and generator traversal, and separates filters and file handling from the entry point. The marketplace retains its own comparator-enabled tree and typed property conditions.

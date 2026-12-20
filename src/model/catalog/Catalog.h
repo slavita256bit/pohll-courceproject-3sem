@@ -18,9 +18,9 @@ private:
     void validate_category(const Category& category, bool is_new) const;  // Проверка категории
 
 public:
-    void set_history(History* stack);                        // Единый стек отмены (nullptr -- без записи)
+    void set_history(History* stack);                             // Единый стек отмены (nullptr -- без записи)
 
-    const std::vector<Category>& get_categories() const;    // Все категории
+    const std::vector<Category>& get_categories() const;          // Все категории
     const std::map<int, CategoryProducts>& get_products() const;  // Товары по ID конечной категории
     std::vector<Category>& get_categories();
     std::map<int, CategoryProducts>& get_products();

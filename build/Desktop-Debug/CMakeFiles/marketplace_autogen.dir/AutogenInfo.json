@@ -638,12 +638,6 @@
 			null
 		],
 		[
-			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/storage/FileLock.h",
-			"MU",
-			"F2ESZRYZMC/moc_FileLock.cpp",
-			null
-		],
-		[
 			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/storage/TextFile.h",
 			"MU",
 			"F2ESZRYZMC/moc_TextFile.cpp",
@@ -908,11 +902,6 @@
 		],
 		[
 			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/storage/File.cpp",
-			"MU",
-			null
-		],
-		[
-			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/storage/FileLock.cpp",
 			"MU",
 			null
 		],

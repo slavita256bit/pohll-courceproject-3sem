@@ -8,41 +8,41 @@
 #include <vector>
 
 #define MAX_TEXT_BYTES 4096
+#define ID_SLOT_WIDTH 6
+#define CATEGORY_NAME_SLOT_WIDTH 24
+#define TEXT_SLOT_WIDTH MAX_LENGTH
+#define PROPERTY_COUNT_SLOT_WIDTH 2
+#define FLAG_SLOT_WIDTH 1
+#define QUANTITY_SLOT_WIDTH 10
 
 // Общий ввод/вывод: текстовые/бинарные примитивы и универсальные поля записей.
-// Проверки потока -- здесь и в слое File; в кодеках записей их нет.
+// Потоковые ошибки -- здесь и в слое File; доменные проверки -- в модели.
 namespace input
 {
-    // Текстовый список записей с operator<<
+    // Поле фиксированной ширины для потокового ввода и вывода
     template<typename T>
-    std::ostream& write_text_list(std::ostream& stream, const std::vector<T>& values)
+    struct Slot
     {
-        stream << values.size();
-        for (const auto& value : values)
-            stream << ' ' << value;
-        return stream;
+        T& value;
+        int width;
+    };
+
+    std::istream& read_slot(std::istream& stream, int& value, int width);
+    std::istream& read_slot(std::istream& stream, String& value, int width);
+    std::ostream& write_slot(std::ostream& stream, int value, int width);
+    std::ostream& write_slot(std::ostream& stream, const String& value, int width);
+
+    template<typename T>
+    std::istream& operator>>(std::istream& stream, Slot<T> slot)
+    {
+        static_assert(!std::is_const_v<T>);
+        return read_slot(stream, slot.value, slot.width);
     }
 
     template<typename T>
-    std::istream& read_text_list(std::istream& stream, std::vector<T>& values)
+    std::ostream& operator<<(std::ostream& stream, Slot<T> slot)
     {
-        int count = 0;
-        stream >> count;
-        if (!stream.fail() && count < 0)
-            stream.setstate(std::ios::failbit);
-        values.clear();
-        for (int i = 0; i < count && stream; i++)
-        {
-            if (stream.peek() != ' ')                       // разделитель полей -- один пробел
-            {
-                stream.setstate(std::ios::failbit);
-                break;
-            }
-            T value{};
-            stream >> value;
-            values.push_back(std::move(value));
-        }
-        return stream;
+        return write_slot(stream, slot.value, slot.width);
     }
 
     // Бинарная запись числа

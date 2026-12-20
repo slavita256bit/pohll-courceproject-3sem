@@ -2,6 +2,7 @@
 #include "FilterSettings.h"
 #include "PropertyValue.h"
 #include <map>
+#include <utility>
 
 class Product;
 
@@ -12,7 +13,7 @@ protected:
     PropertyDefinition definition;                           // Характеристика условия
 
 public:
-    explicit FilterCondition(const PropertyDefinition& definition) : definition(definition) {}
+    explicit FilterCondition(PropertyDefinition definition) : definition(std::move(definition)) {}
     virtual ~FilterCondition();
 
     const PropertyDefinition& get_definition() const;        // Характеристика условия

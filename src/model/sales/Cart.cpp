@@ -1,4 +1,6 @@
 #include "Cart.h"
+#include "../validation.h"
+#include "../../storage/input.h"
 
 int Cart::quantity_of(int product_id) const
 {
@@ -66,14 +68,37 @@ void Cart::remove_product(int product_id)
 }
 
 // Чтение текстовой записи позиции корзины
-std::istream& operator>>(std::istream& stream, CartItem& item) { return stream >> item.buyer_id >> item.product_id >> item.quantity; }
+std::istream& operator>>(std::istream& stream, CartItem& item)
+{
+    stream >> input::Slot{item.buyer_id, ID_SLOT_WIDTH}
+           >> input::Slot{item.product_id, ID_SLOT_WIDTH}
+           >> input::Slot{item.quantity, QUANTITY_SLOT_WIDTH};
+    if (stream)
+    {
+        validation::check_int(item.buyer_id, 1, MAX_TEXT_ID, String("идентификатор покупателя"));
+        validation::check_int(item.product_id, 1, MAX_TEXT_ID, String("идентификатор товара"));
+        validation::check_quantity(item.quantity);
+    }
+    return stream;
+}
 // Запись текстовой записи позиции корзины
-std::ostream& operator<<(std::ostream& stream, const CartItem& item) { return stream << item.buyer_id << ' ' << item.product_id << ' ' << item.quantity; }
+std::ostream& operator<<(std::ostream& stream, const CartItem& item)
+{
+    validation::check_int(item.buyer_id, 1, MAX_TEXT_ID, String("идентификатор покупателя"));
+    validation::check_int(item.product_id, 1, MAX_TEXT_ID, String("идентификатор товара"));
+    validation::check_quantity(item.quantity);
+    return stream << input::Slot{item.buyer_id, ID_SLOT_WIDTH}
+                  << input::Slot{item.product_id, ID_SLOT_WIDTH}
+                  << input::Slot{item.quantity, QUANTITY_SLOT_WIDTH};
+}
 
 int CartItem::get_buyer_id() const { return buyer_id; }
+
 int CartItem::get_product_id() const { return product_id; }
+
 int CartItem::get_quantity() const { return quantity; }
 
 int Cart::get_buyer_id() const { return buyer_id; }
+
 const std::vector<CartItem>& Cart::get_items() const { return items; }
 void Cart::clear() { items.clear(); }

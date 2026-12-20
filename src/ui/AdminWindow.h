@@ -1,7 +1,6 @@
 #pragma once
 #include "../model/accounts/User.h"
 #include <QMainWindow>
-#include <functional>
 #include <vector>
 
 class Catalog;
@@ -15,16 +14,13 @@ class QTableWidget;
 
 namespace Ui { class AdminWindow; }
 
-// Действие под блокировкой lock-файла данных (несколько экземпляров приложения)
-using LockedAction = std::function<void(const std::function<void()>&)>;
-
 class AdminWindow : public QMainWindow
 {
     Q_OBJECT
 public:
-    explicit AdminWindow(const User& current_user, Catalog& catalog, std::vector<Review>& reviews,
+    explicit AdminWindow(User current_user, Catalog& catalog, std::vector<Review>& reviews,
                          std::vector<Order>& orders, std::vector<User>& users, History& history,
-                         const String& data_dir, LockedAction run_locked, QWidget* parent = nullptr);
+                         String data_dir, QWidget* parent = nullptr);
     ~AdminWindow() override;
 
     void refresh();                                          // Обновление всех таблиц
@@ -45,13 +41,12 @@ private:
     std::vector<User>& users;
     History& history;
     String data_dir;                                         // Каталог данных приложения
-    LockedAction run_locked;                                 // Выполнение операции под блокировкой данных
 
     int selected_id(QTableWidget* table) const;              // ID выбранной строки таблицы (0 -- нет выбора)
     void show_error(const QString& message) const;           // Сообщение в статусную строку
     void show_error(const Error& error) const;               // Ошибка модели в статусную строку
 
-    void add_product();                                      // Добавление/изменение/удаление товара одной операцией под lock
+    void add_product();                                      // Добавление товара одной операцией
     void add_category();                                     // Добавление/изменение категории
     void reply_to_review();                                  // Ответ на отзыв
     void confirm_order();                                    // Подтверждение заказа

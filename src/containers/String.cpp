@@ -178,38 +178,21 @@ bool operator<(const String& a, const String& b)
     return std::ranges::lexicographical_compare(a, b);
 }
 
-// Ввод текстовой колонки фиксированной ширины: пропуск одного разделителя-пробела,
-// затем ровно MAX_LENGTH байт; пробелы справа отбрасываются (пустое поле -- одни пробелы)
+// Ввод строки без пробелов; файловые поля читаются через input::Slot
 std::istream& operator>>(std::istream& stream, String& s)
 {
-    stream.ignore(1);                                    // разделитель перед полем
-    char buffer[MAX_LENGTH];
-    stream.read(buffer, MAX_LENGTH);
-    if (stream.gcount() != MAX_LENGTH)
-    {
-        stream.setstate(std::ios::failbit);
-        return stream;
-    }
-
-    int length = MAX_LENGTH;
-    while (length > 0 && buffer[length - 1] == ' ')
-        length--;
-    String value(length);
-    if (length > 0)
-        std::copy_n(buffer, length, value.begin());
-    s = std::move(value);
+    char buffer[MAX_LENGTH * 4 + 1]{};
+    stream >> buffer;
+    if (stream)
+        s = String(buffer);
     return stream;
 }
 
-// Вывод текстовой колонки фиксированной ширины MAX_LENGTH байт (как в лабе табличка:
-// колонка дополняется пробелами, длиннее -- усекается; разделитель полей -- один пробел)
+// Вывод строки без дополнения; выравнивание файловых полей -- в input::Slot
 std::ostream& operator<<(std::ostream& stream, const String& s)
 {
-    const int length = std::min(s.byte_length, MAX_LENGTH);
-    if (length > 0)
-        stream.write(s.data, length);
-    for (int i = length; i < MAX_LENGTH; i++)
-        stream << ' ';
+    if (s.byte_length > 0)
+        stream.write(s.data, s.byte_length);
     return stream;
 }
 

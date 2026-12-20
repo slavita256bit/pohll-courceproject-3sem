@@ -136,5 +136,6 @@ QString ProductCard::format_properties(const Product& product, const std::vector
 
 // Преобразование строки модели для вывода в Qt
 QString ProductCard::display_text(const String& text) { return to_qt(text); }
+
 const Product& ProductCard::get_product() const { return product; }
 ProductCard::~ProductCard() { delete ui; }

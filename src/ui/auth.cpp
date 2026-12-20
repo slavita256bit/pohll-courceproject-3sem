@@ -1,6 +1,5 @@
 #include "auth.h"
 #include "../errors/Error.h"
-#include "../storage/FileLock.h"
 
 // Модальный вход или регистрация: приложение не используется без успешного входа.
 // false -- пользователь закрыл диалог. Новый аккаунт регистрируется покупателем,
@@ -17,10 +16,8 @@ bool authenticate(std::vector<User>& users, User& current, QWidget* parent)
         {
             try
             {
-                // Регистрация одной операцией под блокировкой: свежее чтение users.txt,
-                // добавление аккаунта и сохранение -- чужие регистрации не затираются
+                // Регистрация: свежее чтение users.txt, добавление аккаунта и сохранение
                 const String directory = app_data_directory();
-                FileLock lock(directory + "/.lock");
                 std::vector<User> fresh;
                 load_users(directory, fresh);
                 users = fresh;

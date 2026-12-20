@@ -3,7 +3,7 @@
 
 PropertyValue::~PropertyValue() = default;
 
-namespace
+namespace property_value_helpers
 {
 template<class T>
 std::partial_ordering compare(const PropertyValue& left, const PropertyValue& right)
@@ -22,10 +22,10 @@ std::partial_ordering PropertyValue::operator<=>(const PropertyValue& other) con
 
     switch (get_type())
     {
-        case PropertyType::Text: return compare<TextPropertyValue>(*this, other);
-        case PropertyType::Integer: return compare<IntegerPropertyValue>(*this, other);
-        case PropertyType::Real: return compare<RealPropertyValue>(*this, other);
-        case PropertyType::Boolean: return compare<BooleanPropertyValue>(*this, other);
+        case PropertyType::Text: return property_value_helpers::compare<TextPropertyValue>(*this, other);
+        case PropertyType::Integer: return property_value_helpers::compare<IntegerPropertyValue>(*this, other);
+        case PropertyType::Real: return property_value_helpers::compare<RealPropertyValue>(*this, other);
+        case PropertyType::Boolean: return property_value_helpers::compare<BooleanPropertyValue>(*this, other);
     }
     return std::partial_ordering::unordered;
 }
@@ -149,13 +149,17 @@ void PropertyOperand::write_binary(std::ostream& stream) const
 bool PropertyValue::operator==(const PropertyValue& other) const { return (*this <=> other) == 0; }
 
 PropertyType TextPropertyValue::get_type() const { return PropertyType::Text; }
+
 const String& TextPropertyValue::get_value() const { return value; }
 
 PropertyType IntegerPropertyValue::get_type() const { return PropertyType::Integer; }
+
 int IntegerPropertyValue::get_value() const { return value; }
 
 PropertyType RealPropertyValue::get_type() const { return PropertyType::Real; }
+
 double RealPropertyValue::get_value() const { return value; }
 
 PropertyType BooleanPropertyValue::get_type() const { return PropertyType::Boolean; }
+
 bool BooleanPropertyValue::get_value() const { return value; }

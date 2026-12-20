@@ -18,6 +18,7 @@
 #include <QPushButton>
 #include <QTableWidget>
 #include <QTableWidgetItem>
+#include <utility>
 
 // Строка таблицы: ID в UserRole первой ячейки, далее текстовые ячейки
 static void insert_row(QTableWidget* table, int row, int id, const std::vector<QString>& cells)
@@ -30,11 +31,11 @@ static void insert_row(QTableWidget* table, int row, int id, const std::vector<Q
         table->setItem(row, column + 1, new QTableWidgetItem(cells[column]));
 }
 
-AdminWindow::AdminWindow(const User& current_user, Catalog& catalog, std::vector<Review>& reviews,
+AdminWindow::AdminWindow(User current_user, Catalog& catalog, std::vector<Review>& reviews,
                          std::vector<Order>& orders, std::vector<User>& users, History& history,
-                         const String& data_dir, LockedAction run_locked, QWidget* parent)
-    : QMainWindow(parent), current_user(current_user), catalog(catalog), reviews(reviews),
-      orders(orders), users(users), history(history), data_dir(data_dir), run_locked(std::move(run_locked))
+                         String data_dir, QWidget* parent)
+    : QMainWindow(parent), current_user(std::move(current_user)), catalog(catalog), reviews(reviews),
+      orders(orders), users(users), history(history), data_dir(std::move(data_dir))
 {
     ui = new Ui::AdminWindow;
     ui->setupUi(this);
@@ -76,7 +77,7 @@ AdminWindow::AdminWindow(const User& current_user, Catalog& catalog, std::vector
     refresh();
 }
 
-// Добавление товара: диалог, затем одна операция под блокировкой данных
+// Добавление товара: диалог, затем загрузка каталога и одна операция сохранения
 void AdminWindow::add_product()
 {
     ProductDialog dialog(this->catalog, nullptr, this);
@@ -84,14 +85,12 @@ void AdminWindow::add_product()
         return;
     try
     {
-        this->run_locked([this, product = dialog.product()]() mutable
-        {
-            this->catalog.load(this->data_dir);
-            // Новый ID выдаётся после загрузки под блокировкой, а не из открытой формы
-            product.set_id(this->catalog.next_product_id());
-            Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).add_product(product);
-            this->catalog.save(this->data_dir);
-        });
+        Product product = dialog.product();
+        this->catalog.load(this->data_dir);
+        // Новый ID выдаётся после загрузки данных, а не из открытой формы
+        product.set_id(this->catalog.next_product_id());
+        Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).add_product(product);
+        this->catalog.save(this->data_dir);
         emit catalog_changed();
         refresh_products_table();
         statusBar()->showMessage(tr("Товар добавлен."), 5000);
@@ -114,12 +113,10 @@ void AdminWindow::edit_product()
         return;
     try
     {
-        this->run_locked([this, product = dialog.product()]()
-        {
-            this->catalog.load(this->data_dir);
-            Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).edit_product(product);
-            this->catalog.save(this->data_dir);
-        });
+        Product product = dialog.product();
+        this->catalog.load(this->data_dir);
+        Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).edit_product(product);
+        this->catalog.save(this->data_dir);
         emit catalog_changed();
         refresh_products_table();
         statusBar()->showMessage(tr("Товар изменён."), 5000);
@@ -138,12 +135,9 @@ void AdminWindow::remove_product()
     }
     try
     {
-        this->run_locked([this, product_id]()
-        {
-            this->catalog.load(this->data_dir);
-            Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).remove_product(product_id);
-            this->catalog.save(this->data_dir);
-        });
+        this->catalog.load(this->data_dir);
+        Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).remove_product(product_id);
+        this->catalog.save(this->data_dir);
         emit catalog_changed();
         refresh_products_table();
         statusBar()->showMessage(tr("Товар удалён."), 5000);
@@ -159,12 +153,10 @@ void AdminWindow::add_category()
         return;
     try
     {
-        this->run_locked([this, category = dialog.category()]()
-        {
-            this->catalog.load(this->data_dir);
-            Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).add_category(category);
-            this->catalog.save(this->data_dir);
-        });
+        Category category = dialog.category();
+        this->catalog.load(this->data_dir);
+        Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).add_category(category);
+        this->catalog.save(this->data_dir);
         emit catalog_changed();
         refresh_categories_table();
         statusBar()->showMessage(tr("Категория добавлена."), 5000);
@@ -195,12 +187,10 @@ void AdminWindow::edit_category()
         return;
     try
     {
-        this->run_locked([this, category = dialog.category()]()
-        {
-            this->catalog.load(this->data_dir);
-            Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).edit_category(category);
-            this->catalog.save(this->data_dir);
-        });
+        Category category = dialog.category();
+        this->catalog.load(this->data_dir);
+        Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).edit_category(category);
+        this->catalog.save(this->data_dir);
         emit catalog_changed();
         refresh_categories_table();
         statusBar()->showMessage(tr("Категория изменена."), 5000);
@@ -224,13 +214,11 @@ void AdminWindow::reply_to_review()
         return;
     try
     {
-        this->run_locked([this, review_id, reply = to_model(text.trimmed())]()
-        {
-            load_reviews(this->data_dir, this->reviews);       // свежие отзывы с диска
-            Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history)
-                .reply_to_review(review_id, reply);
-            save_reviews(this->data_dir, this->reviews);
-        });
+        String reply = to_model(text.trimmed());
+        load_reviews(this->data_dir, this->reviews);       // свежие отзывы с диска
+        Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history)
+            .reply_to_review(review_id, reply);
+        save_reviews(this->data_dir, this->reviews);
         emit reviews_changed();
         refresh_reviews_table();
         statusBar()->showMessage(tr("Ответ сохранён."), 5000);
@@ -249,12 +237,9 @@ void AdminWindow::confirm_order()
     }
     try
     {
-        this->run_locked([this, order_id]()
-        {
-            load_orders(this->data_dir, this->orders);         // свежие заказы с диска
-            Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).confirm_order(order_id);
-            save_orders(this->data_dir, this->orders);
-        });
+        load_orders(this->data_dir, this->orders);         // свежие заказы с диска
+        Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).confirm_order(order_id);
+        save_orders(this->data_dir, this->orders);
         emit orders_changed();
         refresh_orders_table();
         statusBar()->showMessage(tr("Заказ подтверждён."), 5000);
@@ -270,12 +255,10 @@ void AdminWindow::add_user()
         return;
     try
     {
-        this->run_locked([this, user = dialog.user()]()
-        {
-            load_users(this->data_dir, this->users);           // свежие аккаунты с диска
-            Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).add_user(user);
-            save_users(this->data_dir, this->users);
-        });
+        User user = dialog.user();
+        load_users(this->data_dir, this->users);           // свежие аккаунты с диска
+        Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).add_user(user);
+        save_users(this->data_dir, this->users);
         emit users_changed();
         refresh_users_table();
         statusBar()->showMessage(tr("Аккаунт добавлен."), 5000);
@@ -298,12 +281,10 @@ void AdminWindow::edit_user()
         return;
     try
     {
-        this->run_locked([this, user = dialog.user()]()
-        {
-            load_users(this->data_dir, this->users);
-            Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).edit_user(user);
-            save_users(this->data_dir, this->users);
-        });
+        User user = dialog.user();
+        load_users(this->data_dir, this->users);
+        Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).edit_user(user);
+        save_users(this->data_dir, this->users);
         emit users_changed();
         refresh_users_table();
         statusBar()->showMessage(tr("Аккаунт изменён."), 5000);
@@ -323,13 +304,10 @@ void AdminWindow::remove_user()
     bool removed = false;
     try
     {
-        this->run_locked([this, user_id, &removed]()
-        {
-            load_users(this->data_dir, this->users);
-            removed = Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).remove_user(user_id);
-            if (removed)
-                save_users(this->data_dir, this->users);
-        });
+        load_users(this->data_dir, this->users);
+        removed = Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).remove_user(user_id);
+        if (removed)
+            save_users(this->data_dir, this->users);
         if (removed)
         {
             emit users_changed();

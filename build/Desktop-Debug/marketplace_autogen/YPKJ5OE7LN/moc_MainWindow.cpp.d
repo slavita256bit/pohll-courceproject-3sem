@@ -22,7 +22,6 @@
   /home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/sales/Cart.h \
   /home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/sales/Order.h \
   /home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/sales/Review.h \
-  /home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/storage/FileLock.h \
   /home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/storage/input.h \
   /home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/ui/CartDialog.h \
   /usr/include/alloca.h \

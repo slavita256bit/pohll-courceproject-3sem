@@ -27,7 +27,7 @@
 #include <string_view>
 #include <vector>
 
-namespace
+namespace algorithms_demo
 {
 enum class CatalogSort { PriceAscending, PriceDescending, RatingDescending, RatingAscending };
 
@@ -80,6 +80,10 @@ std::vector<const Product*> collect(std::generator<const Product&> selected)
 
 int main()
 {
+    using algorithms_demo::CatalogSort;
+    using algorithms_demo::collect;
+    using algorithms_demo::sort_products;
+
     // Характеристики и категории -- настоящие классы модели
     const PropertyDefinition memory(7, String("объём"), PropertyType::Integer);
     const PropertyDefinition color(8, String("цвет"), PropertyType::Text);

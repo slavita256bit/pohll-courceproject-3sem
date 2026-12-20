@@ -112,12 +112,9 @@ MainWindow::MainWindow(const User& user, std::vector<User>& users, QWidget* pare
                 this->orders_dialog->close();
             ui->authButton->setText(to_qt(this->current_user.get_login()));
             ui->adminButton->setVisible(this->current_user.get_role() == Role::Administrator);
-            with_data_lock([this]
-            {
-                load_cart();
-                load_reviews(data_directory(), this->reviews);
-                load_orders(data_directory(), this->orders);
-            });
+            load_cart();
+            load_reviews(data_directory(), this->reviews);
+            load_orders(data_directory(), this->orders);
             update_catalog();
             emit cart_changed();
             emit orders_changed();
@@ -133,11 +130,9 @@ MainWindow::MainWindow(const User& user, std::vector<User>& users, QWidget* pare
             return;
         }
 
-        // Правки админки выполняются в AdminWindow одной операцией под блокировкой данных;
-        // сигналы здесь только обновляют интерфейс
-        AdminWindow* admin = new AdminWindow(this->current_user, this->catalog, this->reviews,
+        // Сигналы AdminWindow только обновляют интерфейс главного окна
+        auto* admin = new AdminWindow(this->current_user, this->catalog, this->reviews,
                                              this->orders, this->users, this->history, data_directory(),
-                                             [this](const std::function<void()>& action) { with_data_lock(action); },
                                              nullptr);
         admin->setAttribute(Qt::WA_DeleteOnClose);
         this->admin_window = admin;
@@ -175,12 +170,12 @@ MainWindow::MainWindow(const User& user, std::vector<User>& users, QWidget* pare
     QTimer::singleShot(0, this, [this] { update_catalog(); });
 }
 
-// Загрузка всех данных под lock-файлом
+// Загрузка всех данных при открытии главного окна
 void MainWindow::load_all()
 {
     try
     {
-        with_data_lock([this] { reload_data(); });
+        reload_data();
     }
     catch (const ErrorFile& error)
     {
@@ -188,7 +183,7 @@ void MainWindow::load_all()
     }
 }
 
-// Чтение каталога, отзывов и заказов с диска (вызывается под lock; аккаунты -- in-memory, их правит Administrator)
+// Чтение каталога, отзывов и заказов с диска; аккаунты хранятся in-memory
 void MainWindow::reload_data()
 {
     load_catalog();
@@ -196,7 +191,7 @@ void MainWindow::reload_data()
     load_orders(data_directory(), this->orders);
 }
 
-// Сохранение только коллекции, затронутой отменённой правкой (вызывается под lock)
+// Сохранение только коллекции, затронутой отменённой правкой
 void MainWindow::save_affected(const Change& change)
 {
     switch (change.target())
@@ -383,7 +378,7 @@ void MainWindow::add_to_cart(const Product& product)
     {
         Buyer buyer(this->current_user, this->cart, this->catalog, this->orders, this->reviews, this->history);
         buyer.add_to_cart(product.get_id());
-        with_data_lock([this] { save_cart(); });
+        save_cart();
     }
     catch (const Error& error)
     {
@@ -401,7 +396,7 @@ void MainWindow::remove_from_cart(const Product& product)
     {
         Buyer buyer(this->current_user, this->cart, this->catalog, this->orders, this->reviews, this->history);
         buyer.remove_from_cart(product.get_id());
-        with_data_lock([this] { save_cart(); });
+        save_cart();
     }
     catch (const Error& error)
     {
@@ -419,7 +414,7 @@ void MainWindow::clear_cart()
     {
         Buyer buyer(this->current_user, this->cart, this->catalog, this->orders, this->reviews, this->history);
         buyer.clear_cart();
-        with_data_lock([this] { save_cart(); });
+        save_cart();
     }
     catch (const Error& error)
     {
@@ -430,7 +425,7 @@ void MainWindow::clear_cart()
     emit cart_changed();
 }
 
-// Оформление заказа одной операцией: адрес, свежие данные под lock, заказ, сохранение всех данных
+// Оформление заказа: адрес, чтение данных, заказ и сохранение изменений
 void MainWindow::checkout()
 {
     if (this->cart.get_items().empty())
@@ -444,19 +439,14 @@ void MainWindow::checkout()
 
     try
     {
-        with_data_lock([this, &address]
-        {
-            // Свежие данные с диска: другой экземпляр мог изменить каталог и заказы
-            this->catalog.load(data_directory());
-            load_orders(data_directory(), this->orders);
-            Buyer buyer(this->current_user, this->cart, this->catalog, this->orders, this->reviews, this->history);
-            buyer.place_order(to_model(address.trimmed()));
-            // Сохраняются только затронутые покупкой данные: остатки, заказы, корзина;
-            // чужие изменения аккаунтов и отзывов на диске не перезаписываются
-            this->catalog.save(data_directory());
-            save_orders(data_directory(), this->orders);
-            save_cart();
-        });
+        this->catalog.load(data_directory());
+        load_orders(data_directory(), this->orders);
+        Buyer buyer(this->current_user, this->cart, this->catalog, this->orders, this->reviews, this->history);
+        buyer.place_order(to_model(address.trimmed()));
+        // Сохраняются только остатки, заказы и корзина
+        this->catalog.save(data_directory());
+        save_orders(data_directory(), this->orders);
+        save_cart();
     }
     catch (const Error& error)
     {
@@ -491,21 +481,18 @@ void MainWindow::change_password()
             throw InputError(ErrorCode::InvalidField, "Неверный текущий пароль", "пароль");
         if (new_password != repeat)
             throw InputError(ErrorCode::InvalidField, "Пароли не совпадают", "пароль");
-        with_data_lock([this, &new_password]
-        {
-            // Свежие аккаунты с диска: чужие регистрации не затираются сменой пароля
-            std::vector<User> fresh;
-            load_users(data_directory(), fresh);
-            User updated = this->current_user;
-            updated.set_password(to_model(new_password));
-            if (User* stored = find_user_by_id(fresh, updated.get_id()))
-                *stored = updated;
-            else
-                fresh.push_back(updated);
-            save_users(data_directory(), fresh);
-            this->users = std::move(fresh);
-            this->current_user = updated;
-        });
+        // Перед изменением пароля заново читаем аккаунты с диска
+        std::vector<User> fresh;
+        load_users(data_directory(), fresh);
+        User updated = this->current_user;
+        updated.set_password(to_model(new_password));
+        if (User* stored = find_user_by_id(fresh, updated.get_id()))
+            *stored = updated;
+        else
+            fresh.push_back(updated);
+        save_users(data_directory(), fresh);
+        this->users = std::move(fresh);
+        this->current_user = updated;
         statusBar()->showMessage(tr("Пароль изменён."), 5000);
     }
     catch (const Error& error)
@@ -526,30 +513,26 @@ void MainWindow::undo_last()
     Change* change = this->history.pop();
     try
     {
-        with_data_lock([this, change]
+        // Перед отменой перечитываем только затронутую коллекцию
+        switch (change->target())
         {
-            // Под блокировкой перечитывается только затронутая коллекция:
-            // отменяем поверх актуального состояния, чужие правки не затираются
-            switch (change->target())
-            {
-            case Change::Target::Catalog:
-                this->catalog.load(data_directory());
-                break;
-            case Change::Target::Reviews:
-                load_reviews(data_directory(), this->reviews);
-                break;
-            case Change::Target::Users:
-                load_users(data_directory(), this->users);
-                break;
-            case Change::Target::Cart:
-                load_cart();
-                break;
-            }
-            UndoContext context{this->catalog, this->reviews, this->users, this->cart};
-            change->undo(context);
-            // Сохраняется только коллекция, затронутая отменой
-            save_affected(*change);
-        });
+        case Change::Target::Catalog:
+            this->catalog.load(data_directory());
+            break;
+        case Change::Target::Reviews:
+            load_reviews(data_directory(), this->reviews);
+            break;
+        case Change::Target::Users:
+            load_users(data_directory(), this->users);
+            break;
+        case Change::Target::Cart:
+            load_cart();
+            break;
+        }
+        UndoContext context{this->catalog, this->reviews, this->users, this->cart};
+        change->undo(context);
+        // Сохраняется только коллекция, затронутая отменой
+        save_affected(*change);
         delete change;
     }
     catch (const Error& error)
@@ -558,11 +541,8 @@ void MainWindow::undo_last()
         this->history.push(change);
         try
         {
-            with_data_lock([this]
-            {
-                reload_data();
-                load_cart();
-            });
+            reload_data();
+            load_cart();
         }
         catch (const Error&)
         {
@@ -628,12 +608,9 @@ void MainWindow::submit_review(int product_id, int rating, const QString& text)
 {
     try
     {
-        with_data_lock([this, product_id, rating, &text]
-        {
-            Buyer buyer(this->current_user, this->cart, this->catalog, this->orders, this->reviews, this->history);
-            buyer.submit_review(product_id, rating, to_model(text));
-            save_reviews(data_directory(), this->reviews);
-        });
+        Buyer buyer(this->current_user, this->cart, this->catalog, this->orders, this->reviews, this->history);
+        buyer.submit_review(product_id, rating, to_model(text));
+        save_reviews(data_directory(), this->reviews);
         emit reviews_changed();
         statusBar()->showMessage(tr("Отзыв сохранён."), 5000);
     }

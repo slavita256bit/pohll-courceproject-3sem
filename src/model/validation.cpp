@@ -5,13 +5,13 @@
 
 namespace validation
 {
-    // Непустой текст до 80 символов
-    void check_text(const String& value, const String& field)
+    // Непустой текст до max_length символов
+    void check_text(const String& value, const String& field, int max_length)
     {
         if (value.length() == 0)
             throw InputError(ErrorCode::EmptyValue, "Поле не должно быть пустым", field);
-        if (value.length() > MAX_LENGTH)
-            throw InputError(ErrorCode::TextTooLong, "Текст длиннее 80 символов", field);
+        if (value.length() > max_length)
+            throw InputError(ErrorCode::TextTooLong, "Превышена допустимая длина текста", field);
     }
 
     // Логин из латинских букв, цифр, '_' и '-'
@@ -29,7 +29,6 @@ namespace validation
         if (password.length() < MIN_PASSWORD_LENGTH || password.length() > MAX_LENGTH)
             throw InputError(ErrorCode::ValueOutOfRange, "Пароль от 4 до 80 символов", "пароль");
     }
-
 
     // Марка с латинскими буквами
     void check_brand(const String& brand)

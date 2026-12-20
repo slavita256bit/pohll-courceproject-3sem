@@ -3,6 +3,7 @@
 #include "PropertyDefinition.h"
 #include <istream>
 #include <ostream>
+#include <utility>
 #include <vector>
 
 class Category
@@ -15,7 +16,7 @@ private:
 
 public:
     Category() = default;
-    Category(int id, int parent_id, const String& name) : id(id), parent_id(parent_id), name(name) {}
+    Category(int id, int parent_id, String name) : id(id), parent_id(parent_id), name(std::move(name)) {}
 
     int get_id() const;                                      // Идентификатор категории
     int get_parent_id() const;                               // Родительская категория (0 -- корень)

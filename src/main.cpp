@@ -4,7 +4,6 @@
 #include "model/accounts/User.h"
 #include "model/init_data.h"
 #include "storage/File.h"
-#include "storage/FileLock.h"
 #include "errors/Error.h"
 #include "errors/ErrorFile.h"
 #include <QApplication>
@@ -22,16 +21,12 @@ int main(int argc, char* argv[])
         const String directory = app_data_directory();
         File::create_directories(directory);
         std::vector<User> users;
+        initialize_data(directory);
+        load_users(directory, users);
+        if (users.empty())
         {
-            // Создание файлов данных при первом запуске и чтение users.txt -- под блокировкой (несколько экземпляров)
-            FileLock lock(directory + "/.lock");
-            initialize_data(directory);
-            load_users(directory, users);
-            if (users.empty())
-            {
-                // Файл есть, но пуст: без аккаунтов вход невозможен
-                throw ErrorFile(ErrorCode::FileRead, "В users.txt нет ни одного пользователя");
-            }
+            // Файл есть, но пуст: без аккаунтов вход невозможен
+            throw ErrorFile(ErrorCode::FileRead, "В users.txt нет ни одного пользователя");
         }
 
         // Без входа приложение не открывается

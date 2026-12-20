@@ -20,7 +20,7 @@
     lang: "ru",
     font: drawing-font,
     title: text(size: 10pt, title),
-    doc-code: text(size: 12pt)[БДУІР КР 6-05-0611-05 305 ПД#number],
+    doc-code: text(size: 12pt)[БГУИР КР 6-05-0611-05 305 ПД#number],
     author: text(size: 9pt)[Ермаков],
     reviewer: text(size: 9pt)[Ковальчук],
     group: text(size: 11pt)[ЭВМ, гр. 550503],
@@ -73,12 +73,12 @@
 
 #appendix[#box[Ведомость документов]] <app-documents>
 
-#let register-code(suffix) = [#text(size: 10pt)[БДУІР КР 6-05-0611-05 305 #suffix]]
+#let register-code(suffix) = [#text(size: 10pt)[БГУИР КР 6-05-0611-05 305 #suffix]]
 
 #vedomost(
   lang: "ru",
   font: drawing-font,
-  doc-code: text(size: 12pt)[БДУІР КР 6-05-0611-05 305 Д1],
+  doc-code: text(size: 12pt)[БГУИР КР 6-05-0611-05 305 Д1],
   author: text(size: 9pt)[Ермаков],
   reviewer: text(size: 9pt)[Ковальчук],
   group: text(size: 11pt)[ЭВМ, гр. 550503],

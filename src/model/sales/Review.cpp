@@ -81,11 +81,15 @@ void Review::write_binary(std::ostream& stream) const { input::write_fields(stre
 void save_reviews(const String& directory, const std::vector<Review>& reviews) { BinaryFile<Review>(directory + "/replies.bin").save(reviews); }
 
 int Review::get_id() const { return id; }
+
 int Review::get_product_id() const { return product_id; }
+
 int Review::get_buyer_id() const { return buyer_id; }
 
 int Review::get_rating() const { return rating; }
+
 const String& Review::get_text() const { return text; }
 
 bool Review::has_reply() const { return replied; }
+
 const String& Review::get_reply() const { return reply; }

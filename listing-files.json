@@ -60,8 +60,6 @@
     "src/storage/BinaryFile.tpp",
     "src/storage/File.cpp",
     "src/storage/File.h",
-    "src/storage/FileLock.cpp",
-    "src/storage/FileLock.h",
     "src/storage/TextFile.h",
     "src/storage/TextFile.tpp",
     "src/storage/input.cpp",

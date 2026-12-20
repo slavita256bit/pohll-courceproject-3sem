@@ -11,7 +11,7 @@ private:
 public:
     User() = default;
     User(int id, const String& login, const String& password, Role role,
-         const String& phone = String(), const String& address = String());
+         String phone = String(), String address = String());
 
     const String& get_phone() const;
     const String& get_address() const;

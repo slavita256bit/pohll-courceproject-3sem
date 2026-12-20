@@ -20,16 +20,6 @@ void File::finish_write(std::fstream& stream)
         throw ErrorFile(ErrorCode::FileWrite, "Не удалось записать файл");
 }
 
-// Замена целевого файла записанным временным
-void File::replace(const String& from, const String& to)
-{
-    std::error_code error;
-    std::filesystem::rename(std::filesystem::path(from.begin(), from.end()),
-                            std::filesystem::path(to.begin(), to.end()), error);
-    if (error)
-        throw ErrorFile(ErrorCode::FileWrite, "Не удалось заменить файл");
-}
-
 // Создание каталогов по пути
 void File::create_directories(const String& path)
 {

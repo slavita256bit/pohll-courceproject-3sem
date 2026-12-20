@@ -29,6 +29,23 @@ static bool has_category_cycle(const Category& category, const std::vector<Categ
     return false;
 }
 
+// Проверка полей категории и ее собственных характеристик
+static void validate_category_fields(const Category& category)
+{
+    validation::check_int(category.get_id(), 1, MAX_TEXT_ID, String("идентификатор категории"));
+    validation::check_int(category.get_parent_id(), 0, MAX_TEXT_ID, String("родительская категория"));
+    validation::check_text(category.get_name(), String("название категории"), MAX_CATEGORY_NAME_LENGTH);
+    validation::check_int(static_cast<int>(category.get_properties().size()), 0, MAX_CATEGORY_PROPERTIES,
+                          String("число свойств"));
+    for (const auto& property : category.get_properties())
+    {
+        validation::check_int(property.get_id(), 1, MAX_TEXT_ID, String("идентификатор характеристики"));
+        validation::check_text(property.get_name(), String("название характеристики"));
+        validation::check_int(static_cast<int>(property.get_type()), 0, static_cast<int>(PropertyType::Boolean),
+                              String("тип характеристики"));
+    }
+}
+
 // Поиск товара по ID во всех категориях
 const Product* Catalog::find_product(int product_id) const
 {
@@ -63,6 +80,7 @@ int Catalog::next_product_id() const
             max_id = std::max(max_id, product->get_id());
     }
 
+    validation::check_int(max_id, 0, MAX_TEXT_ID - 1, String("идентификатор товара"));
     return max_id + 1;
 }
 
@@ -73,6 +91,7 @@ int Catalog::next_category_id() const
     for (const auto& category : categories)
         max_id = std::max(max_id, category.get_id());
 
+    validation::check_int(max_id, 0, MAX_TEXT_ID - 1, String("идентификатор категории"));
     return max_id + 1;
 }
 
@@ -88,7 +107,7 @@ void Catalog::push_undo(Change* change)
 // Проверка категории: имя, ID, родитель, запрет подкатегории над товарами
 void Catalog::validate_category(const Category& category, bool is_new) const
 {
-    validation::check_text(category.get_name(), String("название категории"));
+    validate_category_fields(category);
 
     if (is_new && std::any_of(categories.begin(), categories.end(),
             [&category](const Category& item) { return item.get_id() == category.get_id(); }))
@@ -130,6 +149,8 @@ void Catalog::edit_category(const Category& category)
 // Добавление товара с возможностью отмены; дубликат ID отклоняется во всех категориях
 void Catalog::add_product(const Product& product)
 {
+    validation::check_int(product.get_id(), 1, MAX_TEXT_ID, String("идентификатор товара"));
+    validation::check_int(product.get_category_id(), 1, MAX_TEXT_ID, String("идентификатор категории"));
     if (find_product(product.get_id()))
         throw InputError(ErrorCode::ValueOutOfRange, "Идентификатор товара уже занят", "товар");
 
@@ -140,6 +161,8 @@ void Catalog::add_product(const Product& product)
 // Изменение товара: прежняя запись сохраняется для отмены
 void Catalog::edit_product(const Product& product)
 {
+    validation::check_int(product.get_id(), 1, MAX_TEXT_ID, String("идентификатор товара"));
+    validation::check_int(product.get_category_id(), 1, MAX_TEXT_ID, String("идентификатор категории"));
     auto it = products.find(product.get_category_id());
     if (it == products.end())
         throw ContainerError(ErrorCode::ObjectNotFound, "Категория не найдена", product.get_category_id());
@@ -195,7 +218,7 @@ void Catalog::load(const String& directory)
         // Проверка ID и ссылок на родителя до принятия данных
         for (const auto& category : loaded_categories)
         {
-            validation::check_text(category.get_name(), String("название категории"));
+            validate_category_fields(category);
             if (std::any_of(loaded_categories.begin(), loaded_categories.end(),
                     [&category](const Category& item)
                     {
@@ -266,8 +289,12 @@ void Catalog::save(const String& directory) const
 }
 
 void Catalog::set_history(History* stack) { this->history = stack; }
+
 const std::vector<Category>& Catalog::get_categories() const { return categories; }
+
 std::vector<Category>& Catalog::get_categories() { return categories; }
+
 const std::map<int, CategoryProducts>& Catalog::get_products() const { return products; }
+
 std::map<int, CategoryProducts>& Catalog::get_products() { return products; }
 CategoryProducts& Catalog::products_of(int category_id) { return products[category_id]; }

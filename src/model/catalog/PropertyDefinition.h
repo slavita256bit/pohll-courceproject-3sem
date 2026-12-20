@@ -3,6 +3,7 @@
 #include "../../storage/input.h"
 #include <istream>
 #include <ostream>
+#include <utility>
 
 enum class PropertyType
 {
@@ -23,8 +24,8 @@ private:
 
 public:
     PropertyDefinition() = default;
-    PropertyDefinition(int id, const String& name, PropertyType type, bool required = false)
-        : id(id), name(name), type(type), required(required) {}
+    PropertyDefinition(int id, String name, PropertyType type, bool required = false)
+        : id(id), name(std::move(name)), type(type), required(required) {}
 
     int get_id() const;                                      // Идентификатор характеристики
     const String& get_name() const;                          // Название

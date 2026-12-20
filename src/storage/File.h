@@ -2,6 +2,7 @@
 #include "../containers/String.h"
 #include "../errors/ErrorFile.h"
 #include <fstream>
+#include <utility>
 
 class File
 {
@@ -12,12 +13,11 @@ protected:
     std::fstream open(const String& target, std::ios::openmode access) const;  // Открытие файла; ошибка -- ErrorFile
 
 public:
-    explicit File(const String& path) : path(path) {}
+    explicit File(String path) : path(std::move(path)) {}
     virtual ~File();
 
     const String& get_path() const;                          // Получение пути к файлу
 
     static void finish_write(std::fstream& stream);          // Закрытие и проверка после записи
-    static void replace(const String& from, const String& to);  // Замена целевого файла записанным временным
     static void create_directories(const String& path);      // Создание каталогов по пути
 };

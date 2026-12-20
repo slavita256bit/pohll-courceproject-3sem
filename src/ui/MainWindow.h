@@ -6,7 +6,6 @@
 #include "../model/sales/Cart.h"
 #include "../model/sales/Order.h"
 #include "../model/sales/Review.h"
-#include "../storage/FileLock.h"
 #include <QMainWindow>
 #include <vector>
 
@@ -81,16 +80,9 @@ private:
 
     static String data_directory();
 
-    // Операция чтения/записи данных под блокировкой lock-файла (несколько экземпляров приложения)
-    template<typename F>
-    auto with_data_lock(F&& action) -> decltype(action())
-    {
-        FileLock lock(data_directory() + "/.lock");
-        return action();
-    }
-    void load_all();                                         // Все данные под lock
-    void reload_data();                                      // Каталог, отзывы, заказы с диска (под lock)
-    void save_affected(const Change& change);                // Сохранение только затронутой отменой коллекции (под lock)
+    void load_all();                                         // Загрузка всех данных
+    void reload_data();                                      // Каталог, отзывы и заказы с диска
+    void save_affected(const Change& change);                // Сохранение только затронутой отменой коллекции
     void refresh_views();                                    // Перестроение дерева категорий, карточек и значка корзины
     std::vector<CartEntry> cart_entries() const;             // Корзина с указателями на товары
     void change_password();                                 // Смена пароля текущего аккаунта

@@ -121,16 +121,22 @@ void Order::confirm() { this->status = OrderStatus::Sent; }
 bool OrderItem::operator<(const OrderItem& other) const { return product_id < other.product_id; }
 
 int OrderItem::get_product_id() const { return product_id; }
+
 int OrderItem::get_quantity() const { return quantity; }
+
 int OrderItem::get_unit_price() const { return unit_price; }
 
 void OrderItem::read_binary(std::istream& stream) { input::read_fields(stream, product_id, quantity, unit_price); }
 void OrderItem::write_binary(std::ostream& stream) const { input::write_fields(stream, product_id, quantity, unit_price); }
 
 int Order::get_id() const { return id; }
+
 int Order::get_buyer_id() const { return buyer_id; }
+
 const String& Order::get_delivery_address() const { return delivery_address; }
+
 OrderStatus Order::get_status() const { return status; }
+
 const std::set<OrderItem>& Order::get_items() const { return items; }
 
 void Order::set_delivery_address(const String& address) { delivery_address = address; }

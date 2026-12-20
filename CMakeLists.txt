@@ -60,8 +60,6 @@ set(MODEL_SOURCES
     src/errors/ErrorFile.h
     src/storage/File.cpp
     src/storage/File.h
-    src/storage/FileLock.cpp
-    src/storage/FileLock.h
     src/storage/input.cpp
     src/storage/input.h
     src/storage/TextFile.h

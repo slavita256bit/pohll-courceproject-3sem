@@ -35,7 +35,7 @@ ProductDialog::ProductDialog(const Catalog& catalog, const Product* product, QWi
             warranty && warranty->get_type() == PropertyType::Integer)
             ui->warrantySpin->setValue(static_cast<const IntegerPropertyValue&>(*warranty).get_value());
     }
-    // Для нового товара ID 0: его назначает модель после загрузки данных под блокировкой
+    // Для нового товара ID 0: его назначает модель после загрузки данных
 
     connect(ui->okButton, &QPushButton::clicked, this, [this]
     {

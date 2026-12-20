@@ -55,6 +55,8 @@ CategoryDialog::CategoryDialog(const Catalog& catalog, const Category* category,
         {
             const String name = to_model(ui->propertyNameEdit->text().trimmed());
             validation::check_text(name, String("название характеристики"));
+            validation::check_int(static_cast<int>(this->properties.size()), 0, MAX_CATEGORY_PROPERTIES - 1,
+                                  String("число свойств"));
 
             // Новый ID выше всех характеристик цепочки: собственных и наследуемых от выбранного родителя
             int max_id = 0;
@@ -72,6 +74,7 @@ CategoryDialog::CategoryDialog(const Catalog& catalog, const Category* category,
                     max_id = std::max(max_id, property.get_id());
             }
 
+            validation::check_int(max_id, 0, MAX_TEXT_ID - 1, String("идентификатор характеристики"));
             const auto type = static_cast<PropertyType>(ui->propertyTypeCombo->currentData().toInt());
             // Новое свойство существующей категории -- только необязательное
             const bool required = ui->propertyRequiredCheck->isEnabled() && ui->propertyRequiredCheck->isChecked();
@@ -101,7 +104,8 @@ CategoryDialog::CategoryDialog(const Catalog& catalog, const Category* category,
     {
         try
         {
-            validation::check_text(to_model(ui->nameEdit->text().trimmed()), String("название категории"));
+            validation::check_text(to_model(ui->nameEdit->text().trimmed()), String("название категории"),
+                                   MAX_CATEGORY_NAME_LENGTH);
             accept();
         }
         catch (const InputError& error)

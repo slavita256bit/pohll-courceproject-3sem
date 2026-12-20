@@ -130,10 +130,6 @@
       "x": 710.3010362607597,
       "y": -75.76483071844878
     },
-    "classFileLock": {
-      "x": 3180.0,
-      "y": 696.0
-    },
     "classFilterCondition": {
       "x": 1200.5626902605202,
       "y": 306.2383707855142
@@ -396,10 +392,6 @@
       "attributes": false,
       "methods": false
     },
-    "classFileLock": {
-      "attributes": false,
-      "methods": false
-    },
     "classFilterCondition": {
       "attributes": false,
       "methods": false
@@ -595,7 +587,6 @@
     "classError": false,
     "classErrorFile": false,
     "classFile": false,
-    "classFileLock": true,
     "classFilterCondition": false,
     "classFilteredProduct": false,
     "classHistory": true,
