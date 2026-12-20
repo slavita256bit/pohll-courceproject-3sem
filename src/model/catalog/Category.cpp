@@ -15,7 +15,7 @@ void Category::collect_properties(const std::vector<Category>& categories,
     {
         for (const auto& property : current->properties)
         {
-            const auto it = std::find_if(result.begin(), result.end(),
+            const auto it = std::ranges::find_if(result,
                 [&property](const PropertyDefinition& item) { return item.get_id() == property.get_id(); });
             if (it == result.end())
                 result.push_back(property);
@@ -67,14 +67,17 @@ std::ostream& operator<<(std::ostream& stream, const Category& category)
 }
 
 int Category::get_id() const { return id; }
-
 int Category::get_parent_id() const { return parent_id; }
-
 const String& Category::get_name() const { return name; }
-
 const std::vector<PropertyDefinition>& Category::get_properties() const { return properties; }
 void Category::add_property(const PropertyDefinition& property)
 {
+    validation::check_text(property.get_name(), String("название характеристики"), PROPERTY_NAME_SLOT_WIDTH);
+
+    if (std::ranges::any_of(properties,
+            [&property](const PropertyDefinition& existing) { return existing.get_id() == property.get_id(); }))
+        throw InputError(ErrorCode::ValueOutOfRange, "Идентификатор характеристики уже занят", property.get_name());
+
     validation::check_int(static_cast<int>(properties.size()), 0, MAX_CATEGORY_PROPERTIES - 1,
                           String("число свойств"));
     properties.push_back(property);

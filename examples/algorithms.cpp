@@ -2,12 +2,12 @@
 // (CategoryProducts::filter, ProductFilter, временное дерево сортировки -- как в MainWindow).
 // Вторая часть -- отдельный учебный сценарий оформления заказа, к приложению отношения не имеет.
 // Сборка из корня проекта:
-// c++ -std=c++23 -Isrc examples/algorithms.cpp src/containers/String.cpp \
-//     src/errors/Error.cpp src/errors/InputError.cpp src/errors/ContainerError.cpp \
-//     src/storage/input.cpp src/model/validation.cpp \
-//     src/model/catalog/Category.cpp src/model/catalog/CategoryProducts.cpp \
-//     src/model/catalog/Product.cpp src/model/catalog/ProductFilter.cpp \
-//     src/model/catalog/PropertyDefinition.cpp src/model/catalog/PropertyValue.cpp \
+// c++ -std=c++23 -Isrc examples/algorithms.cpp src/containers/String.cpp
+//     src/errors/Error.cpp src/errors/InputError.cpp src/errors/ContainerError.cpp
+//     src/storage/input.cpp src/model/validation.cpp
+//     src/model/catalog/Category.cpp src/model/catalog/CategoryProducts.cpp
+//     src/model/catalog/Product.cpp src/model/catalog/ProductFilter.cpp
+//     src/model/catalog/PropertyDefinition.cpp src/model/catalog/PropertyValue.cpp
 //     -o /tmp/marketplace-demo
 #include "../src/containers/BinaryTree.h"
 #include "../src/containers/String.h"

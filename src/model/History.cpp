@@ -15,10 +15,14 @@ void undo_record(const Product& record, const Product& previous, bool had_previo
 void undo_record(const Review& record, const Review& previous, bool had_previous, int, UndoContext& context)
 {
     const int id = record.get_id();
-    const auto it = std::find_if(context.reviews.begin(), context.reviews.end(),
+    const auto it = std::ranges::find_if(context.reviews,
         [id](const Review& review) { return review.get_id() == id; });
     if (it == context.reviews.end())
+    {
+        if (had_previous)
+            context.reviews.push_back(previous);
         return;
+    }
     if (had_previous)
         *it = previous;
     else
@@ -29,7 +33,7 @@ void undo_record(const Review& record, const Review& previous, bool had_previous
 void undo_record(const User& record, const User& previous, bool had_previous, int, UndoContext& context)
 {
     const int id = record.get_id();
-    const auto it = std::find_if(context.users.begin(), context.users.end(),
+    const auto it = std::ranges::find_if(context.users,
         [id](const User& user) { return user.get_id() == id; });
     if (it == context.users.end())
     {

@@ -56,7 +56,6 @@ void CategoryProducts::add(const Product& product)
 }
 
 const Product& FilteredProduct::get_product() const { return *product; }
-
 double FilteredProduct::get_rating() const { return rating; }
 bool FilteredProduct::operator<(const FilteredProduct& other) const { return *product < *other.product; }
 bool FilteredProduct::operator==(const FilteredProduct& other) const { return *product == *other.product; }

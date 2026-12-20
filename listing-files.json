@@ -19,6 +19,7 @@
   "src/model/*": [
     "src/model/History.cpp",
     "src/model/History.h",
+    "src/model/History.tpp",
     "src/model/accounts/Account.cpp",
     "src/model/accounts/Account.h",
     "src/model/accounts/Administrator.cpp",
@@ -63,7 +64,8 @@
     "src/storage/TextFile.h",
     "src/storage/TextFile.tpp",
     "src/storage/input.cpp",
-    "src/storage/input.h"
+    "src/storage/input.h",
+    "src/storage/input.tpp"
   ],
   "src/main.cpp": [
     "src/main.cpp"

@@ -2,6 +2,7 @@
 #include "FilterSettings.h"
 #include "PropertyValue.h"
 #include <map>
+#include <memory>
 #include <utility>
 
 class Product;
@@ -72,7 +73,7 @@ public:
 class ProductFilter
 {
 private:
-    std::map<int, FilterCondition*> conditions;              // Условия по идентификаторам характеристик
+    std::map<int, std::unique_ptr<FilterCondition>> conditions;  // Условия по идентификаторам характеристик
 
 public:
     ProductFilter() = default;

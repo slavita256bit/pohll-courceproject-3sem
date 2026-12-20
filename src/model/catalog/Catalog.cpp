@@ -5,7 +5,9 @@
 #include "../../errors/InputError.h"
 #include "../../storage/BinaryFile.h"
 #include "../../storage/TextFile.h"
+#include "../../storage/input.h"
 #include <algorithm>
+#include <filesystem>
 #include <set>
 
 // Проверка цепочки родителей с учётом редактируемой категории
@@ -18,7 +20,7 @@ static bool has_category_cycle(const Category& category, const std::vector<Categ
         if (!visited.insert(parent_id).second)
             return true;
 
-        const auto parent = std::find_if(categories.begin(), categories.end(),
+        const auto parent = std::ranges::find_if(categories,
             [parent_id](const Category& item) { return item.get_id() == parent_id; });
         if (parent == categories.end())
             return false;
@@ -37,10 +39,13 @@ static void validate_category_fields(const Category& category)
     validation::check_text(category.get_name(), String("название категории"), MAX_CATEGORY_NAME_LENGTH);
     validation::check_int(static_cast<int>(category.get_properties().size()), 0, MAX_CATEGORY_PROPERTIES,
                           String("число свойств"));
+    std::set<int> property_ids;
     for (const auto& property : category.get_properties())
     {
         validation::check_int(property.get_id(), 1, MAX_TEXT_ID, String("идентификатор характеристики"));
-        validation::check_text(property.get_name(), String("название характеристики"));
+        if (!property_ids.insert(property.get_id()).second)
+            throw InputError(ErrorCode::ValueOutOfRange, "Повторяющийся идентификатор характеристики", property.get_name());
+        validation::check_text(property.get_name(), String("название характеристики"), PROPERTY_NAME_SLOT_WIDTH);
         validation::check_int(static_cast<int>(property.get_type()), 0, static_cast<int>(PropertyType::Boolean),
                               String("тип характеристики"));
     }
@@ -95,7 +100,7 @@ int Catalog::next_category_id() const
     return max_id + 1;
 }
 
-// Запись правки в единый стек отмены
+// Запись правки в общую историю изменений
 void Catalog::push_undo(Change* change)
 {
     if (history)
@@ -109,12 +114,12 @@ void Catalog::validate_category(const Category& category, bool is_new) const
 {
     validate_category_fields(category);
 
-    if (is_new && std::any_of(categories.begin(), categories.end(),
+    if (is_new && std::ranges::any_of(categories,
             [&category](const Category& item) { return item.get_id() == category.get_id(); }))
         throw InputError(ErrorCode::ValueOutOfRange, "Идентификатор категории уже занят", "категория");
 
     if (category.get_parent_id() != 0
-        && std::none_of(categories.begin(), categories.end(),
+        && std::ranges::none_of(categories,
             [&category](const Category& item) { return item.get_id() == category.get_parent_id(); }))
         throw InputError(ErrorCode::ValueOutOfRange, "Несуществующая родительская категория", "категория");
 
@@ -137,7 +142,7 @@ void Catalog::add_category(const Category& category)
 // Изменение категории
 void Catalog::edit_category(const Category& category)
 {
-    const auto it = std::find_if(categories.begin(), categories.end(),
+    const auto it = std::ranges::find_if(categories,
         [&category](const Category& item) { return item.get_id() == category.get_id(); });
     if (it == categories.end())
         throw ContainerError(ErrorCode::ObjectNotFound, "Категория не найдена", category.get_id());
@@ -198,7 +203,7 @@ void Catalog::delete_product(int product_id)
     throw ContainerError(ErrorCode::ObjectNotFound, "Товар не найден", product_id);
 }
 
-// Остаток товара без записи в стек отмены (для восстановления при отмене заказа)
+// Остаток товара без записи в историю (для восстановления при отмене)
 void Catalog::set_product_quantity(int product_id, int quantity)
 {
     if (Product* product = find_product(product_id))
@@ -219,14 +224,14 @@ void Catalog::load(const String& directory)
         for (const auto& category : loaded_categories)
         {
             validate_category_fields(category);
-            if (std::any_of(loaded_categories.begin(), loaded_categories.end(),
+            if (std::ranges::any_of(loaded_categories,
                     [&category](const Category& item)
                     {
                         return &item != &category && item.get_id() == category.get_id();
                     }))
                 throw ErrorFile(ErrorCode::FileRead, "Повторяющийся идентификатор категории");
             if (category.get_parent_id() != 0
-                && std::none_of(loaded_categories.begin(), loaded_categories.end(),
+                && std::ranges::none_of(loaded_categories,
                     [&category](const Category& item) { return item.get_id() == category.get_parent_id(); }))
                 throw ErrorFile(ErrorCode::FileRead, "Несуществующая родительская категория");
             if (has_category_cycle(category, loaded_categories))
@@ -237,27 +242,28 @@ void Catalog::load(const String& directory)
         std::set<int> product_ids;
         for (const auto& category : loaded_categories)
         {
-            const bool has_children = std::any_of(loaded_categories.begin(), loaded_categories.end(),
+            const bool has_children = std::ranges::any_of(loaded_categories,
                 [&category](const Category& item) { return item.get_parent_id() == category.get_id(); });
             if (has_children)
                 continue;
 
             const String file_path = directory + "/products/" + String(std::to_string(category.get_id()).c_str()) + ".bin";
-            try
+            const std::filesystem::path path(file_path.begin(), file_path.end());
+            std::error_code error;
+            const bool exists = std::filesystem::exists(path, error);
+            if (error)
+                throw ErrorFile(ErrorCode::FileRead, "Не удалось проверить файл категории");
+            if (!exists)
+                continue;
+
+            BinaryFile<Product> products_file(file_path);
+            for (const auto& product : products_file.load())
             {
-                BinaryFile<Product> products_file(file_path);
-                for (const auto& product : products_file.load())
-                {
-                    if (!product_ids.insert(product.get_id()).second)
-                        throw ErrorFile(ErrorCode::FileRead, "Повторяющийся идентификатор товара");
-                    loaded_products[category.get_id()].add(product);
-                }
-            }
-            catch (const ErrorFile& error)
-            {
-                if (error.get_code() != static_cast<int>(ErrorCode::FileOpen))
-                    throw;
-                // Файла категории нет -- она пустая
+                if (product.get_category_id() != category.get_id())
+                    throw ErrorFile(ErrorCode::FileRead, "Товар находится в файле другой категории");
+                if (!product_ids.insert(product.get_id()).second)
+                    throw ErrorFile(ErrorCode::FileRead, "Повторяющийся идентификатор товара");
+                loaded_products[category.get_id()].add(product);
             }
         }
     }
@@ -289,12 +295,8 @@ void Catalog::save(const String& directory) const
 }
 
 void Catalog::set_history(History* stack) { this->history = stack; }
-
 const std::vector<Category>& Catalog::get_categories() const { return categories; }
-
 std::vector<Category>& Catalog::get_categories() { return categories; }
-
 const std::map<int, CategoryProducts>& Catalog::get_products() const { return products; }
-
 std::map<int, CategoryProducts>& Catalog::get_products() { return products; }
 CategoryProducts& Catalog::products_of(int category_id) { return products[category_id]; }

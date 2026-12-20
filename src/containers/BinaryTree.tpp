@@ -1,4 +1,5 @@
 #pragma once
+#include "BinaryTree.h"
 #include <ranges>
 #include <utility>
 #include "../errors/ContainerError.h"

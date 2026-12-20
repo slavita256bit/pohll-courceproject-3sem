@@ -83,83 +83,77 @@ const PropertyValue& PropertyOperand::as_value() const { return *value; }
 PropertyValue& PropertyOperand::as_value() { return *value; }
 
 // Чтение значения: тип, затем конкретное значение этого типа
-void PropertyOperand::read_binary(std::istream& stream)
+std::fstream& operator>>(std::fstream& stream, PropertyOperand& operand)
 {
     int type = 0;
-    input::read_number(stream, type);
+    stream >> type;
     switch (static_cast<PropertyType>(type))
     {
         case PropertyType::Text:
         {
             String text;
-            input::read_binary(stream, text);
-            *this = PropertyOperand(TextPropertyValue(std::move(text)));
+            stream >> text;
+            operand = PropertyOperand(TextPropertyValue(std::move(text)));
             break;
         }
         case PropertyType::Integer:
         {
             int number = 0;
-            input::read_number(stream, number);
-            *this = PropertyOperand(IntegerPropertyValue(number));
+            stream >> number;
+            operand = PropertyOperand(IntegerPropertyValue(number));
             break;
         }
         case PropertyType::Real:
         {
             double number = 0;
-            input::read_number(stream, number);
-            *this = PropertyOperand(RealPropertyValue(number));
+            stream >> number;
+            operand = PropertyOperand(RealPropertyValue(number));
             break;
         }
         case PropertyType::Boolean:
         {
             int flag = 0;
-            input::read_number(stream, flag);
-            *this = PropertyOperand(BooleanPropertyValue(flag != 0));
+            stream >> flag;
+            operand = PropertyOperand(BooleanPropertyValue(flag != 0));
             break;
         }
         default:
             stream.setstate(std::ios::failbit);
     }
+    return stream;
 }
 
 // Запись кода типа и значения характеристики
-void PropertyOperand::write_binary(std::ostream& stream) const
+std::fstream& operator<<(std::fstream& stream, const PropertyOperand& operand)
 {
-    const auto& source = as_value();
+    const auto& source = operand.as_value();
     const auto type = source.get_type();
-    input::write_field(stream, type);
+    stream << type;
 
     switch (type)
     {
         case PropertyType::Text:
-            input::write_field(stream, static_cast<const TextPropertyValue&>(source).get_value());
+            stream << static_cast<const TextPropertyValue&>(source).get_value();
             break;
         case PropertyType::Integer:
-            input::write_field(stream, static_cast<const IntegerPropertyValue&>(source).get_value());
+            stream << static_cast<const IntegerPropertyValue&>(source).get_value();
             break;
         case PropertyType::Real:
-            input::write_field(stream, static_cast<const RealPropertyValue&>(source).get_value());
+            stream << static_cast<const RealPropertyValue&>(source).get_value();
             break;
         case PropertyType::Boolean:
-            input::write_field(stream, static_cast<int>(static_cast<const BooleanPropertyValue&>(source).get_value()));
+            stream << static_cast<int>(static_cast<const BooleanPropertyValue&>(source).get_value());
             break;
     }
+    return stream;
 }
 
 bool PropertyValue::operator==(const PropertyValue& other) const { return (*this <=> other) == 0; }
-
 PropertyType TextPropertyValue::get_type() const { return PropertyType::Text; }
-
 const String& TextPropertyValue::get_value() const { return value; }
-
 PropertyType IntegerPropertyValue::get_type() const { return PropertyType::Integer; }
-
 int IntegerPropertyValue::get_value() const { return value; }
-
 PropertyType RealPropertyValue::get_type() const { return PropertyType::Real; }
-
 double RealPropertyValue::get_value() const { return value; }
-
 PropertyType BooleanPropertyValue::get_type() const { return PropertyType::Boolean; }
-
 bool BooleanPropertyValue::get_value() const { return value; }

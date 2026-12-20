@@ -10,7 +10,7 @@ public:
     explicit TextFile(const String& path) : File(path) {}
 
     std::vector<T> load() const;                             // Загрузка списка записей
-    void save(const std::vector<T>& records) const;          // Сохранение списка записей через временный файл
+    void save(const std::vector<T>& records) const;          // Сохранение списка записей напрямую в целевой файл
 };
 
 #include "TextFile.tpp"

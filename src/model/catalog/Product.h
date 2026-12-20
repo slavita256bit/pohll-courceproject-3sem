@@ -1,9 +1,8 @@
 #pragma once
 #include "../../containers/String.h"
 #include "PropertyValue.h"
-#include <istream>
+#include <fstream>
 #include <map>
-#include <ostream>
 #include <utility>
 
 class Product
@@ -56,6 +55,6 @@ public:
     bool operator<(const Product& other) const;
     bool operator==(const Product& other) const;
 
-    void read_binary(std::istream& stream);                 // Чтение бинарной записи
-    void write_binary(std::ostream& stream) const;           // Запись бинарной записи
+    friend std::fstream& operator>>(std::fstream& stream, Product& product);  // Чтение бинарной записи
+    friend std::fstream& operator<<(std::fstream& stream, const Product& product);  // Запись бинарной записи
 };

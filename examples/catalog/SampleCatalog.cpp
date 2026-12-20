@@ -18,7 +18,7 @@ void build_sample_catalog(Catalog& catalog)
         Category category(id, parent, String(name));
         for (const auto& property : properties)
             category.add_property(property);
-        catalog.get_categories().push_back(category);
+        catalog.add_category(category);
     };
     add_category(1, 0, "Ноутбуки", {warranty, laptop_ram, laptop_storage, screen_type, touchscreen});
     add_category(6, 0, "Смартфоны", {warranty, memory, screen_type, network_5g});
@@ -33,7 +33,7 @@ void build_sample_catalog(Catalog& catalog)
         product.set_property_value(warranty, IntegerPropertyValue(warranty_months));
         if (extra)
             extra(product);
-        catalog.products_of(category).add(product);
+        catalog.add_product(product);
     };
 
     // Ноутбуки

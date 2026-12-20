@@ -1,6 +1,7 @@
 #include "ProductFilter.h"
 #include "Product.h"
 #include "../../errors/InputError.h"
+#include <memory>
 
 namespace product_filter_helpers
 {
@@ -13,18 +14,18 @@ namespace product_filter_helpers
 
     // Новая копия условия: тип условия однозначно задаётся типом характеристики,
     // поэтому копируем конструктором копирования конкретного класса
-    FilterCondition* copy_condition(const FilterCondition& condition)
+    std::unique_ptr<FilterCondition> copy_condition(const FilterCondition& condition)
     {
         switch (condition.get_definition().get_type())
         {
             case PropertyType::Text:
-                return new TextFilterCondition(static_cast<const TextFilterCondition&>(condition));
+                return std::make_unique<TextFilterCondition>(static_cast<const TextFilterCondition&>(condition));
             case PropertyType::Integer:
-                return new IntegerFilterCondition(static_cast<const IntegerFilterCondition&>(condition));
+                return std::make_unique<IntegerFilterCondition>(static_cast<const IntegerFilterCondition&>(condition));
             case PropertyType::Real:
-                return new RealFilterCondition(static_cast<const RealFilterCondition&>(condition));
+                return std::make_unique<RealFilterCondition>(static_cast<const RealFilterCondition&>(condition));
             case PropertyType::Boolean:
-                return new BooleanFilterCondition(static_cast<const BooleanFilterCondition&>(condition));
+                return std::make_unique<BooleanFilterCondition>(static_cast<const BooleanFilterCondition&>(condition));
         }
         return nullptr;
     }
@@ -62,18 +63,14 @@ BooleanFilterCondition::BooleanFilterCondition(const PropertyDefinition& definit
     product_filter_helpers::check_condition_type(definition, PropertyType::Boolean);
 }
 
-// При уничтожении фильтра удаляются все его условия
-
-ProductFilter::~ProductFilter()
-{
-    for (auto& [property_id, condition] : conditions)
-        delete condition;
-}
+ProductFilter::~ProductFilter() = default;
 
 ProductFilter::ProductFilter(const ProductFilter& other)
 {
+    ProductFilter copy;
     for (const auto& [property_id, condition] : other.conditions)
-        conditions.emplace(property_id, product_filter_helpers::copy_condition(*condition));
+        copy.conditions.emplace(property_id, product_filter_helpers::copy_condition(*condition));
+    conditions.swap(copy.conditions);
 }
 
 ProductFilter& ProductFilter::operator=(const ProductFilter& other)
@@ -92,26 +89,20 @@ ProductFilter::ProductFilter(ProductFilter&& other) noexcept
 ProductFilter& ProductFilter::operator=(ProductFilter&& other) noexcept
 {
     if (this != &other)
-    {
-        for (auto& [property_id, condition] : conditions)
-            delete condition;
         conditions = std::move(other.conditions);
-    }
     return *this;
 }
 
 // Установка условия. Прежнее условие той же характеристики удаляется.
 void ProductFilter::add_condition(FilterCondition* condition)
 {
+    std::unique_ptr<FilterCondition> owner(condition);
     const int property_id = condition->get_definition().get_id();
     const auto it = conditions.find(property_id);
     if (it != conditions.end())
-    {
-        delete it->second;
-        it->second = condition;
-    }
+        it->second = std::move(owner);
     else
-        conditions.emplace(property_id, condition);
+        conditions.emplace(property_id, std::move(owner));
 }
 
 // Удаление условия по ID характеристики
@@ -120,7 +111,6 @@ bool ProductFilter::remove_condition(int property_id)
     const auto it = conditions.find(property_id);
     if (it == conditions.end())
         return false;
-    delete it->second;
     conditions.erase(it);
     return true;
 }

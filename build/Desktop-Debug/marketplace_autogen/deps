@@ -22,6 +22,7 @@ marketplace_autogen/timestamp: \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/main.cpp \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/History.cpp \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/History.h \
+	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/History.tpp \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/accounts/Account.cpp \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/accounts/Account.h \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/model/accounts/Administrator.cpp \
@@ -62,6 +63,7 @@ marketplace_autogen/timestamp: \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/storage/TextFile.h \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/storage/input.cpp \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/storage/input.h \
+	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/storage/input.tpp \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/ui/AdminWindow.cpp \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/ui/AdminWindow.h \
 	/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/ui/CartDialog.cpp \
@@ -208,6 +210,7 @@ marketplace_autogen/timestamp: \
 	/usr/include/c++/15/bits/exception_defines.h \
 	/usr/include/c++/15/bits/exception_ptr.h \
 	/usr/include/c++/15/bits/formatfwd.h \
+	/usr/include/c++/15/bits/fstream.tcc \
 	/usr/include/c++/15/bits/functexcept.h \
 	/usr/include/c++/15/bits/functional_hash.h \
 	/usr/include/c++/15/bits/hash_bytes.h \
@@ -329,6 +332,7 @@ marketplace_autogen/timestamp: \
 	/usr/include/c++/15/ext/string_conversions.h \
 	/usr/include/c++/15/ext/type_traits.h \
 	/usr/include/c++/15/format \
+	/usr/include/c++/15/fstream \
 	/usr/include/c++/15/functional \
 	/usr/include/c++/15/generator \
 	/usr/include/c++/15/initializer_list \
@@ -383,8 +387,10 @@ marketplace_autogen/timestamp: \
 	/usr/include/c++/15/vector \
 	/usr/include/c++/15/version \
 	/usr/include/c++/15/x86_64-redhat-linux/bits/atomic_word.h \
+	/usr/include/c++/15/x86_64-redhat-linux/bits/basic_file.h \
 	/usr/include/c++/15/x86_64-redhat-linux/bits/c++allocator.h \
 	/usr/include/c++/15/x86_64-redhat-linux/bits/c++config.h \
+	/usr/include/c++/15/x86_64-redhat-linux/bits/c++io.h \
 	/usr/include/c++/15/x86_64-redhat-linux/bits/c++locale.h \
 	/usr/include/c++/15/x86_64-redhat-linux/bits/cpu_defines.h \
 	/usr/include/c++/15/x86_64-redhat-linux/bits/ctype_base.h \

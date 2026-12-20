@@ -72,6 +72,7 @@ public:
         : byte_length(std::exchange(other.byte_length, 0)), data(std::exchange(other.data, nullptr)) {}
 
     String& operator=(const String& other);                                                         // Оператор присваивания
+    String& operator=(String&& other) noexcept;                                                     // Перемещающее присваивание
 
     int get_length() const;                                                                         // Длина строки в байтах
     int length() const;                                                                             // Число символов UTF-8 (не байтов)

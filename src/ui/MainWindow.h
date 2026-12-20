@@ -62,7 +62,7 @@ private:
     Ui::MainWindow* ui = nullptr;
     User current_user;
     std::vector<User>& users;                                // Все аккаунты (users.txt)
-    History history;                                         // Единый стек отмены всех действий
+    History history;                                         // Общая история изменений текущей сессии
     Catalog catalog;
     std::vector<Review> reviews;                             // Все отзывы (replies.bin)
     std::vector<Order> orders;                               // Все заказы (orders/*.bin)

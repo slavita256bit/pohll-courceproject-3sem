@@ -29,6 +29,7 @@ set(MODEL_SOURCES
     src/model/catalog/PropertyValue.h
     src/model/History.cpp
     src/model/History.h
+    src/model/History.tpp
     src/model/accounts/Account.cpp
     src/model/accounts/Account.h
     src/model/accounts/User.cpp
@@ -62,6 +63,7 @@ set(MODEL_SOURCES
     src/storage/File.h
     src/storage/input.cpp
     src/storage/input.h
+    src/storage/input.tpp
     src/storage/TextFile.h
     src/storage/TextFile.tpp
     src/storage/BinaryFile.h

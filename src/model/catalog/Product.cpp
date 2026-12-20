@@ -37,60 +37,49 @@ void Product::set_quantity(int value)
     this->quantity = value;
 }
 
-// Чтение бинарной записи: все поля одной строкой, затем централизованная проверка полей
-void Product::read_binary(std::istream& stream)
+// Чтение бинарной записи с централизованной проверкой полей
+std::fstream& operator>>(std::fstream& stream, Product& product)
 {
-    input::read_fields(stream, id, category_id, name, description, price, quantity, brand, image_path, active, property_values);
+    stream >> product.id >> product.category_id >> product.name >> product.description
+           >> product.price >> product.quantity >> product.brand >> product.image_path
+           >> product.active >> product.property_values;
 
-    validation::check_int(id, 1, MAX_TEXT_ID, String("идентификатор товара"));
-    validation::check_int(category_id, 1, MAX_TEXT_ID, String("идентификатор категории"));
-    validation::check_text(name, String("название"));
-    validation::check_text(description, String("описание"));
-    validation::check_brand(brand);
-    validation::check_price(price);
-    validation::check_quantity(quantity);
+    validation::check_int(product.id, 1, MAX_TEXT_ID, String("идентификатор товара"));
+    validation::check_int(product.category_id, 1, MAX_TEXT_ID, String("идентификатор категории"));
+    validation::check_text(product.name, String("название"));
+    validation::check_text(product.description, String("описание"));
+    validation::check_brand(product.brand);
+    validation::check_price(product.price);
+    validation::check_quantity(product.quantity);
+    return stream;
 }
 
 // Запись полей товара
-void Product::write_binary(std::ostream& stream) const
+std::fstream& operator<<(std::fstream& stream, const Product& product)
 {
-    validation::check_int(id, 1, MAX_TEXT_ID, String("идентификатор товара"));
-    validation::check_int(category_id, 1, MAX_TEXT_ID, String("идентификатор категории"));
-    input::write_fields(stream, id, category_id, name, description, price, quantity,
-                        brand, image_path, active, property_values);
+    validation::check_int(product.id, 1, MAX_TEXT_ID, String("идентификатор товара"));
+    validation::check_int(product.category_id, 1, MAX_TEXT_ID, String("идентификатор категории"));
+    stream << product.id << product.category_id << product.name << product.description
+           << product.price << product.quantity << product.brand << product.image_path
+           << product.active << product.property_values;
+    return stream;
 }
 
 int Product::get_id() const { return id; }
-
 void Product::set_id(int value) { id = value; }
-
 int Product::get_category_id() const { return category_id; }
-
 void Product::set_category_id(int value) { category_id = value; }
-
 const String& Product::get_name() const { return name; }
-
 void Product::set_name(const String& value) { name = value; }
-
 const String& Product::get_brand() const { return brand; }
-
 void Product::set_brand(const String& value) { brand = value; }
-
 const String& Product::get_description() const { return description; }
-
 void Product::set_description(const String& value) { description = value; }
-
 const String& Product::get_image_path() const { return image_path; }
-
 int Product::get_price() const { return price; }
-
 void Product::set_price(int value) { price = value; }
-
 int Product::get_quantity() const { return quantity; }
-
 bool Product::is_active() const { return active; }
-
 void Product::set_active(bool value) { active = value; }
-
 bool Product::operator<(const Product& other) const { return id < other.id; }
 bool Product::operator==(const Product& other) const { return id == other.id; }

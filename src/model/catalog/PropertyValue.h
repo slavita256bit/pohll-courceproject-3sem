@@ -1,10 +1,8 @@
 #pragma once
 #include "../../containers/String.h"
-#include "../../storage/input.h"
 #include "PropertyDefinition.h"
 #include <compare>
-#include <istream>
-#include <ostream>
+#include <fstream>
 
 // Базовый класс значения характеристики
 class PropertyValue
@@ -91,6 +89,6 @@ public:
     const PropertyValue& as_value() const;                   // Значение как PropertyValue
     PropertyValue& as_value();
 
-    void read_binary(std::istream& stream);                  // Чтение: тип, затем значение
-    void write_binary(std::ostream& stream) const;           // Запись: тип, затем значение
+    friend std::fstream& operator>>(std::fstream& stream, PropertyOperand& operand);  // Чтение: тип, затем значение
+    friend std::fstream& operator<<(std::fstream& stream, const PropertyOperand& operand);  // Запись: тип, затем значение
 };

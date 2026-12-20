@@ -34,7 +34,7 @@ static void insert_row(QTableWidget* table, int row, int id, const std::vector<Q
 AdminWindow::AdminWindow(User current_user, Catalog& catalog, std::vector<Review>& reviews,
                          std::vector<Order>& orders, std::vector<User>& users, History& history,
                          String data_dir, QWidget* parent)
-    : QMainWindow(parent), current_user(std::move(current_user)), catalog(catalog), reviews(reviews),
+    : QMainWindow(parent, Qt::Window), current_user(std::move(current_user)), catalog(catalog), reviews(reviews),
       orders(orders), users(users), history(history), data_dir(std::move(data_dir))
 {
     ui = new Ui::AdminWindow;
@@ -89,7 +89,7 @@ void AdminWindow::add_product()
         this->catalog.load(this->data_dir);
         // Новый ID выдаётся после загрузки данных, а не из открытой формы
         product.set_id(this->catalog.next_product_id());
-        Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).add_product(product);
+        this->catalog.add_product(product);
         this->catalog.save(this->data_dir);
         emit catalog_changed();
         refresh_products_table();
@@ -115,7 +115,7 @@ void AdminWindow::edit_product()
     {
         Product product = dialog.product();
         this->catalog.load(this->data_dir);
-        Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).edit_product(product);
+        this->catalog.edit_product(product);
         this->catalog.save(this->data_dir);
         emit catalog_changed();
         refresh_products_table();
@@ -136,7 +136,7 @@ void AdminWindow::remove_product()
     try
     {
         this->catalog.load(this->data_dir);
-        Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).remove_product(product_id);
+        this->catalog.delete_product(product_id);
         this->catalog.save(this->data_dir);
         emit catalog_changed();
         refresh_products_table();
@@ -155,7 +155,7 @@ void AdminWindow::add_category()
     {
         Category category = dialog.category();
         this->catalog.load(this->data_dir);
-        Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).add_category(category);
+        this->catalog.add_category(category);
         this->catalog.save(this->data_dir);
         emit catalog_changed();
         refresh_categories_table();
@@ -189,7 +189,7 @@ void AdminWindow::edit_category()
     {
         Category category = dialog.category();
         this->catalog.load(this->data_dir);
-        Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).edit_category(category);
+        this->catalog.edit_category(category);
         this->catalog.save(this->data_dir);
         emit catalog_changed();
         refresh_categories_table();
@@ -216,8 +216,8 @@ void AdminWindow::reply_to_review()
     {
         String reply = to_model(text.trimmed());
         load_reviews(this->data_dir, this->reviews);       // свежие отзывы с диска
-        Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history)
-            .reply_to_review(review_id, reply);
+        Administrator(this->current_user)
+            .reply_to_review(review_id, reply, this->reviews, this->history);
         save_reviews(this->data_dir, this->reviews);
         emit reviews_changed();
         refresh_reviews_table();
@@ -238,7 +238,7 @@ void AdminWindow::confirm_order()
     try
     {
         load_orders(this->data_dir, this->orders);         // свежие заказы с диска
-        Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).confirm_order(order_id);
+        Administrator(this->current_user).confirm_order(order_id, this->orders);
         save_orders(this->data_dir, this->orders);
         emit orders_changed();
         refresh_orders_table();
@@ -257,7 +257,7 @@ void AdminWindow::add_user()
     {
         User user = dialog.user();
         load_users(this->data_dir, this->users);           // свежие аккаунты с диска
-        Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).add_user(user);
+        Administrator(this->current_user).add_user(user, this->users, this->history);
         save_users(this->data_dir, this->users);
         emit users_changed();
         refresh_users_table();
@@ -283,7 +283,7 @@ void AdminWindow::edit_user()
     {
         User user = dialog.user();
         load_users(this->data_dir, this->users);
-        Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).edit_user(user);
+        Administrator(this->current_user).edit_user(user, this->users, this->history);
         save_users(this->data_dir, this->users);
         emit users_changed();
         refresh_users_table();
@@ -305,7 +305,7 @@ void AdminWindow::remove_user()
     try
     {
         load_users(this->data_dir, this->users);
-        removed = Administrator(this->current_user, this->catalog, this->users, this->orders, this->reviews, this->history).remove_user(user_id);
+        removed = Administrator(this->current_user).remove_user(user_id, this->users, this->history);
         if (removed)
             save_users(this->data_dir, this->users);
         if (removed)

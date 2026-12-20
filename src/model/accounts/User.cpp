@@ -5,6 +5,7 @@
 #include "../../storage/TextFile.h"
 #include "../../storage/input.h"
 #include <algorithm>
+#include <set>
 #include <utility>
 
 // Полный конструктор профиля
@@ -43,13 +44,20 @@ void load_users(const String& directory, std::vector<User>& users)
         users.clear();
     }
 
-    // Проверка ролей и миграция plaintext-паролей старого файла на хеши
+    // Проверка ID, логинов, ролей и миграция plaintext-паролей старого файла на хеши
     bool migrated = false;
+    std::set<int> user_ids;
+    std::set<String> user_logins;
     for (auto& user : users)
     {
         validation::check_int(user.get_id(), 1, MAX_TEXT_ID, String("идентификатор аккаунта"));
+        if (!user_ids.insert(user.get_id()).second)
+            throw ErrorFile(ErrorCode::FileRead, "Повторяющийся идентификатор аккаунта");
+        if (!user_logins.insert(user.get_login()).second)
+            throw ErrorFile(ErrorCode::FileRead, "Повторяющийся логин аккаунта");
+
         const int role = static_cast<int>(user.get_role());
-        if (role < static_cast<int>(Role::Buyer) || role > static_cast<int>(Role::Administrator))
+        if (role != static_cast<int>(Role::Buyer) && role != static_cast<int>(Role::Administrator))
             throw ErrorFile(ErrorCode::FileRead, "Недопустимая роль аккаунта");
         if (!user.is_password_hashed())
         {
@@ -130,7 +138,5 @@ int next_user_id(const std::vector<User>& users)
 
 // Сохранение аккаунтов в users.txt
 void save_users(const String& directory, const std::vector<User>& users) { TextFile<User>(directory + "/users.txt").save(users); }
-
 const String& User::get_phone() const { return phone; }
-
 const String& User::get_address() const { return address; }

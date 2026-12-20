@@ -54,7 +54,7 @@ MainWindow::MainWindow(const User& user, std::vector<User>& users, QWidget* pare
     ui = new Ui::MainWindow;
     ui->setupUi(this);
 
-    // Единый стек отмены для каталога, отзывов, заказов и аккаунтов
+    // Общая история изменений для каталога, отзывов, аккаунтов и корзины
     this->catalog.set_history(&this->history);
 
     connect(ui->actionExit, &QAction::triggered, this, &QWidget::close);
@@ -100,7 +100,7 @@ MainWindow::MainWindow(const User& user, std::vector<User>& users, QWidget* pare
         if (authenticate(this->users, this->current_user, this))
         {
             this->cart = Cart(this->current_user.get_id());
-            this->history.clear();                           // стек отмены привязан к прежней сессии
+            this->history.clear();                           // история привязана к прежней сессии
             // Окна прежней роли закрываются: они работают с устаревшим пользователем
             if (this->admin_window)
                 this->admin_window->close();
@@ -133,7 +133,7 @@ MainWindow::MainWindow(const User& user, std::vector<User>& users, QWidget* pare
         // Сигналы AdminWindow только обновляют интерфейс главного окна
         auto* admin = new AdminWindow(this->current_user, this->catalog, this->reviews,
                                              this->orders, this->users, this->history, data_directory(),
-                                             nullptr);
+                                             this);
         admin->setAttribute(Qt::WA_DeleteOnClose);
         this->admin_window = admin;
         connect(admin, &QObject::destroyed, this, [this] { this->admin_window = nullptr; });
@@ -376,8 +376,8 @@ void MainWindow::add_to_cart(const Product& product)
 {
     try
     {
-        Buyer buyer(this->current_user, this->cart, this->catalog, this->orders, this->reviews, this->history);
-        buyer.add_to_cart(product.get_id());
+        Buyer buyer(this->current_user);
+        buyer.add_to_cart(product.get_id(), this->cart, this->catalog, this->history);
         save_cart();
     }
     catch (const Error& error)
@@ -394,8 +394,8 @@ void MainWindow::remove_from_cart(const Product& product)
 {
     try
     {
-        Buyer buyer(this->current_user, this->cart, this->catalog, this->orders, this->reviews, this->history);
-        buyer.remove_from_cart(product.get_id());
+        Buyer buyer(this->current_user);
+        buyer.remove_from_cart(product.get_id(), this->cart, this->history);
         save_cart();
     }
     catch (const Error& error)
@@ -412,8 +412,8 @@ void MainWindow::clear_cart()
 {
     try
     {
-        Buyer buyer(this->current_user, this->cart, this->catalog, this->orders, this->reviews, this->history);
-        buyer.clear_cart();
+        Buyer buyer(this->current_user);
+        buyer.clear_cart(this->cart, this->history);
         save_cart();
     }
     catch (const Error& error)
@@ -441,8 +441,8 @@ void MainWindow::checkout()
     {
         this->catalog.load(data_directory());
         load_orders(data_directory(), this->orders);
-        Buyer buyer(this->current_user, this->cart, this->catalog, this->orders, this->reviews, this->history);
-        buyer.place_order(to_model(address.trimmed()));
+        Buyer buyer(this->current_user);
+        buyer.place_order(to_model(address.trimmed()), this->cart, this->catalog, this->orders);
         // Сохраняются только остатки, заказы и корзина
         this->catalog.save(data_directory());
         save_orders(data_directory(), this->orders);
@@ -501,7 +501,7 @@ void MainWindow::change_password()
     }
 }
 
-// Отмена последнего действия любого типа (единый стек History)
+// Отмена последней записи в общей истории изменений
 void MainWindow::undo_last()
 {
     if (this->history.empty())
@@ -537,7 +537,7 @@ void MainWindow::undo_last()
     }
     catch (const Error& error)
     {
-        // Правка возвращается в стек, а состояние перечитывается с диска
+        // Правка возвращается в историю, а состояние перечитывается с диска
         this->history.push(change);
         try
         {
@@ -608,8 +608,8 @@ void MainWindow::submit_review(int product_id, int rating, const QString& text)
 {
     try
     {
-        Buyer buyer(this->current_user, this->cart, this->catalog, this->orders, this->reviews, this->history);
-        buyer.submit_review(product_id, rating, to_model(text));
+        Buyer buyer(this->current_user);
+        buyer.submit_review(product_id, rating, to_model(text), this->orders, this->reviews, this->history);
         save_reviews(data_directory(), this->reviews);
         emit reviews_changed();
         statusBar()->showMessage(tr("Отзыв сохранён."), 5000);
@@ -1011,4 +1011,8 @@ static int columns_for_width(int width) { return std::clamp(width / 300, 2, 4); 
 String MainWindow::data_directory() { return app_data_directory(); }
 // Количество товара в корзине
 int MainWindow::cart_quantity(int product_id) const { return this->cart.quantity_of(product_id); }
-MainWindow::~MainWindow() { delete ui; }
+MainWindow::~MainWindow()
+{
+    delete this->admin_window;
+    delete ui;
+}

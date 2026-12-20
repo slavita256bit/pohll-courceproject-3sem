@@ -35,6 +35,5 @@ LoginDialog::LoginDialog(QWidget* parent)
 LoginDialog::~LoginDialog() { delete ui; }
 QString LoginDialog::login() const { return ui->loginEdit->text().trimmed(); }
 QString LoginDialog::password() const { return ui->passwordEdit->text(); }
-
 bool LoginDialog::is_registration() const { return registration; }
 void LoginDialog::show_error(const QString& message) { ui->errorLabel->setText(message); }

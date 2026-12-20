@@ -1,7 +1,7 @@
 #include "File.h"
+#include <filesystem>
 
 File::~File() = default;
-#include <filesystem>
 
 // Открытие файла
 std::fstream File::open(const String& target, std::ios::openmode access) const

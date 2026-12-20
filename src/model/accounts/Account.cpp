@@ -1,6 +1,8 @@
 #include "Account.h"
 #include "../validation.h"
 #include "../../storage/input.h"
+#include <algorithm>
+#include <cctype>
 #include <format>
 #include <functional>
 #include <string_view>
@@ -73,15 +75,17 @@ std::ostream& operator<<(std::ostream& stream, const Account& account)
 }
 
 // true для сохранённого хеша (ровно 16 hex-символов)
-bool Account::is_password_hashed() const { return password_hash.get_length() == 16; }
-
+bool Account::is_password_hashed() const
+{
+    return password_hash.get_length() == 16
+        && std::ranges::all_of(password_hash, [](char ch)
+        {
+            return std::isxdigit(static_cast<unsigned char>(ch)) != 0;
+        });
+}
 // Установка готового хеша без валидации (редактирование аккаунта без смены пароля)
 void Account::set_password_hash(const String& hash_value) { password_hash = hash_value; }
-
 int Account::get_id() const { return id; }
-
 const String& Account::get_login() const { return login; }
-
 Role Account::get_role() const { return role; }
-
 const String& Account::get_password_hash() const { return password_hash; }

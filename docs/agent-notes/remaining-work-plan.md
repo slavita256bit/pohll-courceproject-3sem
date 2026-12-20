@@ -25,11 +25,11 @@
 - Новый `src/storage/FileLock.{h,cpp}`: RAII, в конструкторе блокирует `<path>.lock` (POSIX `flock(LOCK_EX)`, Windows `LockFileEx`), в деструкторе снимает.
 - В `MainWindow` все операции с `data/` (load/save каталога, корзины, отзывов, заказов, пользователей) оборачиваются в `with_data_lock(fn)` -- один lock-файл на весь каталог данных, берётся на время операции. Внутри одного процесса разделяемое состояние и так общее, lock защищает от второго экземпляра.
 
-## 3. Единый стек отмены (History)
+## 3. Общая история изменений (History)
 
 - Новый `src/model/History.h`: `ProductChange`, `CategoryChange` (уже были в Catalog.h -- переносим), плюс новые `ReviewChange`, `OrderChange` (Placed -- с корзиной и прежними остатками; Confirmed -- прежний статус), `UserChange`, `CartChange` (бывший CartSnapshot). `using Change = std::variant<...>`; класс `History` со стеком, `push()` назначает seq через `next_undo_sequence()`, глубина `UNDO_DEPTH = 10`.
 - `Catalog`, `ReviewStore`, `OrderStore`, `UserStore` получают `set_history(History*)` (nullptr в старых тестах -- тогда стек не пишется). `push_undo` в Catalog пишет в History.
-- `MainWindow::undo_last()` -- pop из History и применение через std::visit: товар/категория → `Catalog::apply_undo`, отзыв → `ReviewStore::apply_undo`, заказ → `OrderStore::apply_undo` + восстановление остатков через `Catalog::set_product_quantity` + корзина, пользователь → `UserStore::apply_undo`, корзина → восстановление снимка. Затем сохранение затронутых файлов и обновление UI. Это чинит и undo категорий (теперь единый стек, а не только стек каталога).
+- `MainWindow::undo_last()` -- pop из History и применение через std::visit: товар/категория → `Catalog::apply_undo`, отзыв → `ReviewStore::apply_undo`, заказ → `OrderStore::apply_undo` + восстановление остатков через `Catalog::set_product_quantity` + корзина, пользователь → `UserStore::apply_undo`, корзина → восстановление снимка. Затем сохранение затронутых файлов и обновление UI. Это чинит и undo категорий (теперь общая история, а не только история каталога).
 
 ## 4. Заказы
 

@@ -2,6 +2,7 @@
 #include "../../errors/ErrorFile.h"
 #include "../../storage/BinaryFile.h"
 #include "../../storage/File.h"
+#include "../../storage/input.h"
 #include <algorithm>
 #include <filesystem>
 #include <map>
@@ -116,31 +117,36 @@ bool has_ordered(const std::vector<Order>& orders, int buyer_id, int product_id)
 
 // Подтверждение заказа переводит его в отправленный
 void Order::confirm() { this->status = OrderStatus::Sent; }
-
 // Порядок позиций заказа -- по ID товара
 bool OrderItem::operator<(const OrderItem& other) const { return product_id < other.product_id; }
-
 int OrderItem::get_product_id() const { return product_id; }
-
 int OrderItem::get_quantity() const { return quantity; }
-
 int OrderItem::get_unit_price() const { return unit_price; }
 
-void OrderItem::read_binary(std::istream& stream) { input::read_fields(stream, product_id, quantity, unit_price); }
-void OrderItem::write_binary(std::ostream& stream) const { input::write_fields(stream, product_id, quantity, unit_price); }
+std::fstream& operator>>(std::fstream& stream, OrderItem& item)
+{
+    return stream >> item.product_id >> item.quantity >> item.unit_price;
+}
+
+std::fstream& operator<<(std::fstream& stream, const OrderItem& item)
+{
+    return stream << item.product_id << item.quantity << item.unit_price;
+}
 
 int Order::get_id() const { return id; }
-
 int Order::get_buyer_id() const { return buyer_id; }
-
 const String& Order::get_delivery_address() const { return delivery_address; }
-
 OrderStatus Order::get_status() const { return status; }
-
 const std::set<OrderItem>& Order::get_items() const { return items; }
-
 void Order::set_delivery_address(const String& address) { delivery_address = address; }
 void Order::add_item(const OrderItem& item) { items.insert(item); }
 
-void Order::read_binary(std::istream& stream) { input::read_fields(stream, id, buyer_id, delivery_address, status, items); }
-void Order::write_binary(std::ostream& stream) const { input::write_fields(stream, id, buyer_id, delivery_address, status, items); }
+std::fstream& operator>>(std::fstream& stream, Order& order)
+{
+    return stream >> order.id >> order.buyer_id >> order.delivery_address >> order.status >> order.items;
+}
+
+std::fstream& operator<<(std::fstream& stream, const Order& order)
+{
+    return stream << order.id << order.buyer_id << order.delivery_address << order.status << order.items;
+}

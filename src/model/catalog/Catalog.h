@@ -12,13 +12,13 @@ class Catalog
 private:
     std::vector<Category> categories;                        // Все категории
     std::map<int, CategoryProducts> products;                // Товары по ID конечной категории
-    History* history = nullptr;                              // Единый стек отмены (nullptr -- без записи отмен)
+    History* history = nullptr;                              // Общая история изменений (необязательная)
 
     void push_undo(Change* change);                          // Добавление записи об изменении в историю
     void validate_category(const Category& category, bool is_new) const;  // Проверка категории
 
 public:
-    void set_history(History* stack);                             // Единый стек отмены (nullptr -- без записи)
+    void set_history(History* stack);                             // Подключение общей истории; nullptr отключает запись
 
     const std::vector<Category>& get_categories() const;          // Все категории
     const std::map<int, CategoryProducts>& get_products() const;  // Товары по ID конечной категории
@@ -31,12 +31,12 @@ public:
     int next_category_id() const;                            // Свободный идентификатор категории
     Product* find_product(int product_id);
 
-    void add_category(const Category& category);             // Добавление категории (с отменой)
-    void edit_category(const Category& category);            // Изменение категории (с отменой)
+    void add_category(const Category& category);             // Добавление категории
+    void edit_category(const Category& category);            // Изменение категории
     void add_product(const Product& product);                // Добавление товара (с отменой)
     void edit_product(const Product& product);               // Изменение товара (с отменой)
     void delete_product(int product_id);                     // Удаление: товар становится неактивным (с отменой)
-    void set_product_quantity(int product_id, int quantity); // Остаток без записи в стек отмены (восстановление при отмене заказа)
+    void set_product_quantity(int product_id, int quantity); // Остаток без записи в историю (восстановление при отмене)
 
     void load(const String& directory);                      // Загрузка каталога из каталога данных
     void save(const String& directory) const;                // Сохранение каталога в каталог данных

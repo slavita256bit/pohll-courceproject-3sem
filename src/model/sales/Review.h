@@ -1,5 +1,6 @@
 #pragma once
 #include "../../containers/String.h"
+#include <fstream>
 #include <vector>
 
 class Review
@@ -32,8 +33,8 @@ public:
     void set_review(int rating, const String& text);         // Новая или изменённая оценка с отзывом
     void set_reply(const String& text);                      // Ответ администратора
 
-    void read_binary(std::istream& stream);                  // Чтение бинарной записи
-    void write_binary(std::ostream& stream) const;           // Запись бинарной записи
+    friend std::fstream& operator>>(std::fstream& stream, Review& review);  // Чтение бинарной записи
+    friend std::fstream& operator<<(std::fstream& stream, const Review& review);  // Запись бинарной записи
 
     // Чтение и запись списка отзывов в replies.bin
     friend void load_reviews(const String& directory, std::vector<Review>& reviews);
@@ -41,5 +42,5 @@ public:
 
     // Средняя оценка и отзывы заданного товара
     friend double average_rating(const std::vector<Review>& reviews, int product_id);
-    friend std::vector<const Review*> reviews_of_product( const std::vector<Review>& reviews, int product_id);
+    friend std::vector<const Review*> reviews_of_product(const std::vector<Review>& reviews, int product_id);
 };

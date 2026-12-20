@@ -51,7 +51,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "marketplace::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-marketplace-Debug-2a738b465d2ecdf28735.json",
+					"jsonFile" : "target-marketplace-Debug-5371e293d996f920dc2d.json",
 					"name" : "marketplace",
 					"projectIndex" : 0
 				},
@@ -79,7 +79,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "sample-catalog::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-sample-catalog-Debug-67e8d5e28859adc0c030.json",
+					"jsonFile" : "target-sample-catalog-Debug-25ec6989399efb4686ff.json",
 					"name" : "sample-catalog",
 					"projectIndex" : 0
 				},

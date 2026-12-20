@@ -73,23 +73,25 @@ std::vector<const Review*> reviews_of_product(const std::vector<Review>& reviews
 }
 
 // Чтение бинарной записи: id товар покупатель оценка текст наличие_ответа ответ
-void Review::read_binary(std::istream& stream) { input::read_fields(stream, id, product_id, buyer_id, rating, text, replied, reply); }
+std::fstream& operator>>(std::fstream& stream, Review& review)
+{
+    return stream >> review.id >> review.product_id >> review.buyer_id >> review.rating
+                  >> review.text >> review.replied >> review.reply;
+}
+
 // Запись бинарной записи
-void Review::write_binary(std::ostream& stream) const { input::write_fields(stream, id, product_id, buyer_id, rating, text, replied, reply); }
+std::fstream& operator<<(std::fstream& stream, const Review& review)
+{
+    return stream << review.id << review.product_id << review.buyer_id << review.rating
+                  << review.text << review.replied << review.reply;
+}
 
 // Сохранение отзывов в replies.bin
 void save_reviews(const String& directory, const std::vector<Review>& reviews) { BinaryFile<Review>(directory + "/replies.bin").save(reviews); }
-
 int Review::get_id() const { return id; }
-
 int Review::get_product_id() const { return product_id; }
-
 int Review::get_buyer_id() const { return buyer_id; }
-
 int Review::get_rating() const { return rating; }
-
 const String& Review::get_text() const { return text; }
-
 bool Review::has_reply() const { return replied; }
-
 const String& Review::get_reply() const { return reply; }

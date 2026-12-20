@@ -22,7 +22,7 @@
         "x": 75,
         "y": 37.5
       },
-      "text": "Вх.: cart, address\nПр.: item, product,\nstock, quantity, order\nВых.: status",
+      "text": "Вх.: cart, catalog,\naddress, orders\nПр.: item, product, order\nВых.: status",
       "textSize": 7.2
     },
     {
@@ -549,7 +549,7 @@
       "gap": 6,
       "width": 128,
       "height": 37,
-      "text": "Метод Buyer::place_order().\ncart – корзина покупателя, тип Cart&.\naddress – адрес доставки, тип String&.\nitem – текущая позиция корзины, тип CartItem*.\nproduct – товар из позиции item, тип Product&.\nstock – остаток товара, тип int.\nquantity – количество товара в позиции item, тип int.\norder – заказ из позиций корзины, тип Order.\nstatus – результат оформления заказа, тип bool."
+      "text": "Метод Buyer::place_order().\ncart – корзина покупателя, тип Cart&.\ncatalog – каталог и остатки, тип Catalog&.\norders – список всех заказов, тип std::vector<Order>&.\naddress – адрес доставки, тип const String&.\nitem – текущая позиция корзины, тип const CartItem&.\nproduct – товар из позиции item, тип const Product*.\nstock – остаток товара, тип int.\nquantity – количество товара в позиции item, тип int.\norder – заказ из позиций корзины, тип Order.\nstatus – результат оформления заказа, тип bool."
     },
     {
       "id": "comment-address",

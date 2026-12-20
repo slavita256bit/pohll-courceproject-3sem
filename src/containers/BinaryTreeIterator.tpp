@@ -1,4 +1,5 @@
 #pragma once
+#include "BinaryTreeIterator.h"
 #include <ranges>
 
 // Обход по порядку ключа

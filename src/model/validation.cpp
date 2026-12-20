@@ -1,5 +1,6 @@
 #include "validation.h"
 #include "../errors/InputError.h"
+#include <algorithm>
 #include <cctype>
 #include <cmath>
 
@@ -19,7 +20,17 @@ namespace validation
     {
         if (login.length() < MIN_LOGIN_LENGTH || login.length() > MAX_LENGTH)
             throw InputError(ErrorCode::ValueOutOfRange, "Логин от 3 до 80 символов", "логин");
-        if (!login.is_english() || login[0] == '-')
+
+        const auto is_letter = [](char ch)
+        {
+            return (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z');
+        };
+        const auto is_allowed = [&is_letter](char ch)
+        {
+            return is_letter(ch) || std::isdigit(static_cast<unsigned char>(ch))
+                || ch == '-' || ch == '_';
+        };
+        if (!std::ranges::all_of(login, is_allowed) || !std::ranges::any_of(login, is_letter) || login[0] == '-')
             throw InputError(ErrorCode::InvalidField, "Нужен логин из латинских букв, цифр, '_' и '-'", "логин");
     }
 

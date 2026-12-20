@@ -1,8 +1,6 @@
 #pragma once
 #include "../../containers/String.h"
-#include "../../storage/input.h"
-#include <istream>
-#include <ostream>
+#include <fstream>
 #include <set>
 #include <vector>
 
@@ -29,8 +27,8 @@ public:
     int get_quantity() const;                                // Количество
     int get_unit_price() const;                              // Цена единицы при оформлении
 
-    void read_binary(std::istream& stream);                  // Чтение бинарной записи одной строкой полей
-    void write_binary(std::ostream& stream) const;           // Запись бинарной записи одной строкой полей
+    friend std::fstream& operator>>(std::fstream& stream, OrderItem& item);  // Чтение бинарной позиции
+    friend std::fstream& operator<<(std::fstream& stream, const OrderItem& item);  // Запись бинарной позиции
 
     bool operator<(const OrderItem& other) const;            // Порядок позиций -- по товару
 };
@@ -58,8 +56,8 @@ public:
     void add_item(const OrderItem& item);                    // Добавить товарную позицию
     void confirm();                                          // Подтверждение администратором
 
-    void read_binary(std::istream& stream);                  // Чтение бинарной записи одной строкой полей
-    void write_binary(std::ostream& stream) const;           // Запись бинарной записи одной строкой полей
+    friend std::fstream& operator>>(std::fstream& stream, Order& order);  // Чтение бинарного заказа
+    friend std::fstream& operator<<(std::fstream& stream, const Order& order);  // Запись бинарного заказа
 
     // Чтение и запись заказов по покупателям
     friend void load_orders(const String& directory, std::vector<Order>& orders);
@@ -69,6 +67,6 @@ public:
     friend int next_order_id(const std::vector<Order>& orders);
     friend Order* find_order(std::vector<Order>& orders, int order_id);
     friend const Order* find_order(const std::vector<Order>& orders, int order_id);
-    friend std::vector<const Order*> orders_of_buyer( const std::vector<Order>& orders, int buyer_id);
+    friend std::vector<const Order*> orders_of_buyer(const std::vector<Order>& orders, int buyer_id);
     friend bool has_ordered(const std::vector<Order>& orders, int buyer_id, int product_id);
 };

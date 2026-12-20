@@ -1,4 +1,5 @@
 #pragma once
+#include "TextFile.h"
 
 // Загрузка списка текстовых записей
 template<typename T>
@@ -9,7 +10,7 @@ std::vector<T> TextFile<T>::load() const
     while (stream.peek() != std::char_traits<char>::eof())
     {
         T record{};
-        stream >> record;
+        static_cast<std::istream&>(stream) >> record;
         if (stream.fail())
             throw ErrorFile(ErrorCode::FileRead, "Ошибка чтения текстовой записи");
         records.push_back(std::move(record));
@@ -32,7 +33,7 @@ void TextFile<T>::save(const std::vector<T>& records) const
     auto stream = open(this->get_path(), std::ios::out | std::ios::trunc);
     for (const auto& record : records)
     {
-        stream << record << '\n';
+        static_cast<std::ostream&>(stream) << record << '\n';
         if (stream.fail())
             throw ErrorFile(ErrorCode::FileWrite, "Ошибка записи текстовой строки");
     }

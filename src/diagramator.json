@@ -715,21 +715,6 @@
     },
     {
       "source": "classAdministrator",
-      "target": "classProduct",
-      "type": "dependency",
-      "anchors": {
-        "source": {
-          "side": "top",
-          "offset": 0.8
-        },
-        "target": {
-          "side": "bottom",
-          "offset": 0.5
-        }
-      }
-    },
-    {
-      "source": "classAdministrator",
       "target": "classPropertyDefinition",
       "type": "dependency",
       "anchors": {

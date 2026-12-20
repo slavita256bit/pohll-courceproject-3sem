@@ -9,7 +9,7 @@
 
 class Catalog;
 
-// Коллекции приложения, участвующие в отмене (передаются одной ссылкой)
+// Коллекции приложения, необходимые для отмены
 struct UndoContext
 {
     Catalog& catalog;
@@ -58,7 +58,7 @@ public:
 };
 
 // Снимок корзины до изменения
-    class CartChange : public Change
+class CartChange : public Change
 {
 public:
     std::vector<CartItem> cart;                              // Корзина до изменения
@@ -69,30 +69,26 @@ public:
     void undo(UndoContext& context) const override;
 };
 
-// История действий. При очистке удаляются записи об изменениях.
+// История изменений; при очистке её записи удаляются.
 class History
 {
 private:
-    std::stack<Change*> stack;                               // Последние правки, последняя -- наверху
+    std::stack<Change*> stack;                               // Записи об изменениях, последняя -- наверху
 
 public:
     History() = default;
     ~History();
-    History(const History&) = delete;                        // Стек не копируется
+    History(const History&) = delete;                        // История не копируется
     History& operator=(const History&) = delete;
 
     void push(Change* change);                               // Добавление записи об изменении
     Change* pop();                                           // Извлечение последней записи без удаления
-    bool empty() const;                                      // Стек пуст
-    void clear();                                            // Очистка стека
+    bool empty() const;                                      // История пуста
+    void clear();                                            // Очистка истории
 };
 
 template<typename T>
 RecordChange<T>::RecordChange(T record, T previous, bool had_previous, int category_id)
     : record(std::move(record)), previous(std::move(previous)), had_previous(had_previous), category_id(category_id) {}
 
-template<typename T>
-Change::Target RecordChange<T>::target() const { return target_of(record); }
-
-template<typename T>
-void RecordChange<T>::undo(UndoContext& context) const { undo_record(record, previous, had_previous, category_id, context); }
+#include "History.tpp"

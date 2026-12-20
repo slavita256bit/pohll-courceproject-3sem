@@ -64,7 +64,7 @@ void ProductDialog::fill_categories()
 {
     for (const auto& category : this->catalog.get_categories())
     {
-        const bool leaf = std::none_of(this->catalog.get_categories().begin(), this->catalog.get_categories().end(),
+        const bool leaf = std::ranges::none_of(this->catalog.get_categories(),
             [&category](const Category& item) { return item.get_parent_id() == category.get_id(); });
         if (leaf)
             ui->categoryCombo->addItem(to_qt(category.get_name()), category.get_id());

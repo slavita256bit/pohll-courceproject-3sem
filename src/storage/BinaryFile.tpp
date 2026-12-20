@@ -1,4 +1,5 @@
 #pragma once
+#include "BinaryFile.h"
 
 // Загрузка списка бинарных записей
 template<typename T>
@@ -9,7 +10,7 @@ std::vector<T> BinaryFile<T>::load() const
     while (stream.peek() != std::char_traits<char>::eof())
     {
         T record{};
-        record.read_binary(stream);
+        stream >> record;
         if (stream.fail())
             throw ErrorFile(ErrorCode::FileRead, "Ошибка чтения бинарной записи");
         records.push_back(std::move(record));
@@ -27,7 +28,7 @@ void BinaryFile<T>::save(const std::vector<T>& records) const
     auto stream = open(this->get_path(), std::ios::out | std::ios::trunc | std::ios::binary);
     for (const auto& record : records)
     {
-        record.write_binary(stream);
+        stream << record;
         if (stream.fail())
             throw ErrorFile(ErrorCode::FileWrite, "Ошибка записи бинарной записи");
     }
