@@ -309,14 +309,6 @@ void FilterControl::add_condition(ProductFilter& filter) const
     }
 }
 
-enum class CatalogSort
-{
-    PriceAscending,
-    PriceDescending,
-    RatingDescending,
-    RatingAscending
-};
-
 // Поиск и вывод товаров выбранной конечной категории
 void CatalogBrowser::update_catalog()
 {

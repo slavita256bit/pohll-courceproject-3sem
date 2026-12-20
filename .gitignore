@@ -1,1 +1,9 @@
 .idea
+.clangd
+data-backup-*
+*_autogen
+.qt
+.cmake
+.qtc
+.qtc_clangd
+cmake-build-debug

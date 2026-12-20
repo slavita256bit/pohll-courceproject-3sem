@@ -1,52 +1,22 @@
 #include "MainWindow.h"
 #include "ui_MainWindow.h"
-#include "ProductCard.h"
 #include "ProductWindow.h"
 #include "OrdersDialog.h"
-#include "LoginDialog.h"
 #include "AdminWindow.h"
 #include "auth.h"
 #include "qt_convert.h"
 #include "../model/accounts/Buyer.h"
-#include "../model/catalog/ProductFilter.h"
-#include "SampleCatalog.h"
 #include "../model/sales/Cart.h"
-#include "../model/validation.h"
 #include "../errors/InputError.h"
 #include "../storage/TextFile.h"
 #include "../errors/ErrorFile.h"
-#include <QCheckBox>
 #include <QComboBox>
-#include <QCoreApplication>
-#include <QDir>
-#include <QDoubleSpinBox>
 #include <QFile>
-#include <QHBoxLayout>
 #include <QInputDialog>
-#include <QLabel>
 #include <QLineEdit>
 #include <QPushButton>
-#include <QScrollArea>
-#include <QSignalBlocker>
-#include <QSpinBox>
 #include <QTimer>
 #include <QTreeWidget>
-#include <QVBoxLayout>
-#include <algorithm>
-#include <functional>
-#include <map>
-#include <numeric>
-#include <set>
-
-static int columns_for_width(int width);                    // объявление: определение-однострочник в конце файла
-
-enum class CatalogSort
-{
-    PriceAscending,
-    PriceDescending,
-    RatingDescending,
-    RatingAscending
-};
 
 MainWindow::MainWindow(const User& user, std::vector<User>& users, QWidget* parent)
     : QMainWindow(parent), current_user(user), users(users), cart(user.get_id())
@@ -69,16 +39,28 @@ MainWindow::MainWindow(const User& user, std::vector<User>& users, QWidget* pare
     if (theme.open(QIODevice::ReadOnly))
         setStyleSheet(QString::fromUtf8(theme.readAll()));
 
-    connect(ui->categories, &QTreeWidget::currentItemChanged, this, &MainWindow::update_catalog);
+    // Браузер каталога: дерево категорий, фильтры, сортировка, карточки
+    this->browser = new CatalogBrowser(
+        this->catalog, this->reviews, this->cart,
+        ui->categories, ui->filtersLayout, ui->scroll, ui->cardGrid,
+        ui->breadcrumb, ui->categoryTitle, ui->catalogStatus,
+        ui->search, ui->sort, ui->reset, ui->filtersTitle);
+    this->browser->on_add_to_cart = [this](const Product& p) { add_to_cart(p); };
+    this->browser->on_remove_from_cart = [this](const Product& p) { remove_from_cart(p); };
+    this->browser->on_show_product = [this](const Product& p) { show_product(p); };
+    this->browser->cart_quantity_of = [this](int id) { return cart_quantity(id); };
+    this->browser->rating_of = [this](int id) { return average_rating(this->reviews, id); };
+
+    connect(ui->categories, &QTreeWidget::currentItemChanged, this, [this] { browser->update_catalog(); });
     // Клик по категории с дочерними элементами только раскрывает или скрывает её
     connect(ui->categories, &QTreeWidget::itemClicked, this, [this](QTreeWidgetItem* item)
     {
         if (item->childCount() > 0)
             item->setExpanded(!item->isExpanded());
     });
-    connect(ui->search, &QLineEdit::textChanged, this, &MainWindow::update_catalog);
-    connect(ui->sort, &QComboBox::currentIndexChanged, this, &MainWindow::update_catalog);
-    connect(ui->reset, &QPushButton::clicked, this, &MainWindow::reset_filters);
+    connect(ui->search, &QLineEdit::textChanged, this, [this] { browser->update_catalog(); });
+    connect(ui->sort, &QComboBox::currentIndexChanged, this, [this] { browser->update_catalog(); });
+    connect(ui->reset, &QPushButton::clicked, this, [this] { browser->reset_filters(); });
 
     ui->cartButton->setObjectName("headerButton");
     ui->ordersButton->setObjectName("headerButton");
@@ -115,7 +97,7 @@ MainWindow::MainWindow(const User& user, std::vector<User>& users, QWidget* pare
             load_cart();
             load_reviews(data_directory(), this->reviews);
             load_orders(data_directory(), this->orders);
-            update_catalog();
+            browser->update_catalog();
             emit cart_changed();
             emit orders_changed();
             emit reviews_changed();
@@ -155,19 +137,19 @@ MainWindow::MainWindow(const User& user, std::vector<User>& users, QWidget* pare
         });
         connect(admin, &AdminWindow::catalog_changed, this, [this]
         {
-            this->catalog_dirty = true;
-            update_catalog();
+            browser->mark_dirty();
+            browser->update_catalog();
         });
         admin->show();
     });
 
     load_all();
-    ensure_data_images();
-    build_category_tree();
+    browser->ensure_data_images();
+    browser->build_category_tree();
     load_cart();
 
     // После показа окна сетка карточек перестраивается по реальной ширине
-    QTimer::singleShot(0, this, [this] { update_catalog(); });
+    QTimer::singleShot(0, this, [this] { browser->update_catalog(); });
 }
 
 // Загрузка всех данных при открытии главного окна
@@ -186,7 +168,7 @@ void MainWindow::load_all()
 // Чтение каталога, отзывов и заказов с диска; аккаунты хранятся in-memory
 void MainWindow::reload_data()
 {
-    load_catalog();
+    browser->load_catalog(data_directory());
     load_reviews(data_directory(), this->reviews);
     load_orders(data_directory(), this->orders);
 }
@@ -216,100 +198,13 @@ void MainWindow::refresh_views()
 {
     if (this->product_window)
         this->product_window->close();
-    this->catalog_dirty = true;
-    build_category_tree();
-    update_catalog();
+    browser->mark_dirty();
+    browser->build_category_tree();
+    browser->update_catalog();
     update_cart_badge();
     emit cart_changed();
     emit reviews_changed();
     emit orders_changed();
-}
-
-// Картинки товаров копируются в data/images рядом с исполняемым файлом
-void MainWindow::ensure_data_images()
-{
-    const QString source = QCoreApplication::applicationDirPath() + QStringLiteral("/assets/products");
-    const QString target = QCoreApplication::applicationDirPath() + QStringLiteral("/data/images");
-    if (QDir(target).exists() && !QDir(target).entryList(QDir::Files).isEmpty())
-        return;
-
-    QDir().mkpath(target);
-    const auto files = QDir(source).entryList(QDir::Files);
-    for (const auto& file : files)
-        QFile::copy(source + QLatin1Char('/') + file, target + QLatin1Char('/') + file);
-}
-
-// Загрузка каталога из файлов; если данных нет -- демонстрационный каталог и сохранение
-void MainWindow::load_catalog()
-{
-    try
-    {
-        this->catalog.load(data_directory());
-    }
-    catch (const ErrorFile& error)
-    {
-        // Повреждённые данные не перезаписываются: только показываем ошибку
-        if (error.get_code() != static_cast<int>(ErrorCode::FileOpen))
-        {
-            statusBar()->showMessage(tr("Ошибка чтения данных: %1").arg(QString::fromUtf8(error.message())), 8000);
-            return;
-        }
-
-        build_sample_catalog(this->catalog);
-        try
-        {
-            this->catalog.save(data_directory());
-        }
-        catch (const ErrorFile& save_error)
-        {
-            statusBar()->showMessage(QString::fromUtf8(save_error.message()), 5000);
-        }
-    }
-}
-
-
-// Построение дерева категорий по parent_id
-void MainWindow::build_category_tree()
-{
-    ui->categories->clear();
-
-    std::map<int, QTreeWidgetItem*> nodes;
-    for (const auto& category : this->catalog.get_categories())
-    {
-        auto* item = new QTreeWidgetItem({to_qt(category.get_name())});
-        item->setData(0, Qt::UserRole, category.get_id());
-        nodes[category.get_id()] = item;
-    }
-    for (const auto& category : this->catalog.get_categories())
-    {
-        auto* item = nodes[category.get_id()];
-        const auto parent = nodes.find(category.get_parent_id());
-        if (category.get_parent_id() != 0 && parent != nodes.end())
-            parent->second->addChild(item);
-        else
-            ui->categories->addTopLevelItem(item);
-    }
-
-    ui->categories->expandAll();
-    this->filters_category = -1;
-    select_first_leaf();
-}
-
-// Выбор первой конечной категории с товарами
-void MainWindow::select_first_leaf()
-{
-    std::function<void(QTreeWidgetItem*)> visit = [this, &visit](QTreeWidgetItem* item)
-    {
-        for (int i = 0; i < item->childCount(); i++)
-            visit(item->child(i));
-
-        const int id = item->data(0, Qt::UserRole).toInt();
-        const bool leaf = item->childCount() == 0;
-        if (leaf && id > 0 && this->catalog.get_products().count(id) > 0)
-            ui->categories->setCurrentItem(item);
-    };
-    for (int i = 0; i < ui->categories->topLevelItemCount(); i++)
-        visit(ui->categories->topLevelItem(i));
 }
 
 // Загрузка корзины текущего пользователя из файла
@@ -655,364 +550,25 @@ void MainWindow::show_orders()
     this->orders_dialog->raise();
 }
 
-// Перестроение фильтров по свойствам текущей конечной категории
-void MainWindow::rebuild_filters()
-{
-    for (auto& control : this->filter_controls)
-        delete control.row;
-    this->filter_controls.clear();
-    while (auto* item = ui->filtersLayout->takeAt(0))
-    {
-        delete item->widget();
-        delete item;
-    }
-
-    const auto* category = ui->categories->currentItem();
-    const int category_id = category ? category->data(0, Qt::UserRole).toInt() : 0;
-    const auto found = this->catalog.get_products().find(category_id);
-
-    for (const auto& definition : this->leaf_properties)
-    {
-        auto* row = new QWidget;
-        auto* row_layout = new QVBoxLayout(row);
-        row_layout->setContentsMargins(0, 0, 0, 0);
-        row_layout->setSpacing(2);
-        auto* label = new QLabel(to_qt(definition.get_name()));
-        label->setObjectName("mutedLabel");
-        row_layout->addWidget(label);
-
-        FilterControl control;
-        control.definition = definition;
-        switch (definition.get_type())
-        {
-        case PropertyType::Text:
-        {
-            auto* combo = new QComboBox;
-            combo->addItem(tr("Любое"), QString());
-            // Все значения характеристики у товаров категории
-            std::set<QString> values;
-            if (found != this->catalog.get_products().end())
-            {
-                for (const auto* product : found->second.get_all_products())
-                {
-                    if (const auto* value = product->get_property_value(definition.get_id());
-                        value && value->get_type() == PropertyType::Text)
-                    {
-                        const auto& text = static_cast<const TextPropertyValue&>(*value).get_value();
-                        values.insert(to_qt(text));
-                    }
-                }
-            }
-            for (const auto& value : values)
-                combo->addItem(value, value);
-            connect(combo, &QComboBox::currentIndexChanged, this, [this] { update_catalog(); });
-            row_layout->addWidget(combo);
-            control.combo = combo;
-            break;
-        }
-        case PropertyType::Boolean:
-        {
-            auto* combo = new QComboBox;
-            combo->addItem(tr("Любое"), 2);
-            combo->addItem(tr("Да"), 1);
-            combo->addItem(tr("Нет"), 0);
-            connect(combo, &QComboBox::currentIndexChanged, this, [this] { update_catalog(); });
-            row_layout->addWidget(combo);
-            control.combo = combo;
-            break;
-        }
-        case PropertyType::Integer:
-        case PropertyType::Real:
-        {
-            auto* any = new QCheckBox(tr("Любое"));
-            any->setChecked(true);
-            row_layout->addWidget(any);
-
-            auto* range = new QWidget;
-            auto* range_layout = new QHBoxLayout(range);
-            range_layout->setContentsMargins(0, 0, 0, 0);
-            range_layout->setSpacing(6);
-            if (definition.get_type() == PropertyType::Integer)
-            {
-                auto* min_spin = new QSpinBox;
-                min_spin->setRange(0, 1000000);
-                auto* max_spin = new QSpinBox;
-                max_spin->setRange(0, 1000000);
-                max_spin->setValue(1000000);
-                range_layout->addWidget(min_spin);
-                range_layout->addWidget(max_spin);
-                control.min_spin = min_spin;
-                control.max_spin = max_spin;
-                connect(min_spin, &QSpinBox::valueChanged, this, [this] { update_catalog(); });
-                connect(max_spin, &QSpinBox::valueChanged, this, [this] { update_catalog(); });
-            }
-            else
-            {
-                auto* min_spin = new QDoubleSpinBox;
-                min_spin->setRange(0, 1000000000.0);
-                min_spin->setDecimals(2);
-                auto* max_spin = new QDoubleSpinBox;
-                max_spin->setRange(0, 1000000000.0);
-                max_spin->setDecimals(2);
-                max_spin->setValue(1000000000.0);
-                range_layout->addWidget(min_spin);
-                range_layout->addWidget(max_spin);
-                control.min_double = min_spin;
-                control.max_double = max_spin;
-                connect(min_spin, &QDoubleSpinBox::valueChanged, this, [this] { update_catalog(); });
-                connect(max_spin, &QDoubleSpinBox::valueChanged, this, [this] { update_catalog(); });
-            }
-            range->setEnabled(false);
-            connect(any, &QCheckBox::toggled, range, [range](bool checked) { range->setEnabled(!checked); });
-            connect(any, &QCheckBox::toggled, this, [this] { update_catalog(); });
-            row_layout->addWidget(range);
-            control.any_box = any;
-            break;
-        }
-        }
-
-        control.row = row;
-        ui->filtersLayout->addWidget(row);
-        this->filter_controls.push_back(control);
-    }
-
-    ui->filtersTitle->setVisible(!this->filter_controls.empty());
-}
-
-// Сброс всех фильтров и поиска
-void MainWindow::reset_filters()
-{
-    const QSignalBlocker search_blocker(ui->search);
-    ui->search->clear();
-    for (auto& control : this->filter_controls)
-        control.reset();
-    update_catalog();
-}
-
-// Фильтр по всем активным контролам
-ProductFilter MainWindow::build_filter() const
-{
-    ProductFilter filter;
-    for (const auto& control : this->filter_controls)
-        control.add_condition(filter);
-    return filter;
-}
-
-// Условие задано: combo не на «Любое» или числовой диапазон выключен из «Любое»
-bool FilterControl::is_active() const
-{
-    if (this->combo)
-        return this->combo->currentIndex() > 0;
-    if (this->any_box)
-        return !this->any_box->isChecked();
-    return false;
-}
-
-// Сброс контрола к состоянию «Любое» без срабатывания сигналов
-void FilterControl::reset()
-{
-    if (this->combo)
-    {
-        const QSignalBlocker blocker(this->combo);
-        this->combo->setCurrentIndex(0);
-    }
-    if (this->any_box)
-    {
-        const QSignalBlocker blocker(this->any_box);
-        this->any_box->setChecked(true);
-        if (this->min_spin)
-            this->min_spin->parentWidget()->setEnabled(false);
-        if (this->min_double)
-            this->min_double->parentWidget()->setEnabled(false);
-    }
-}
-
-// Условие контрола в фильтр по типу характеристики (для числовых -- только если не «Любое»)
-void FilterControl::add_condition(ProductFilter& filter) const
-{
-    switch (this->definition.get_type())
-    {
-    case PropertyType::Text:
-        if (this->combo->currentIndex() > 0)
-            filter.add_condition(new TextFilterCondition(this->definition,
-                                                     to_model(this->combo->currentData().toString())));
-        break;
-    case PropertyType::Boolean:
-    {
-        const int value = this->combo->currentData().toInt();
-        if (value != 2)
-            filter.add_condition(new BooleanFilterCondition(this->definition, value == 1));
-        break;
-    }
-    case PropertyType::Integer:
-        if (!this->any_box->isChecked())
-            filter.add_condition(new IntegerFilterCondition(this->definition,
-                                                       this->min_spin->value(), this->max_spin->value()));
-        break;
-    case PropertyType::Real:
-        if (!this->any_box->isChecked())
-            filter.add_condition(new RealFilterCondition(this->definition,
-                                                    this->min_double->value(), this->max_double->value()));
-        break;
-    }
-}
-
-// Поиск и вывод товаров выбранной конечной категории
-void MainWindow::update_catalog()
-{
-    const auto* category = ui->categories->currentItem();
-    // Родительская категория только раскрывается в дереве, содержимое не меняем
-    if (!category || category->childCount() > 0)
-        return;
-
-    const auto id = category->data(0, Qt::UserRole);
-    if (!id.isValid())
-        return;
-    const int category_id = id.toInt();
-
-    // Характеристики категории и фильтры перестраиваются только при смене категории или изменении каталога,
-    // чтобы не сбрасывать ввод при каждом изменении поиска
-    if (this->filters_category != category_id || this->catalog_dirty)
-    {
-        this->filters_category = category_id;
-        this->catalog_dirty = false;
-        this->leaf_properties.clear();
-        for (const auto& item : this->catalog.get_categories())
-        {
-            if (item.get_id() == category_id)
-            {
-                item.collect_properties(this->catalog.get_categories(), this->leaf_properties);
-                break;
-            }
-        }
-        rebuild_filters();
-    }
-
-    QString category_name = category->text(0);
-    QString path;
-    for (const auto* item = category; item; item = item->parent())
-        path.prepend(QStringLiteral("  /  ") + item->text(0));
-    ui->breadcrumb->setText(tr("Каталог") + path);
-    ui->categoryTitle->setText(category_name);
-    ui->search->setEnabled(true);
-    ui->sort->setEnabled(true);
-
-    bool filters_active = !ui->search->text().isEmpty();
-    for (const auto& control : this->filter_controls)
-        filters_active = filters_active || control.is_active();
-    ui->reset->setEnabled(filters_active);
-
-    for (auto* card : this->cards)
-        delete card;
-    this->cards.clear();
-
-    const auto found = this->catalog.get_products().find(category_id);
-    if (found == this->catalog.get_products().end())
-    {
-        ui->catalogStatus->setText(tr("В этой категории пока нет товаров."));
-        arrange_cards();
-        return;
-    }
-
-    // Отбор выполняет модель: активность, фильтр и текстовый поиск -- до вставки в дерево сортировки;
-    // рейтинг считаем один раз на товар и храним рядом со ссылкой
-    const auto sort_order = static_cast<CatalogSort>(ui->sort->currentData().toInt());
-    const QString query = ui->search->text().trimmed();
-    const auto text_search = [query](const Product& product)
-    {
-        if (query.isEmpty())
-            return true;
-        const QString name = ProductCard::display_text(product.get_name());
-        const QString brand = ProductCard::display_text(product.get_brand());
-        return name.contains(query, Qt::CaseInsensitive) || brand.contains(query, Qt::CaseInsensitive);
-    };
-    BinaryTree<FilteredProduct> result([sort_order](const FilteredProduct& a, const FilteredProduct& b)
-    {
-        const auto& first = a.get_product();
-        const auto& second = b.get_product();
-        if (sort_order == CatalogSort::PriceAscending || sort_order == CatalogSort::PriceDescending)
-        {
-            if (first.get_price() != second.get_price())
-                return sort_order == CatalogSort::PriceAscending
-                    ? first.get_price() < second.get_price()
-                    : first.get_price() > second.get_price();
-        }
-        else
-        {
-            // Рейтинг: товар без оценок имеет 0
-            if (a.get_rating() != b.get_rating())
-                return sort_order == CatalogSort::RatingDescending
-                    ? a.get_rating() > b.get_rating()
-                    : a.get_rating() < b.get_rating();
-        }
-        return a < b;
-    });
-    for (const auto& product : found->second.filter(build_filter(), text_search))
-        result.add(FilteredProduct(product, average_rating(this->reviews, product.get_id())));
-
-    for (const auto& entry : iterate(result))
-    {
-        const auto& product = entry.get_product();
-        auto* card = new ProductCard(product, this->leaf_properties, ui->scroll->widget());
-        card->quantity_of = [this](const Product& item) { return cart_quantity(item.get_id()); };
-        card->rating_of = [this](int product_id) { return average_rating(this->reviews, product_id); };
-        card->refresh_stepper();
-        card->refresh_rating();
-        connect(this, &MainWindow::cart_changed, card, [card] { card->refresh_stepper(); });
-        connect(this, &MainWindow::reviews_changed, card, [card] { card->refresh_rating(); });
-        connect(card, &ProductCard::add_to_cart, this, &MainWindow::add_to_cart);
-        connect(card, &ProductCard::remove_from_cart, this, &MainWindow::remove_from_cart);
-        connect(card, &ProductCard::details_requested, this, &MainWindow::show_product);
-        this->cards.push_back(card);
-    }
-
-    ui->catalogStatus->setText(this->cards.empty()
-        ? tr("По заданным условиям ничего не найдено.")
-        : tr("Найдено товаров: %1").arg(this->cards.size()));
-    arrange_cards();
-}
-
-// Раскладка карточек по числу столбцов для текущей ширины области прокрутки
-void MainWindow::arrange_cards()
-{
-    for (auto* card : this->cards)
-        ui->cardGrid->removeWidget(card);
-
-    // Сброс stretch только у существующих столбцов -- иначе создастся лишний
-    for (int i = 0; i < this->column_count; i++)
-        ui->cardGrid->setColumnStretch(i, 0);
-    this->column_count = columns_for_width(ui->scroll->viewport()->width());
-    for (int i = 0; i < this->column_count; i++)
-        ui->cardGrid->setColumnStretch(i, 1);
-
-    int index = 0;
-    for (auto* card : this->cards)
-    {
-        ui->cardGrid->addWidget(card, index / this->column_count, index % this->column_count);
-        index++;
-    }
-}
-
 void MainWindow::resizeEvent(QResizeEvent* event)
 {
     QMainWindow::resizeEvent(event);
-    arrange_cards();
+    browser->arrange_cards();
 }
 
 void MainWindow::showEvent(QShowEvent* event)
 {
     QMainWindow::showEvent(event);
-    arrange_cards();
+    browser->arrange_cards();
 }
 
-// Число столбцов карточек по ширине области прокрутки
-static int columns_for_width(int width) { return std::clamp(width / 300, 2, 4); }
 // Каталог данных рядом с исполняемым файлом
 String MainWindow::data_directory() { return app_data_directory(); }
 // Количество товара в корзине
 int MainWindow::cart_quantity(int product_id) const { return this->cart.quantity_of(product_id); }
 MainWindow::~MainWindow()
 {
+    delete this->browser;
     delete this->admin_window;
     delete ui;
 }

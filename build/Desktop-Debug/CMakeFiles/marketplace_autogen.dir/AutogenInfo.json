@@ -662,6 +662,12 @@
 			null
 		],
 		[
+			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/ui/CatalogBrowser.h",
+			"MU",
+			"YPKJ5OE7LN/moc_CatalogBrowser.cpp",
+			null
+		],
+		[
 			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/ui/CategoryDialog.h",
 			"MU",
 			"YPKJ5OE7LN/moc_CategoryDialog.cpp",
@@ -917,6 +923,11 @@
 		],
 		[
 			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/ui/CartDialog.cpp",
+			"MU",
+			null
+		],
+		[
+			"/home/slavita/Documents/typst-projects/pohll-courceproject-3sem/src/ui/CatalogBrowser.cpp",
 			"MU",
 			null
 		],

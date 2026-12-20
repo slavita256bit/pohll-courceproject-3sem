@@ -86,6 +86,8 @@ qt_add_executable(marketplace WIN32
     src/ui/auth.h
     src/ui/qt_convert.cpp
     src/ui/qt_convert.h
+    src/ui/CatalogBrowser.cpp
+    src/ui/CatalogBrowser.h
     src/ui/ProductCard.cpp
     src/ui/ProductCard.h
     src/ui/ProductCard.ui

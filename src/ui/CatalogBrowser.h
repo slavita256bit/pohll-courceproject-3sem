@@ -1,5 +1,13 @@
 #pragma once
 #include "../model/catalog/Catalog.h"
+
+enum class CatalogSort
+{
+    PriceAscending,
+    PriceDescending,
+    RatingDescending,
+    RatingAscending
+};
 #include "../model/catalog/ProductFilter.h"
 #include "../model/sales/Review.h"
 #include <QComboBox>
