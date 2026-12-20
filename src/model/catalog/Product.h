@@ -8,16 +8,16 @@
 class Product
 {
 private:
-    int id = 0;
-    int category_id = 0;
-    String name;
-    String description;
-    int price = 0;
-    int quantity = 0;
-    String brand;
-    String image_path;
-    bool active = true;
-    std::map<int, PropertyOperand> property_values;
+    int id = 0;                                              // Идентификатор товара
+    int category_id = 0;                                     // Категория товара
+    String name;                                             // Название
+    String description;                                      // Описание
+    int price = 0;                                           // Цена в копейках
+    int quantity = 0;                                        // Остаток на складе
+    String brand;                                            // Марка
+    String image_path;                                       // Путь к изображению
+    bool active = true;                                      // Активность (неактивные скрыты, но хранятся)
+    std::map<int, PropertyOperand> property_values;          // Значения характеристик по ID
 
 public:
     Product() = default;

@@ -1,4 +1,5 @@
 #include "String.h"
+#include "Utf8.h"
 #include <algorithm>
 #include <iterator>
 
@@ -12,14 +13,7 @@ void String::allocate(int new_length)
 // Число символов UTF-8 (не байтов)
 int String::length() const
 {
-    int count = 0;
-    for (int i = 0; i < this->byte_length; i++)
-    {
-        if ((static_cast<unsigned char>(this->data[i]) & 0xC0) != 0x80)
-            count++;
-    }
-
-    return count;
+    return utf8::count_code_points(this->data, this->byte_length);
 }
 
 // Латинские буквы, цифры и дефис, хотя бы одна буква
@@ -69,33 +63,6 @@ String& String::operator=(String&& other) noexcept
     return *this;
 }
 
-// Удаление всех вхождений other из строки
-String String::operator-(const String& other) const
-{
-    if (this->byte_length == 0 || other.byte_length == 0)
-        return *this;
-
-    const char* text_end = this->end();
-
-    String result(this->byte_length);
-    char* result_end = result.begin();
-
-    const char* current = this->begin();
-    const char* match;
-    do
-    {
-        match = std::search(current, text_end, other.begin(), other.end());
-        result_end = std::copy(current, match, result_end);
-        if (match != text_end)
-            current = match + other.byte_length;
-    }
-    while (match != text_end);
-    *result_end = '\0';
-
-    result.byte_length = static_cast<int>(result_end - result.begin());
-    return result;
-}
-
 // Добавление other к строке
 String& String::operator+=(const String& other)
 {
@@ -112,65 +79,6 @@ String& String::operator+=(const String& other)
     this->byte_length = new_length;
 
     return *this;
-}
-
-// Увеличение последнего символа
-String& String::operator++()
-{
-    if (this->byte_length == 0)
-        return *this;
-
-    std::reverse_iterator rbegin(this->end());
-    std::reverse_iterator rend(this->begin());
-
-    auto it = std::find_if_not(rbegin, rend, is_z);
-    std::fill(rbegin, it, 'a');
-
-    if (it != rend)
-        ++(*it);
-
-    return *this;
-}
-
-String String::operator++(int)
-{
-    String old(*this);
-    ++(*this);
-    return old;
-}
-
-// Уменьшение последнего символа
-String& String::operator--()
-{
-    if (this->byte_length == 0)
-        return *this;
-
-    std::reverse_iterator rbegin(this->end());
-    std::reverse_iterator rend(this->begin());
-
-    auto it = std::find_if_not(rbegin, rend, is_a);
-    std::fill(rbegin, it, 'z');
-
-    if (it != rend)
-        --(*it);
-
-    return *this;
-}
-
-String String::operator--(int)
-{
-    String old(*this);
-    --(*this);
-    return old;
-}
-
-// Получение подстроки длины count с индекса from
-String String::operator()(int from, int count) const
-{
-    String result(count);
-    if (count > 0)
-        std::copy_n(this->begin() + from, count, result.begin());
-    return result;
 }
 
 // Сложение строк
@@ -190,7 +98,7 @@ bool operator<(const String& a, const String& b)
     return std::ranges::lexicographical_compare(a, b);
 }
 
-// Ввод строки без пробелов; файловые поля читаются через input::Slot
+// Ввод строки без пробелов; файловые поля читаются через Input::Slot
 std::istream& operator>>(std::istream& stream, String& s)
 {
     char buffer[MAX_LENGTH * 4 + 1]{};
@@ -200,7 +108,7 @@ std::istream& operator>>(std::istream& stream, String& s)
     return stream;
 }
 
-// Вывод строки без дополнения; выравнивание файловых полей -- в input::Slot
+// Вывод строки без дополнения; выравнивание файловых полей -- в Input::Slot
 std::ostream& operator<<(std::ostream& stream, const String& s)
 {
     if (s.byte_length > 0)
@@ -210,8 +118,6 @@ std::ostream& operator<<(std::ostream& stream, const String& s)
 
 // Длина строки в байтах
 int String::get_length() const { return this->byte_length; }
-// То же, что length()
-int String::size() const { return length(); }
 // Начало строки
 char* String::begin() { return this->data; }
 // Конец строки
@@ -230,8 +136,6 @@ bool operator==(const String& a, const String& b) { return a.byte_length == b.by
 bool operator!=(const String& a, const String& b) { return !(a == b); }
 // Форматирование строки
 std::format_context::iterator std::formatter<String>::format(const String& value, std::format_context& ctx) const { return std::formatter<std::string_view>::format(std::string_view(value.data ? value.data : ""), ctx); }
-bool String::is_a(char c) { return c == 'a'; }
-bool String::is_z(char c) { return c == 'z'; }
 String operator+(const String& a, const char* b) { return a + String(b); }
 String operator+(const char* a, const String& b) { return String(a) + b; }
 bool operator>(const String& a, const String& b) { return b < a; }

@@ -5,6 +5,7 @@
 #include "../../storage/input.h"
 #include <algorithm>
 #include <filesystem>
+#include <format>
 #include <map>
 
 // Загрузка всех файлов заказов orders/*.bin в список (отсутствующий каталог -- пустой список)
@@ -48,7 +49,7 @@ void save_orders(const String& directory, const std::vector<Order>& orders)
 
     for (const auto& [buyer_id, buyer_orders] : by_buyer)
     {
-        const String path = orders_dir + "/" + String(std::to_string(buyer_id).c_str()) + ".bin";
+        const String path(std::format("{}/{}.bin", orders_dir, buyer_id).c_str());
         BinaryFile<Order>(path).save(buyer_orders);
     }
 }

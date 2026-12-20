@@ -70,9 +70,9 @@ void Cart::remove_product(int product_id)
 // Чтение текстовой записи позиции корзины
 std::istream& operator>>(std::istream& stream, CartItem& item)
 {
-    stream >> input::Slot{item.buyer_id, ID_SLOT_WIDTH}
-           >> input::Slot{item.product_id, ID_SLOT_WIDTH}
-           >> input::Slot{item.quantity, QUANTITY_SLOT_WIDTH};
+    stream >> Input::Slot{item.buyer_id, ID_SLOT_WIDTH}
+           >> Input::Slot{item.product_id, ID_SLOT_WIDTH}
+           >> Input::Slot{item.quantity, QUANTITY_SLOT_WIDTH};
     if (stream)
     {
         validation::check_int(item.buyer_id, 1, MAX_TEXT_ID, String("идентификатор покупателя"));
@@ -87,9 +87,9 @@ std::ostream& operator<<(std::ostream& stream, const CartItem& item)
     validation::check_int(item.buyer_id, 1, MAX_TEXT_ID, String("идентификатор покупателя"));
     validation::check_int(item.product_id, 1, MAX_TEXT_ID, String("идентификатор товара"));
     validation::check_quantity(item.quantity);
-    return stream << input::Slot{item.buyer_id, ID_SLOT_WIDTH}
-                  << input::Slot{item.product_id, ID_SLOT_WIDTH}
-                  << input::Slot{item.quantity, QUANTITY_SLOT_WIDTH};
+    return stream << Input::Slot{item.buyer_id, ID_SLOT_WIDTH}
+                  << Input::Slot{item.product_id, ID_SLOT_WIDTH}
+                  << Input::Slot{item.quantity, QUANTITY_SLOT_WIDTH};
 }
 
 int CartItem::get_buyer_id() const { return buyer_id; }

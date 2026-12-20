@@ -105,16 +105,6 @@ void ProductFilter::add_condition(FilterCondition* condition)
         conditions.emplace(property_id, std::move(owner));
 }
 
-// Удаление условия по ID характеристики
-bool ProductFilter::remove_condition(int property_id)
-{
-    const auto it = conditions.find(property_id);
-    if (it == conditions.end())
-        return false;
-    conditions.erase(it);
-    return true;
-}
-
 // Проверка товара по всем условиям
 bool ProductFilter::matches(const Product& product) const
 {

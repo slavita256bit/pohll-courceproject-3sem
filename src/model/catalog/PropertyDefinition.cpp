@@ -10,12 +10,12 @@ std::istream& operator>>(std::istream& stream, PropertyDefinition& property)
 {
     int type = 0;
     int required = 0;
-    stream >> input::Slot{property.id, ID_SLOT_WIDTH}
-           >> input::Slot{property.name, PROPERTY_NAME_SLOT_WIDTH}
-           >> input::Slot{type, FLAG_SLOT_WIDTH}
-           >> input::Slot{required, FLAG_SLOT_WIDTH};
+    stream >> Input::Slot{property.id, ID_SLOT_WIDTH}
+           >> Input::Slot{property.name, PROPERTY_NAME_SLOT_WIDTH}
+           >> Input::Slot{type, FLAG_SLOT_WIDTH}
+           >> Input::Slot{required, FLAG_SLOT_WIDTH};
     if (stream && (type < 0 || type > static_cast<int>(PropertyType::Boolean) || required < 0 || required > 1))
-        stream.setstate(std::ios::failbit);
+        Input::fail(stream);
     if (stream)
     {
         property.type = static_cast<PropertyType>(type);
@@ -29,8 +29,8 @@ std::ostream& operator<<(std::ostream& stream, const PropertyDefinition& propert
 {
     int type = static_cast<int>(property.type);
     int required = property.required ? 1 : 0;
-    return stream << input::Slot{property.id, ID_SLOT_WIDTH}
-                  << input::Slot{property.name, PROPERTY_NAME_SLOT_WIDTH}
-                  << input::Slot{type, FLAG_SLOT_WIDTH}
-                  << input::Slot{required, FLAG_SLOT_WIDTH};
+    return stream << Input::Slot{property.id, ID_SLOT_WIDTH}
+                  << Input::Slot{property.name, PROPERTY_NAME_SLOT_WIDTH}
+                  << Input::Slot{type, FLAG_SLOT_WIDTH}
+                  << Input::Slot{required, FLAG_SLOT_WIDTH};
 }

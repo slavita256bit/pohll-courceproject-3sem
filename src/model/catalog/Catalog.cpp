@@ -8,6 +8,7 @@
 #include "../../storage/input.h"
 #include <algorithm>
 #include <filesystem>
+#include <format>
 #include <set>
 
 // Проверка цепочки родителей с учётом редактируемой категории
@@ -68,8 +69,8 @@ Product* Catalog::find_product(int product_id)
 {
     for (auto& [category_id, category_products] : products)
     {
-        if (const Product* product = category_products.find_product(product_id))
-            return const_cast<Product*>(product);
+        if (Product* product = category_products.find_product(product_id))
+            return product;
     }
 
     return nullptr;
@@ -203,13 +204,6 @@ void Catalog::delete_product(int product_id)
     throw ContainerError(ErrorCode::ObjectNotFound, "Товар не найден", product_id);
 }
 
-// Остаток товара без записи в историю (для восстановления при отмене)
-void Catalog::set_product_quantity(int product_id, int quantity)
-{
-    if (Product* product = find_product(product_id))
-        product->set_quantity(quantity);
-}
-
 // Загрузка каталога: чтение во временные данные, проверка ссылок, затем замена состояния
 void Catalog::load(const String& directory)
 {
@@ -247,7 +241,7 @@ void Catalog::load(const String& directory)
             if (has_children)
                 continue;
 
-            const String file_path = directory + "/products/" + String(std::to_string(category.get_id()).c_str()) + ".bin";
+            const String file_path(std::format("{}/products/{}.bin", directory, category.get_id()).c_str());
             const std::filesystem::path path(file_path.begin(), file_path.end());
             std::error_code error;
             const bool exists = std::filesystem::exists(path, error);
@@ -289,7 +283,7 @@ void Catalog::save(const String& directory) const
         for (const auto* product : category_products.get_all_products())
             records.push_back(*product);
 
-        const String file_path = directory + "/products/" + String(std::to_string(category_id).c_str()) + ".bin";
+        const String file_path(std::format("{}/products/{}.bin", directory, category_id).c_str());
         BinaryFile<Product>(file_path).save(records);
     }
 }

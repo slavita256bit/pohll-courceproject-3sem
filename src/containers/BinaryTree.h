@@ -55,6 +55,8 @@ public:
     T operator[](int number);                                // Копирование объекта по номеру строки
     bool remove();                                           // Удаление элемента текущего узла
     BinaryTree* find(const T& object);                       // Поиск объекта по всем полям
+    T* get_value();                                          // Указатель на объект текущего узла
+    const T* get_value() const;                              // Указатель на объект текущего узла (чтение)
     void clear();                                            // Удаление объектов и поддеревьев
 
     friend std::generator<const T&> iterate<T>(const BinaryTree& tree);  // Обход по порядку ключа

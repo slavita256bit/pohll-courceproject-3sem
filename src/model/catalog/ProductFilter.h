@@ -84,6 +84,5 @@ public:
     ProductFilter& operator=(ProductFilter&& other) noexcept;
 
     void add_condition(FilterCondition* condition);          // Добавление или замена условия
-    bool remove_condition(int property_id);                  // Убрать условие по ID характеристики
     bool matches(const Product& product) const;              // Подходит ли товар под все условия
 };

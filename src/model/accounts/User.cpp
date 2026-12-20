@@ -17,16 +17,16 @@ User::User(int id, const String& login, const String& password, Role role,
 std::istream& operator>>(std::istream& stream, User& user)
 {
     return stream >> static_cast<Account&>(user)
-                  >> input::Slot{user.phone, TEXT_SLOT_WIDTH}
-                  >> input::Slot{user.address, TEXT_SLOT_WIDTH};
+                  >> Input::Slot{user.phone, TEXT_SLOT_WIDTH}
+                  >> Input::Slot{user.address, TEXT_SLOT_WIDTH};
 }
 
 // Запись текстовой записи
 std::ostream& operator<<(std::ostream& stream, const User& user)
 {
     return stream << static_cast<const Account&>(user)
-                  << input::Slot{user.phone, TEXT_SLOT_WIDTH}
-                  << input::Slot{user.address, TEXT_SLOT_WIDTH};
+                  << Input::Slot{user.phone, TEXT_SLOT_WIDTH}
+                  << Input::Slot{user.address, TEXT_SLOT_WIDTH};
 }
 
 // Загрузка аккаунтов из users.txt в список (отсутствующий файл -- пустой список)

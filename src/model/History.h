@@ -3,6 +3,7 @@
 #include "catalog/Product.h"
 #include "sales/Cart.h"
 #include "sales/Review.h"
+#include <memory>
 #include <stack>
 #include <utility>
 #include <vector>
@@ -69,20 +70,20 @@ public:
     void undo(UndoContext& context) const override;
 };
 
-// История изменений; при очистке её записи удаляются.
+// История изменений; при очистке её записи удаляются автоматически.
 class History
 {
 private:
-    std::stack<Change*> stack;                               // Записи об изменениях, последняя -- наверху
+    std::stack<std::unique_ptr<Change>> stack;               // Записи об изменениях, последняя -- наверху
 
 public:
     History() = default;
-    ~History();
+    ~History() = default;
     History(const History&) = delete;                        // История не копируется
     History& operator=(const History&) = delete;
 
-    void push(Change* change);                               // Добавление записи об изменении
-    Change* pop();                                           // Извлечение последней записи без удаления
+    void push(Change* change);                               // Добавление записи об изменении (перехват владения)
+    Change* pop();                                           // Извлечение последней записи (передача владения вызывающему)
     bool empty() const;                                      // История пуста
     void clear();                                            // Очистка истории
 };

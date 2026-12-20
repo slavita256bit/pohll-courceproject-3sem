@@ -31,7 +31,7 @@ std::partial_ordering PropertyValue::operator<=>(const PropertyValue& other) con
 }
 
 // По умолчанию характеристика содержит пустую строку
-PropertyOperand::PropertyOperand() : value(new TextPropertyValue(String())) {}
+PropertyOperand::PropertyOperand() : value(std::make_unique<TextPropertyValue>(String())) {}
 
 PropertyOperand::PropertyOperand(const PropertyOperand& other)
 {
@@ -42,22 +42,19 @@ PropertyOperand::PropertyOperand(const PropertyOperand& other)
     switch (source.get_type())
     {
         case PropertyType::Text:
-            value = new TextPropertyValue(static_cast<const TextPropertyValue&>(source));
+            value = std::make_unique<TextPropertyValue>(static_cast<const TextPropertyValue&>(source));
             break;
         case PropertyType::Integer:
-            value = new IntegerPropertyValue(static_cast<const IntegerPropertyValue&>(source));
+            value = std::make_unique<IntegerPropertyValue>(static_cast<const IntegerPropertyValue&>(source));
             break;
         case PropertyType::Real:
-            value = new RealPropertyValue(static_cast<const RealPropertyValue&>(source));
+            value = std::make_unique<RealPropertyValue>(static_cast<const RealPropertyValue&>(source));
             break;
         case PropertyType::Boolean:
-            value = new BooleanPropertyValue(static_cast<const BooleanPropertyValue&>(source));
+            value = std::make_unique<BooleanPropertyValue>(static_cast<const BooleanPropertyValue&>(source));
             break;
     }
 }
-
-PropertyOperand::PropertyOperand(PropertyOperand&& other) noexcept
-    : value(std::exchange(other.value, nullptr)) {}
 
 PropertyOperand& PropertyOperand::operator=(const PropertyOperand& other)
 {
@@ -66,18 +63,6 @@ PropertyOperand& PropertyOperand::operator=(const PropertyOperand& other)
 
     return *this;
 }
-
-PropertyOperand& PropertyOperand::operator=(PropertyOperand&& other) noexcept
-{
-    if (this != &other)
-    {
-        delete value;
-        value = std::exchange(other.value, nullptr);
-    }
-    return *this;
-}
-
-PropertyOperand::~PropertyOperand() { delete value; }
 
 const PropertyValue& PropertyOperand::as_value() const { return *value; }
 PropertyValue& PropertyOperand::as_value() { return *value; }
@@ -118,7 +103,7 @@ std::fstream& operator>>(std::fstream& stream, PropertyOperand& operand)
             break;
         }
         default:
-            stream.setstate(std::ios::failbit);
+            Input::fail(stream);
     }
     return stream;
 }

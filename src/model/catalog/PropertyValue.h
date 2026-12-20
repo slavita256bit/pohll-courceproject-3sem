@@ -3,6 +3,7 @@
 #include "PropertyDefinition.h"
 #include <compare>
 #include <fstream>
+#include <memory>
 
 // Базовый класс значения характеристики
 class PropertyValue
@@ -64,27 +65,27 @@ public:
 class PropertyOperand
 {
 private:
-    PropertyValue* value = nullptr;                          // Значение удаляется при замене или уничтожении
+    std::unique_ptr<PropertyValue> value;                    // Значение удаляется автоматически
 
 public:
     PropertyOperand();                                       // Пустое текстовое значение
-    PropertyOperand(const PropertyOperand& other);           // Копирование значения
-    PropertyOperand(PropertyOperand&& other) noexcept;
+    PropertyOperand(const PropertyOperand& other);           // Глубокое копирование значения
+    PropertyOperand(PropertyOperand&& other) noexcept = default;
     PropertyOperand& operator=(const PropertyOperand& other);
-    PropertyOperand& operator=(PropertyOperand&& other) noexcept;
-    ~PropertyOperand();
+    PropertyOperand& operator=(PropertyOperand&& other) noexcept = default;
+    ~PropertyOperand() = default;
 
     PropertyOperand(TextPropertyValue concrete)
-        : value(new TextPropertyValue(std::move(concrete))) {}
+        : value(std::make_unique<TextPropertyValue>(std::move(concrete))) {}
 
     PropertyOperand(IntegerPropertyValue concrete)
-        : value(new IntegerPropertyValue(concrete)) {}
+        : value(std::make_unique<IntegerPropertyValue>(concrete)) {}
 
     PropertyOperand(RealPropertyValue concrete)
-        : value(new RealPropertyValue(concrete)) {}
+        : value(std::make_unique<RealPropertyValue>(concrete)) {}
 
     PropertyOperand(BooleanPropertyValue concrete)
-        : value(new BooleanPropertyValue(concrete)) {}
+        : value(std::make_unique<BooleanPropertyValue>(concrete)) {}
 
     const PropertyValue& as_value() const;                   // Значение как PropertyValue
     PropertyValue& as_value();

@@ -63,9 +63,13 @@ Change::Target target_of(const User&) { return Change::Target::Users; }
 CartChange::CartChange(std::vector<CartItem> cart) : cart(std::move(cart)) {}
 Change::Target CartChange::target() const { return Target::Cart; }
 
-History::~History() { clear(); }
-void History::push(Change* change) { stack.push(change); }
-Change* History::pop() { Change* change = stack.top(); stack.pop(); return change; }
+void History::push(Change* change) { stack.push(std::unique_ptr<Change>(change)); }
+Change* History::pop()
+{
+    auto change = std::move(stack.top());
+    stack.pop();
+    return change.release();
+}
 bool History::empty() const { return stack.empty(); }
-void History::clear() { while (!stack.empty()) { delete stack.top(); stack.pop(); } }
+void History::clear() { while (!stack.empty()) stack.pop(); }
 Change::~Change() = default;

@@ -6,46 +6,45 @@
 #include <utility>
 #include <vector>
 
-namespace input
+// Текстовые операторы слотов -- свободные шаблоны: членами класса они быть не могут.
+// Находятся через ADL, так как Input::Slot объявлен в глобальном пространстве имён.
+template<typename T>
+std::istream& operator>>(std::istream& stream, Input::Slot<T> slot)
 {
-    template<typename T>
-    std::istream& operator>>(std::istream& stream, Slot<T> slot)
-    {
-        static_assert(!std::is_const_v<T>);
-        return read_slot(stream, slot.value, slot.width);
-    }
+    static_assert(!std::is_const_v<T>);
+    return Input::read_slot(stream, slot.value, slot.width);
+}
 
-    template<typename T>
-    std::ostream& operator<<(std::ostream& stream, Slot<T> slot)
-    {
-        return write_slot(stream, slot.value, slot.width);
-    }
+template<typename T>
+std::ostream& operator<<(std::ostream& stream, Input::Slot<T> slot)
+{
+    return Input::write_slot(stream, slot.value, slot.width);
+}
 
-    // Бинарная запись числа
-    template<typename T>
-    std::ostream& write_number(std::ostream& stream, const T& value)
-    {
-        return stream.write(reinterpret_cast<const char*>(&value), sizeof(value));
-    }
+// Бинарная запись числа
+template<typename T>
+std::ostream& Input::write_number(std::ostream& stream, const T& value)
+{
+    return stream.write(reinterpret_cast<const char*>(&value), sizeof(value));
+}
 
-    template<typename T>
-    std::istream& read_number(std::istream& stream, T& value)
-    {
-        return stream.read(reinterpret_cast<char*>(&value), sizeof(value));
-    }
+template<typename T>
+std::istream& Input::read_number(std::istream& stream, T& value)
+{
+    return stream.read(reinterpret_cast<char*>(&value), sizeof(value));
 }
 
 template<typename T> requires std::is_arithmetic_v<T>
 std::fstream& operator>>(std::fstream& stream, T& value)
 {
-    input::read_number(stream, value);
+    Input::read_number(stream, value);
     return stream;
 }
 
 template<typename T> requires std::is_arithmetic_v<T>
 std::fstream& operator<<(std::fstream& stream, const T& value)
 {
-    input::write_number(stream, value);
+    Input::write_number(stream, value);
     return stream;
 }
 
@@ -53,7 +52,7 @@ template<typename T> requires std::is_enum_v<T>
 std::fstream& operator>>(std::fstream& stream, T& value)
 {
     int raw = 0;
-    input::read_number(stream, raw);
+    stream >> raw;
     value = static_cast<T>(raw);
     return stream;
 }
@@ -61,7 +60,7 @@ std::fstream& operator>>(std::fstream& stream, T& value)
 template<typename T> requires std::is_enum_v<T>
 std::fstream& operator<<(std::fstream& stream, const T& value)
 {
-    input::write_number(stream, static_cast<int>(value));
+    stream << static_cast<int>(value);
     return stream;
 }
 
@@ -73,10 +72,7 @@ std::fstream& operator>>(std::fstream& stream, std::vector<T>& values)
     if (stream.fail())
         return stream;
     if (count < 0)
-    {
-        stream.setstate(std::ios::failbit);
-        return stream;
-    }
+        return Input::fail(stream);
 
     std::vector<T> loaded;
     for (int i = 0; i < count && stream; i++)
@@ -108,10 +104,7 @@ std::fstream& operator>>(std::fstream& stream, std::map<K, V>& values)
     if (stream.fail())
         return stream;
     if (count < 0)
-    {
-        stream.setstate(std::ios::failbit);
-        return stream;
-    }
+        return Input::fail(stream);
 
     std::map<K, V> loaded;
     for (int i = 0; i < count && stream; i++)
@@ -144,10 +137,7 @@ std::fstream& operator>>(std::fstream& stream, std::set<T>& values)
     if (stream.fail())
         return stream;
     if (count < 0)
-    {
-        stream.setstate(std::ios::failbit);
-        return stream;
-    }
+        return Input::fail(stream);
 
     std::set<T> loaded;
     for (int i = 0; i < count && stream; i++)

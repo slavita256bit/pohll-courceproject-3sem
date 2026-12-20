@@ -38,10 +38,10 @@ void Category::collect_properties(const std::vector<Category>& categories,
 std::istream& operator>>(std::istream& stream, Category& category)
 {
     int count = 0;
-    stream >> input::Slot{category.id, ID_SLOT_WIDTH}
-           >> input::Slot{category.parent_id, ID_SLOT_WIDTH}
-           >> input::Slot{category.name, CATEGORY_NAME_SLOT_WIDTH}
-           >> input::Slot{count, PROPERTY_COUNT_SLOT_WIDTH};
+    stream >> Input::Slot{category.id, ID_SLOT_WIDTH}
+           >> Input::Slot{category.parent_id, ID_SLOT_WIDTH}
+           >> Input::Slot{category.name, CATEGORY_NAME_SLOT_WIDTH}
+           >> Input::Slot{count, PROPERTY_COUNT_SLOT_WIDTH};
     category.properties.clear();
     for (int i = 0; i < count && stream; i++)
     {
@@ -57,10 +57,10 @@ std::istream& operator>>(std::istream& stream, Category& category)
 std::ostream& operator<<(std::ostream& stream, const Category& category)
 {
     int count = static_cast<int>(category.properties.size());
-    stream << input::Slot{category.id, ID_SLOT_WIDTH}
-           << input::Slot{category.parent_id, ID_SLOT_WIDTH}
-           << input::Slot{category.name, CATEGORY_NAME_SLOT_WIDTH}
-           << input::Slot{count, PROPERTY_COUNT_SLOT_WIDTH};
+    stream << Input::Slot{category.id, ID_SLOT_WIDTH}
+           << Input::Slot{category.parent_id, ID_SLOT_WIDTH}
+           << Input::Slot{category.name, CATEGORY_NAME_SLOT_WIDTH}
+           << Input::Slot{count, PROPERTY_COUNT_SLOT_WIDTH};
     for (const auto& property : category.properties)
         stream << property;
     return stream;

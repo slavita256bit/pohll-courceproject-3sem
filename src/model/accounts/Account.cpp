@@ -55,10 +55,10 @@ void Account::set_password(const String& password)
 std::istream& operator>>(std::istream& stream, Account& account)
 {
     int role = 0;
-    stream >> input::Slot{account.id, ID_SLOT_WIDTH}
-           >> input::Slot{account.login, TEXT_SLOT_WIDTH}
-           >> input::Slot{account.password_hash, TEXT_SLOT_WIDTH}
-           >> input::Slot{role, FLAG_SLOT_WIDTH};
+    stream >> Input::Slot{account.id, ID_SLOT_WIDTH}
+           >> Input::Slot{account.login, TEXT_SLOT_WIDTH}
+           >> Input::Slot{account.password_hash, TEXT_SLOT_WIDTH}
+           >> Input::Slot{role, FLAG_SLOT_WIDTH};
     if (stream)
         account.role = static_cast<Role>(role);
     return stream;
@@ -68,10 +68,10 @@ std::istream& operator>>(std::istream& stream, Account& account)
 std::ostream& operator<<(std::ostream& stream, const Account& account)
 {
     int role = static_cast<int>(account.role);
-    return stream << input::Slot{account.id, ID_SLOT_WIDTH}
-                  << input::Slot{account.login, TEXT_SLOT_WIDTH}
-                  << input::Slot{account.password_hash, TEXT_SLOT_WIDTH}
-                  << input::Slot{role, FLAG_SLOT_WIDTH};
+    return stream << Input::Slot{account.id, ID_SLOT_WIDTH}
+                  << Input::Slot{account.login, TEXT_SLOT_WIDTH}
+                  << Input::Slot{account.password_hash, TEXT_SLOT_WIDTH}
+                  << Input::Slot{role, FLAG_SLOT_WIDTH};
 }
 
 // true для сохранённого хеша (ровно 16 hex-символов)

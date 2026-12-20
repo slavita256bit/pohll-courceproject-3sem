@@ -43,9 +43,6 @@ private:
 
     void allocate(int new_length);               // Выделение памяти под строку длины new_length
 
-    static bool is_a(char c);                    // Проверка символа на 'a' (для переноса в operator--)
-    static bool is_z(char c);                    // Проверка символа на 'z' (для переноса в operator++)
-
 public:
     String() : String("") {}
     String(const char* str)
@@ -76,24 +73,16 @@ public:
 
     int get_length() const;                                                                         // Длина строки в байтах
     int length() const;                                                                             // Число символов UTF-8 (не байтов)
-    int size() const;                                                                               // То же, что length()
     bool is_english() const;                                                                        // Латинские буквы, цифры и дефис, есть буква
     char* begin();                                                                                  // Начало строки
     char* end();                                                                                    // Конец строки
     const char* begin() const;                                                                      // Начало строки для чтения
     const char* end() const;                                                                        // Конец строки для чтения
 
-    String operator-(const String& other) const;                                                    // Удаление всех вхождений other из строки
     String& operator+=(const String& other);                                                        // Добавление other к строке
-
-    String& operator++();                                                                           // Увеличение последнего символа
-    String operator++(int);                                                                         // Увеличение последнего символа
-    String& operator--();                                                                           // Уменьшение последнего символа
-    String operator--(int);                                                                         // Уменьшение последнего символа
 
     char& operator[](int i);                                                                        // Получение символа по индексу
     const char& operator[](int i) const;                                                            // Чтение символа по индексу
-    String operator()(int from, int count) const;                                                   // Получение подстроки длины count с индекса from
 
     ~String();                                                                                      // Освобождение массива символов
 

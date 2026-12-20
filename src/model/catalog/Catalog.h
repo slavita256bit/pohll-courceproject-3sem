@@ -36,7 +36,6 @@ public:
     void add_product(const Product& product);                // Добавление товара (с отменой)
     void edit_product(const Product& product);               // Изменение товара (с отменой)
     void delete_product(int product_id);                     // Удаление: товар становится неактивным (с отменой)
-    void set_product_quantity(int product_id, int quantity); // Остаток без записи в историю (восстановление при отмене)
 
     void load(const String& directory);                      // Загрузка каталога из каталога данных
     void save(const String& directory) const;                // Сохранение каталога в каталог данных

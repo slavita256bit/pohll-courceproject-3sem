@@ -1,4 +1,5 @@
 #include "CategoryProducts.h"
+#include "../../errors/ContainerError.h"
 #include "../../errors/InputError.h"
 
 // Получение всех товаров категории
@@ -20,6 +21,21 @@ const Product* CategoryProducts::find_product(int product_id) const
     }
 
     return nullptr;
+}
+
+// Поиск товара по ID (изменяемый)
+Product* CategoryProducts::find_product(int product_id)
+{
+    Product dummy;
+    dummy.set_id(product_id);
+    try
+    {
+        return products.find(dummy)->get_value();
+    }
+    catch (const ContainerError&)
+    {
+        return nullptr;
+    }
 }
 
 // Удаление товара из дерева по ID

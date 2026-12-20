@@ -145,6 +145,20 @@ BinaryTree<T>* BinaryTree<T>::find(const T& object)
     throw ContainerError(ErrorCode::ObjectNotFound, "Объект не найден", -1);
 }
 
+// Указатель на объект текущего узла
+template<typename T>
+T* BinaryTree<T>::get_value()
+{
+    return value;
+}
+
+// Указатель на объект текущего узла (чтение)
+template<typename T>
+const T* BinaryTree<T>::get_value() const
+{
+    return value;
+}
+
 // Проверка пустого дерева
 template<typename T>
 bool BinaryTree<T>::empty() const
