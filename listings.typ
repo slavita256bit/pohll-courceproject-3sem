@@ -160,16 +160,66 @@
 // Список файлов создаётся build-report.py и используется также в Scribe.
 #let source-catalog = json("listing-files.json")
 
+// Имя класса по пути файла: расширение отбрасывается, файлы одного класса
+// (заголовок и реализации) печатаются рядом.
+#let unit-key(path) = {
+  let ext = path.matches(regex("\.[^./]+$"))
+  if ext == none { path } else { path.slice(0, ext.first().start) }
+}
+
+// Порядок файлов внутри класса: заголовок, затем .cpp и .tpp.
+#let extension-rank(path) = {
+  if path.ends-with(".h") { 0 } else if path.ends-with(".cpp") { 1 } else { 2 }
+}
+
+// Классы, о которых спрашивают на сдаче, печатаются в начале листинга:
+// контейнеры и итераторы, исключения, валидация, файловое хранение.
+// Остальные классы следуют в исходном порядке масок.
+#let priority-units = (
+  "src/containers/BinaryTree",
+  "src/containers/BinaryTreeIterator",
+  "src/containers/String",
+  "src/errors/Error",
+  "src/errors/ErrorFile",
+  "src/errors/InputError",
+  "src/errors/ContainerError",
+  "src/model/validation",
+  "src/storage/File",
+  "src/storage/BinaryFile",
+  "src/storage/TextFile",
+  "src/storage/input",
+)
+
+// Файлы, которые не печатаются в приложении: BinaryTree.h приведён в разделе 2.1,
+// Utf8.h -- служебный хелпер без собственного класса (исключён по просьбе студента).
+#let excluded-files = (tree-header, "src/model/catalog/ProductSortEntry.h", "src/containers/Utf8.h")
+
+#let order-sources(paths) = {
+  let units = ()
+  for path in paths {
+    let key = unit-key(path)
+    if key not in units { units.push(key) }
+  }
+  paths.map(path => {
+    let key = unit-key(path)
+    let priority = priority-units.position(unit => unit == key)
+    let rank = if priority == none {
+      priority-units.len() + units.position(unit => unit == key)
+    } else {
+      priority
+    }
+    (rank * 10 + extension-rank(path), path)
+  }).sorted(key: item => item.first()).map(item => item.last())
+}
+
 #let application-listing() = {
   let selected = application-sources.map(pattern => source-catalog.at(pattern)).flatten()
-    .filter(path => path != tree-header and path != "src/model/catalog/ProductSortEntry.h")
+    .filter(path => path not in excluded-files)
   // Папка ui, если включена, печатается после остальных исходников.
   let ui = selected.filter(path => path.starts-with("src/ui/"))
   let main = selected.filter(path => not path.starts-with("src/ui/"))
   for group in (main, ui) {
-    let headers = group.filter(path => path.ends-with(".h"))
-    let implementations = group.filter(path => not path.ends-with(".h"))
-    for path in headers + implementations {
+    for path in order-sources(group) {
       source-file(path)
     }
   }

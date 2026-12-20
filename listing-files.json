@@ -5,7 +5,8 @@
     "src/containers/BinaryTreeIterator.h",
     "src/containers/BinaryTreeIterator.tpp",
     "src/containers/String.cpp",
-    "src/containers/String.h"
+    "src/containers/String.h",
+    "src/containers/Utf8.h"
   ],
   "src/errors/*": [
     "src/errors/ContainerError.cpp",
@@ -40,7 +41,6 @@
     "src/model/catalog/Product.h",
     "src/model/catalog/ProductFilter.cpp",
     "src/model/catalog/ProductFilter.h",
-    "src/model/catalog/ProductSortEntry.h",
     "src/model/catalog/PropertyDefinition.cpp",
     "src/model/catalog/PropertyDefinition.h",
     "src/model/catalog/PropertyValue.cpp",
@@ -75,6 +75,8 @@
     "src/ui/AdminWindow.h",
     "src/ui/CartDialog.cpp",
     "src/ui/CartDialog.h",
+    "src/ui/CatalogBrowser.cpp",
+    "src/ui/CatalogBrowser.h",
     "src/ui/CategoryDialog.cpp",
     "src/ui/CategoryDialog.h",
     "src/ui/LoginDialog.cpp",
